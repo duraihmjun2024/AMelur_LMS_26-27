@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMelur-LMS-26-27 (T2_NovW3_M514a) | PUPS Anjalam Melur</title>
+  <title>AMelur-LMS-26-27 | PUPS Anjalam Melur</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,14 +80,14 @@
       background: #1e293b;
       color: #e2e8f0;
       font-weight: 800;
-      padding: 9px 10px;
+      padding: 8px 9px;
       border-bottom: 1.5px solid #475569;
       border-right: 1px solid #1e293b;
       text-align: center;
       white-space: nowrap;
     }
     table.lms-table td {
-      padding: 8px 10px;
+      padding: 7px 9px;
       border-bottom: 1px solid #1e293b;
       border-right: 1px solid #1e293b;
       color: #e2e8f0;
@@ -136,7 +136,7 @@
       <div>
         <div class="flex items-center gap-2 flex-wrap">
           <span class="bg-teal-600/30 text-teal-300 border border-teal-500/50 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
-            AMelur-LMS-26-27 • T2_NovW3_M514a
+            AMelur-LMS-26-27
           </span>
           <span class="text-xs font-semibold text-slate-400">PUPS Anjalam Melur • Tamil Nadu</span>
         </div>
@@ -186,10 +186,10 @@
             Game Code
           </label>
           <select id="gameSelectInput" class="eye-input w-full rounded-xl px-3 py-2 text-sm font-bold">
-            <option value="T2_NovW3_M514a">T2_NovW3_M514a — Measurements (4.1–4.8)</option>
-            <option value="M03">M03 — SkipCounter</option>
-            <option value="E02">E02 — Days</option>
-            <option value="E03">E03 — Keyboard</option>
+            <option value="M514">M514 — Measurements (4.1–4.8)</option>
+            <option value="M301">M301 — SkipCounter</option>
+            <option value="E201">E201 — Days</option>
+            <option value="E301">E301 — Keyboard</option>
           </select>
         </div>
 
@@ -228,7 +228,45 @@
       </div>
 
       <div id="statusBanner" class="mt-2.5 text-xs text-slate-300 font-medium">
-        Select a Standard tab below or click any Stu_ID / Mem_ID to inspect 24 trials (L1-T1 to L8-T3) with Score and Used Time rows for T2_NovW3_M514a.
+        Select a Standard tab or click any Stu_ID / Mem_ID to inspect 24 trials (L1-T1 to L8-T3) with Score and Used Time rows.
+      </div>
+    </section>
+
+    <!-- GameCodes Table (Displays M514; maps to T2_NovW3_M514a in code & filename) -->
+    <section id="gameCodesSection" class="eye-card rounded-2xl p-3 sm:p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-teal-300">
+            Table-1 • GameCodes Grid (Std-1 to Std-5 • June – April)
+          </h2>
+          <p class="text-xs text-slate-400">
+            Displays <span class="text-amber-300 font-bold">M514</span> on screen and launches <span class="font-mono">T2_NovW3_M514a.html</span> with <span class="font-mono">gameCode=T2_NovW3_M514a</span>.
+          </p>
+        </div>
+        <span class="text-xs font-mono text-slate-400">M514 → T2_NovW3_M514a</span>
+      </div>
+
+      <div class="lms-table-wrap">
+        <table class="lms-table text-xs" id="gameCodesGridTable">
+          <thead>
+            <tr>
+              <th>Std</th>
+              <th>Subject</th>
+              <th>June</th>
+              <th>July</th>
+              <th>August</th>
+              <th>Sep</th>
+              <th>October</th>
+              <th>November</th>
+              <th>Dec</th>
+              <th>January</th>
+              <th>February</th>
+              <th>March</th>
+              <th>April</th>
+            </tr>
+          </thead>
+          <tbody id="gameCodesGridBody"></tbody>
+        </table>
       </div>
     </section>
 
@@ -246,7 +284,7 @@
     <section class="eye-card rounded-2xl p-3 sm:p-4">
       <div class="flex items-center justify-between gap-2 mb-2.5">
         <h2 id="rosterHeading" class="text-sm sm:text-base font-extrabold text-teal-300">
-          Std 1 — Daily Trial Status (T2_NovW3_M514a)
+          Std 1 — Daily Trial Status
         </h2>
         <span id="rosterCountBadge" class="text-xs font-mono text-slate-400">0 records</span>
       </div>
@@ -315,8 +353,12 @@
 
 
 <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXM7qvdEFWXUGiPy-9ncmM8r78B4RwkzoqtFzI-W0YmWbYNYsinMMaY0lBWmR4gGvewg/exec";
-    const DEFAULT_GAME_CODE = "T2_NovW3_M514a";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzg84FfscaRRhsdzyHL6I8vYtoo7razrV9LTxoAQcmsehx9heH-ZxmVHS8z5xRIJLrd-A/exec";
+
+    // Display M514 on screen, but map to T2_NovW3_M514a in code, URLs, and filename
+    const DISPLAY_TO_INTERNAL = {
+      M514: { gameCode: "T2_NovW3_M514a", fileName: "T2_NovW3_M514a.html" }
+    };
 
     const TRIAL_KEYS = [
       "L1-T1","L1-T2","L1-T3",
@@ -342,6 +384,27 @@
     let allRecords = [...DEMO_ROSTER];
     let activeStandard = "Std 1";
     let selectedRecordId = null;
+
+    function resolveDisplayCode(displayCode) {
+      const clean = String(displayCode || "").trim();
+      if (DISPLAY_TO_INTERNAL[clean]) {
+        return {
+          displayCode: clean,
+          gameCode: DISPLAY_TO_INTERNAL[clean].gameCode,
+          fileName: DISPLAY_TO_INTERNAL[clean].fileName
+        };
+      }
+      return {
+        displayCode: clean,
+        gameCode: clean,
+        fileName: `${clean}.html`
+      };
+    }
+
+    function getSelectedGameTarget() {
+      const chosen = (document.getElementById("gameSelectInput")?.value || "M514").trim();
+      return resolveDisplayCode(chosen);
+    }
 
     function getTodayKey() {
       const now = new Date();
@@ -438,25 +501,88 @@
     }
 
     async function loadLmsData(showToast = false) {
-      const gameCode = (document.getElementById("gameSelectInput").value || DEFAULT_GAME_CODE).trim();
+      const target = getSelectedGameTarget();
       const banner = document.getElementById("statusBanner");
-      if (showToast) banner.textContent = `Syncing ${gameCode} records from Google Sheets...`;
+      if (showToast) banner.textContent = `Syncing ${target.displayCode} (${target.gameCode}) records...`;
 
       try {
-        const url = `${GOOGLE_SCRIPT_URL}?action=getDashboard&gameCode=${encodeURIComponent(gameCode)}&date=${encodeURIComponent(getTodayKey())}`;
+        const url = `${GOOGLE_SCRIPT_URL}?action=getDashboard&gameCode=${encodeURIComponent(target.gameCode)}&date=${encodeURIComponent(getTodayKey())}`;
         const res = await fetch(url, { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
           const rows = Array.isArray(data) ? data : (data.records || data.rows || data.students || []);
           if (rows.length > 0) mergeRecords(rows);
-          if (showToast) banner.textContent = `Synced ${gameCode} for ${getTodayKey()}.`;
+          if (showToast) banner.textContent = `Synced ${target.displayCode} (${target.gameCode}) for ${getTodayKey()}.`;
         }
       } catch (err) {
-        if (showToast) banner.textContent = `Showing cached/local ${gameCode} data (offline or CORS check).`;
+        if (showToast) banner.textContent = `Showing cached/local ${target.displayCode} (${target.gameCode}) data.`;
       }
 
       renderRosterTable();
       if (selectedRecordId) renderTrialMatrix(selectedRecordId);
+    }
+
+    function renderGameCodesGrid() {
+      const tbody = document.getElementById("gameCodesGridBody");
+      if (!tbody) return;
+
+      const months = [
+        "June", "July", "August", "Sep", "October", "November",
+        "Dec", "January", "February", "March", "April"
+      ];
+      const stds = [1, 2, 3, 4, 5];
+      const subjects = [
+        { name: "Tamil", prefix: "T" },
+        { name: "English1", prefix: "E" },
+        { name: "Maths", prefix: "M" },
+        { name: "Science", prefix: "S" },
+        { name: "BK/GK", prefix: "G" },
+        { name: "English2", prefix: "E" }
+      ];
+
+      let html = "";
+      stds.forEach((stdNum) => {
+        subjects.forEach((subj, sIdx) => {
+          html += `<tr>`;
+          if (sIdx === 0) {
+            html += `<td rowspan="6" class="font-extrabold text-teal-300 bg-slate-900">Std-${stdNum}</td>`;
+          }
+          html += `<td class="font-bold text-slate-200">${subj.name}</td>`;
+
+          months.forEach((monthName, mIdx) => {
+            // Keep M514 on display for Std-5 Maths in November; maps to T2_NovW3_M514a in code
+            const dispCode =
+              stdNum === 5 && subj.name === "Maths" && monthName === "November"
+                ? "M514"
+                : `${subj.prefix}${stdNum}${String(mIdx + 1).padStart(2, "0")}`;
+
+            html += `
+              <td>
+                <button
+                  type="button"
+                  onclick="selectGridCodeAndLaunch('${dispCode}')"
+                  class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-teal-600 hover:text-slate-950 text-sky-300 font-mono font-bold cursor-pointer transition"
+                >${dispCode}</button>
+              </td>
+            `;
+          });
+          html += `</tr>`;
+        });
+      });
+
+      tbody.innerHTML = html;
+    }
+
+    function selectGridCodeAndLaunch(displayCode) {
+      const sel = document.getElementById("gameSelectInput");
+      if (sel && Array.from(sel.options).some(o => o.value === displayCode)) {
+        sel.value = displayCode;
+      }
+      const rawId = (document.getElementById("idLookupInput").value || "").trim().toUpperCase();
+      const lvl = parseInt(document.getElementById("levelSelectInput").value || "1", 10);
+      const rec = allRecords.find(r => r.id === rawId);
+      const nextTrial = rec ? ([1, 2, 3].find(t => !rec.completedToday.includes(`L${lvl}-T${t}`)) || 1) : 1;
+      launchTrialWithCode(displayCode, rawId || "GUEST", lvl, nextTrial);
     }
 
     function selectStandard(stdName) {
@@ -471,9 +597,9 @@
       const tbody = document.getElementById("rosterTableBody");
       const heading = document.getElementById("rosterHeading");
       const badge = document.getElementById("rosterCountBadge");
-      const gameCode = document.getElementById("gameSelectInput").value || DEFAULT_GAME_CODE;
+      const target = getSelectedGameTarget();
 
-      heading.textContent = `${activeStandard} — Daily Trial Status (${gameCode})`;
+      heading.textContent = `${activeStandard} — Daily Trial Status (${target.displayCode} → ${target.gameCode})`;
       const filtered = allRecords.filter(r => r.std === activeStandard);
       badge.textContent = `${filtered.length} ${filtered.length === 1 ? "record" : "records"}`;
 
@@ -527,8 +653,8 @@
       const record = allRecords.find(r => r.id === id);
       if (!record) return;
 
-      const gameCode = document.getElementById("gameSelectInput").value || DEFAULT_GAME_CODE;
-      document.getElementById("detailTitle").textContent = `${record.id} — ${record.name} (${record.std}) • ${gameCode}`;
+      const target = getSelectedGameTarget();
+      document.getElementById("detailTitle").textContent = `${record.id} — ${record.name} (${record.std}) • ${target.displayCode} (${target.fileName})`;
       document.getElementById("detailSubtitle").textContent =
         `Date: ${getTodayKey()} • Completed once per day are disabled; remaining Trial_IDs are enabled for today.`;
 
@@ -588,15 +714,16 @@
       openStudentMatrix(val);
     }
 
-    function launchTrial(id, levelNum, trialNum) {
+    function launchTrialWithCode(displayCode, id, levelNum, trialNum) {
       const rec = allRecords.find(r => r.id === id);
       if (rec && rec.completedToday.includes(`L${levelNum}-T${trialNum}`)) {
         document.getElementById("statusBanner").textContent = `Trial L${levelNum}-T${trialNum} is already completed today for ${id}.`;
         return;
       }
-      const gameCode = document.getElementById("gameSelectInput").value || DEFAULT_GAME_CODE;
+      const target = resolveDisplayCode(displayCode);
       const params = new URLSearchParams({
-        gameCode,
+        gameCode: target.gameCode,
+        displayCode: target.displayCode,
         studentId: id,
         name: rec ? rec.name : "Student",
         std: rec ? rec.std : activeStandard,
@@ -605,7 +732,12 @@
         trialId: String(trialNum),
         singleTrial: "1"
       });
-      window.location.href = `M05.html?${params.toString()}`;
+      window.location.href = `${target.fileName}?${params.toString()}`;
+    }
+
+    function launchTrial(id, levelNum, trialNum) {
+      const chosen = document.getElementById("gameSelectInput")?.value || "M514";
+      launchTrialWithCode(chosen, id, levelNum, trialNum);
     }
 
     function launchSelectedGame() {
@@ -618,12 +750,17 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       document.getElementById("todayDateBadge").textContent = getTodayKey();
+      renderGameCodesGrid();
       renderRosterTable();
       loadLmsData(false);
     });
   </script>
 </body>
 </html>
+
+
+
+
 
 
   
