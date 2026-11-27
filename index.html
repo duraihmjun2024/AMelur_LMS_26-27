@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMelur-LMS-26-27 | PUPS Anjalam Melur</title>
+  <title>AMelur-LMS-26-27T2 | PUPS Anjalam Melur</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,21 +80,62 @@
       background: #1e293b;
       color: #e2e8f0;
       font-weight: 800;
-      padding: 8px 9px;
+      padding: 7px 8px;
       border-bottom: 1.5px solid #475569;
-      border-right: 1px solid #1e293b;
+      border-right: 1px solid #334155;
       text-align: center;
       white-space: nowrap;
     }
     table.lms-table td {
-      padding: 7px 9px;
+      padding: 6px 7px;
       border-bottom: 1px solid #1e293b;
       border-right: 1px solid #1e293b;
       color: #e2e8f0;
       text-align: center;
+      white-space: nowrap;
     }
     table.lms-table tr:hover td {
-      background: rgba(30, 41, 59, 0.55);
+      background: rgba(30, 41, 59, 0.45);
+    }
+
+    /* Term-2 GameCodes cell accents matching sheet (Weekly, Monthly green, Quarterly sky) */
+    .gc-btn-weekly {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+    .gc-btn-weekly:hover {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+    .gc-btn-monthly {
+      background: rgba(132, 204, 22, 0.22);
+      color: #bef264;
+      border: 1px solid rgba(132, 204, 22, 0.5);
+    }
+    .gc-btn-monthly:hover {
+      background: #a3e635;
+      color: #0f172a;
+    }
+    .gc-btn-quarterly {
+      background: rgba(56, 189, 248, 0.22);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+    }
+    .gc-btn-quarterly:hover {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+    .gc-btn-ready {
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.75);
+      color: #fde047;
+    }
+
+    .std-group-sep td {
+      border-bottom: 2px solid #475569 !important;
+    }
+    .term-col-sep {
+      border-right: 2px solid #475569 !important;
     }
 
     .id-link-btn {
@@ -136,12 +177,12 @@
       <div>
         <div class="flex items-center gap-2 flex-wrap">
           <span class="bg-teal-600/30 text-teal-300 border border-teal-500/50 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
-            AMelur-LMS-26-27
+            AMelur-LMS-26-27T2
           </span>
           <span class="text-xs font-semibold text-slate-400">PUPS Anjalam Melur • Tamil Nadu</span>
         </div>
         <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight mt-0.5">
-          Homepage — GameCodes, Reports & Trial Tracker
+          Homepage — Term-2 GameCodes, Reports & Trial Tracker
         </h1>
       </div>
 
@@ -187,9 +228,9 @@
           </label>
           <select id="gameSelectInput" class="eye-input w-full rounded-xl px-3 py-2 text-sm font-bold">
             <option value="M514">M514 — Measurements (4.1–4.8)</option>
-            <option value="M301">M301 — SkipCounter</option>
-            <option value="E201">E201 — Days</option>
-            <option value="E301">E301 — Keyboard</option>
+            <option value="M313">M313 — SkipCounter</option>
+            <option value="E225">E225 — Days</option>
+            <option value="E325">E325 — Keyboard</option>
           </select>
         </div>
 
@@ -232,37 +273,45 @@
       </div>
     </section>
 
-    <!-- GameCodes Table (Displays M514; maps to T2_NovW3_M514a in code & filename) -->
+    <!-- Table-1: Term-2 GameCodes Grid (October, November, Dec • Std-1 to Std-5) -->
     <section id="gameCodesSection" class="eye-card rounded-2xl p-3 sm:p-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
         <div>
           <h2 class="text-sm sm:text-base font-extrabold text-teal-300">
-            Table-1 • GameCodes Grid (Std-1 to Std-5 • June – April)
+            Table-1 • Term-2 GameCodes (October • November • Dec)
           </h2>
           <p class="text-xs text-slate-400">
-            Displays <span class="text-amber-300 font-bold">M514</span> on screen and launches <span class="font-mono">T2_NovW3_M514a.html</span> with <span class="font-mono">gameCode=T2_NovW3_M514a</span>.
+            Displays <span class="text-amber-300 font-bold">M514</span> in Std-5 Maths (Nov W2) and launches <span class="font-mono">T2_NovW3_M514a.html</span> with <span class="font-mono">gameCode=T2_NovW3_M514a</span>.
           </p>
         </div>
-        <span class="text-xs font-mono text-slate-400">M514 → T2_NovW3_M514a</span>
+        <div class="flex items-center gap-2 text-[11px] font-bold">
+          <span class="px-2 py-0.5 rounded gc-btn-weekly">Weekly</span>
+          <span class="px-2 py-0.5 rounded gc-btn-monthly">Monthly</span>
+          <span class="px-2 py-0.5 rounded gc-btn-quarterly">Term / Quarterly</span>
+        </div>
       </div>
 
       <div class="lms-table-wrap">
         <table class="lms-table text-xs" id="gameCodesGridTable">
           <thead>
             <tr>
+              <th colspan="2" class="term-col-sep text-teal-300">Term-2 GameCodes</th>
+              <th colspan="4" class="term-col-sep text-amber-300">October</th>
+              <th colspan="4" class="term-col-sep text-amber-300">November</th>
+              <th class="text-sky-300">Dec</th>
+            </tr>
+            <tr class="text-[11px] text-slate-400">
               <th>Std</th>
-              <th>Subject</th>
-              <th>June</th>
-              <th>July</th>
-              <th>August</th>
-              <th>Sep</th>
-              <th>October</th>
-              <th>November</th>
-              <th>Dec</th>
-              <th>January</th>
-              <th>February</th>
-              <th>March</th>
-              <th>April</th>
+              <th class="term-col-sep">Subject</th>
+              <th>W1</th>
+              <th>W2</th>
+              <th>W3</th>
+              <th class="term-col-sep">Monthly</th>
+              <th>W1</th>
+              <th>W2</th>
+              <th>W3</th>
+              <th class="term-col-sep">Monthly</th>
+              <th>Term</th>
             </tr>
           </thead>
           <tbody id="gameCodesGridBody"></tbody>
@@ -350,12 +399,58 @@
 
 
 
+
 <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwHVV_wvLcWfiQV8CPULQhRDY7Y6-tUY1RAmqy_uvVJWrn2XeyR4czISvB_cg0EYmMQsg/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzg84FfscaRRhsdzyHL6I8vYtoo7razrV9LTxoAQcmsehx9heH-ZxmVHS8z5xRIJLrd-A/exec";
 
     // Display M514 on screen, but map to T2_NovW3_M514a in code, URLs, and filename
     const DISPLAY_TO_INTERNAL = {
       M514: { gameCode: "T2_NovW3_M514a", fileName: "T2_NovW3_M514a.html" }
+    };
+
+    // Exact Term-2 GameCodes grid from image (October 4 cols, November 4 cols, Dec 1 col)
+    // Subject order per standard: Tamil, English1, Maths, Science, BK/GK, English2
+    const TERM2_GAME_CODES = {
+      1: [
+        { subj: "Tamil",    oct: ["T110", "T111", "T112", "TM14"], nov: ["T113", "T114", "T115", "TM15"], dec: "TQ12" },
+        { subj: "English1", oct: ["E119", "E121", "E123", "EM1g"], nov: ["E125", "E127", "E129", "EM1i"], dec: "EQ13" },
+        { subj: "Maths",    oct: ["M110", "M111", "M112", "MM14"], nov: ["M113", "M114", "M115", "MM15"], dec: "MQ12" },
+        { subj: "Science",  oct: ["S110", "S111", "S112", "SM14"], nov: ["S113", "S114", "S115", "SM15"], dec: "SQ12" },
+        { subj: "BK/GK",    oct: ["G110", "G111", "G112", "GM14"], nov: ["G113", "G114", "G115", "GM15"], dec: "GQ12" },
+        { subj: "English2", oct: ["E120", "E122", "E124", "EM1h"], nov: ["E126", "E128", "E130", "EM1j"], dec: "EQ14" }
+      ],
+      2: [
+        { subj: "Tamil",    oct: ["T210", "T211", "T212", "TM24"], nov: ["T213", "T214", "T215", "TM25"], dec: "TQ22" },
+        { subj: "English1", oct: ["E219", "E221", "E223", "EM2g"], nov: ["E225", "E227", "E229", "EM2i"], dec: "EQ23" },
+        { subj: "Maths",    oct: ["M210", "M211", "M212", "MM24"], nov: ["M213", "M214", "M215", "MM25"], dec: "MQ22" },
+        { subj: "Science",  oct: ["S210", "S211", "S212", "SM24"], nov: ["S213", "S214", "S215", "SM25"], dec: "SQ22" },
+        { subj: "BK/GK",    oct: ["G210", "G211", "G212", "GM24"], nov: ["G213", "G214", "G215", "GM25"], dec: "GQ22" },
+        { subj: "English2", oct: ["E220", "E222", "E224", "EM2h"], nov: ["E226", "E228", "E230", "EM2j"], dec: "EQ24" }
+      ],
+      3: [
+        { subj: "Tamil",    oct: ["T310", "T311", "T312", "TM34"], nov: ["T313", "T314", "T315", "TM35"], dec: "TQ32" },
+        { subj: "English1", oct: ["E319", "E321", "E323", "EM3g"], nov: ["E325", "E327", "E329", "EM3i"], dec: "EQ33" },
+        { subj: "Maths",    oct: ["M310", "M311", "M312", "MM34"], nov: ["M313", "M314", "M315", "MM35"], dec: "MQ32" },
+        { subj: "Science",  oct: ["S310", "S311", "S312", "SM34"], nov: ["S313", "S314", "S315", "SM35"], dec: "SQ32" },
+        { subj: "BK/GK",    oct: ["G310", "G311", "G312", "GM34"], nov: ["G313", "G314", "G315", "GM35"], dec: "GQ32" },
+        { subj: "English2", oct: ["E320", "E322", "E324", "EM3h"], nov: ["E326", "E328", "E330", "EM3j"], dec: "EQ34" }
+      ],
+      4: [
+        { subj: "Tamil",    oct: ["T410", "T411", "T412", "TMR4"], nov: ["T413", "T414", "T415", "TMR5"], dec: "TQ42" },
+        { subj: "English1", oct: ["E419", "E421", "E423", "EM4g"], nov: ["E425", "E427", "E429", "EM4i"], dec: "EQ43" },
+        { subj: "Maths",    oct: ["M410", "M411", "M412", "MMR4"], nov: ["M413", "M414", "M415", "MMR5"], dec: "MQ42" },
+        { subj: "Science",  oct: ["S410", "S411", "S412", "SMR4"], nov: ["S413", "S414", "S415", "SMR5"], dec: "SQ42" },
+        { subj: "BK/GK",    oct: ["G410", "G411", "G412", "GMR4"], nov: ["G413", "G414", "G415", "GMR5"], dec: "GQ42" },
+        { subj: "English2", oct: ["E420", "E422", "E424", "EM4h"], nov: ["E426", "E428", "E430", "EM4j"], dec: "EQ44" }
+      ],
+      5: [
+        { subj: "Tamil",    oct: ["T510", "T511", "T512", "TMR4"], nov: ["T513", "T514", "T515", "TMR5"], dec: "TQ52" },
+        { subj: "English1", oct: ["E519", "E521", "E523", "EM5g"], nov: ["E525", "E527", "E529", "EM5i"], dec: "EQ53" },
+        { subj: "Maths",    oct: ["M510", "M511", "M512", "MMR4"], nov: ["M513", "M514", "M515", "MMR5"], dec: "MQ52" },
+        { subj: "Science",  oct: ["S510", "S511", "S512", "SMR4"], nov: ["S513", "S514", "S515", "SMR5"], dec: "SQ52" },
+        { subj: "BK/GK",    oct: ["G510", "G511", "G512", "GMR4"], nov: ["G513", "G514", "G515", "GMR5"], dec: "GQ52" },
+        { subj: "English2", oct: ["E520", "E522", "E524", "EM5h"], nov: ["E526", "E528", "E530", "EM5j"], dec: "EQ54" }
+      ]
     };
 
     const TRIAL_KEYS = [
@@ -531,46 +626,40 @@
       const tbody = document.getElementById("gameCodesGridBody");
       if (!tbody) return;
 
-      const months = [
-        "June", "July", "August", "Sep", "October", "November",
-        "Dec", "January", "February", "March", "April"
-      ];
       const stds = [1, 2, 3, 4, 5];
-      const subjects = [
-        { name: "Tamil", prefix: "T" },
-        { name: "English1", prefix: "E" },
-        { name: "Maths", prefix: "M" },
-        { name: "Science", prefix: "S" },
-        { name: "BK/GK", prefix: "G" },
-        { name: "English2", prefix: "E" }
-      ];
-
       let html = "";
+
       stds.forEach((stdNum) => {
-        subjects.forEach((subj, sIdx) => {
-          html += `<tr>`;
+        const rows = TERM2_GAME_CODES[stdNum] || [];
+        rows.forEach((r, sIdx) => {
+          const isLastInStd = sIdx === rows.length - 1;
+          html += `<tr class="${isLastInStd ? "std-group-sep" : ""}">`;
           if (sIdx === 0) {
-            html += `<td rowspan="6" class="font-extrabold text-teal-300 bg-slate-900">Std-${stdNum}</td>`;
+            html += `<td rowspan="6" class="font-extrabold text-teal-300 bg-slate-900 term-col-sep">Std-${stdNum}</td>`;
           }
-          html += `<td class="font-bold text-slate-200">${subj.name}</td>`;
+          html += `<td class="font-bold text-slate-200 term-col-sep">${r.subj}</td>`;
 
-          months.forEach((monthName, mIdx) => {
-            // Keep M514 on display for Std-5 Maths in November; maps to T2_NovW3_M514a in code
-            const dispCode =
-              stdNum === 5 && subj.name === "Maths" && monthName === "November"
-                ? "M514"
-                : `${subj.prefix}${stdNum}${String(mIdx + 1).padStart(2, "0")}`;
-
-            html += `
-              <td>
-                <button
-                  type="button"
-                  onclick="selectGridCodeAndLaunch('${dispCode}')"
-                  class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-teal-600 hover:text-slate-950 text-sky-300 font-mono font-bold cursor-pointer transition"
-                >${dispCode}</button>
-              </td>
-            `;
+          // October: 3 weekly + 1 monthly
+          r.oct.forEach((code, idx) => {
+            const isMonthly = idx === 3;
+            const cls = isMonthly ? "gc-btn-monthly" : "gc-btn-weekly";
+            const sep = isMonthly ? "term-col-sep" : "";
+            const readyCls = (code === "M514" && stdNum === 5) ? "gc-btn-ready" : "";
+            html += `<td class="${sep}"><button type="button" onclick="selectGridCodeAndLaunch('${code}', ${stdNum})" class="px-1.5 py-0.5 rounded font-mono font-bold text-[11px] cursor-pointer transition ${cls} ${readyCls}">${code}</button></td>`;
           });
+
+          // November: 3 weekly + 1 monthly (Std-5 Maths Nov W2 keeps M514 on display)
+          r.nov.forEach((code, idx) => {
+            const isMonthly = idx === 3;
+            const cls = isMonthly ? "gc-btn-monthly" : "gc-btn-weekly";
+            const sep = isMonthly ? "term-col-sep" : "";
+            const readyCls = (code === "M514" && stdNum === 5) ? "gc-btn-ready" : "";
+            html += `<td class="${sep}"><button type="button" onclick="selectGridCodeAndLaunch('${code}', ${stdNum})" class="px-1.5 py-0.5 rounded font-mono font-bold text-[11px] cursor-pointer transition ${cls} ${readyCls}">${code}</button></td>`;
+          });
+
+          // Dec: Term code
+          html += `<td><button type="button" onclick="selectGridCodeAndLaunch('${r.dec}', ${stdNum})" class="px-1.5 py-0.5 rounded font-mono font-bold text-[11px] cursor-pointer transition gc-btn-quarterly">${r.dec}</button></td>`;
+
           html += `</tr>`;
         });
       });
@@ -578,7 +667,10 @@
       tbody.innerHTML = html;
     }
 
-    function selectGridCodeAndLaunch(displayCode) {
+    function selectGridCodeAndLaunch(displayCode, stdNum = null) {
+      if (stdNum) {
+        selectStandard(`Std ${stdNum}`);
+      }
       const sel = document.getElementById("gameSelectInput");
       if (sel && Array.from(sel.options).some(o => o.value === displayCode)) {
         sel.value = displayCode;
