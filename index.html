@@ -2,1077 +2,957 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AMelur-LMS-26-27T2 | PUPS Anjalam Melur</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
-
   <style>
     :root {
-      --bg-base: #0b1120;
-      --bg-card: #111827;
-      --bg-elevated: #1e293b;
-      --border-subtle: #334155;
-      --text-primary: #f1f5f9;
+      --bg-main: #0f172a;
+      --bg-card: #162033;
+      --bg-sub: #1e293b;
+      --border: #334155;
+      --text-main: #e2e8f0;
       --text-muted: #94a3b8;
-      --accent-teal: #2dd4bf;
-      --accent-amber: #fbbf24;
-      --accent-sky: #38bdf8;
+      --accent: #38bdf8;
+      --active-yellow: #fde047;
+      --ok-green: #bbf7d0;
+      --ok-green-text: #052e16;
+      --warn-orange: #fed7aa;
+      --warn-orange-text: #431407;
+      --info-blue: #bae6fd;
+      --info-blue-text: #082f49;
     }
 
-    body {
-      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
-      background: radial-gradient(circle at top, #132038 0%, var(--bg-base) 65%);
-      color: var(--text-primary);
-      min-height: 100vh;
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
     }
 
-    .eye-card {
-      background: rgba(17, 24, 39, 0.94);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg-main);
+      color: var(--text-main);
+      overflow-x: hidden;
     }
 
-    .eye-input {
-      background-color: #0f172a;
+    .app-shell {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 12px;
+      gap: 8px;
+    }
+
+    /* Top Compact Symbol Toolbar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+    }
+
+    .user-badge {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
       color: #f8fafc;
-      border: 1.5px solid #475569;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .eye-input:focus {
+
+    .user-badge span.sub-id {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      margin-left: 6px;
+      font-weight: 400;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--bg-sub);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      background: #283548;
+    }
+
+    .icon-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+
+    /* ID Control Strip */
+    .id-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .id-input {
+      flex: 1 1 220px;
+      min-width: 190px;
+      max-width: 320px;
+      background: #0b1220;
+      color: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
       outline: none;
-      border-color: var(--accent-teal);
-      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
     }
 
-    .std-tab {
-      background: #1e293b;
-      color: #cbd5e1;
-      border: 1px solid #334155;
-      transition: all 0.15s ease;
-    }
-    .std-tab:hover {
-      background: #273549;
-      color: #ffffff;
-    }
-    .std-tab.active {
-      background: #0d9488;
-      color: #ffffff;
-      border-color: #2dd4bf;
-      box-shadow: 0 0 12px rgba(45, 212, 191, 0.25);
+    .id-input:focus {
+      background: var(--active-yellow);
+      color: #0f172a;
+      border-color: #f59e0b;
     }
 
-    .lms-table-wrap {
+    .select-box, .mini-input {
+      background: #0b1220;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .mini-input:focus {
+      background: var(--active-yellow);
+      color: #0f172a;
+    }
+
+    .status-pill {
+      font-size: 0.8rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--bg-sub);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .status-pill.ok {
+      background: var(--ok-green);
+      color: var(--ok-green-text);
+      font-weight: 600;
+    }
+
+    .status-pill.warn {
+      background: var(--warn-orange);
+      color: var(--warn-orange-text);
+      font-weight: 600;
+    }
+
+    /* Main Workspace */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .table-wrap {
+      width: 100%;
       overflow-x: auto;
-      border-radius: 12px;
-      border: 1px solid #334155;
-      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
     }
-    table.lms-table {
+
+    table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
     }
-    table.lms-table th {
-      background: #1e293b;
-      color: #e2e8f0;
-      font-weight: 800;
-      padding: 7px 8px;
-      border-bottom: 1.5px solid #475569;
-      border-right: 1px solid #334155;
+
+    th, td {
+      border: 1px solid #293548;
+      padding: 5px 6px;
       text-align: center;
       white-space: nowrap;
     }
-    table.lms-table td {
-      padding: 6px 7px;
-      border-bottom: 1px solid #1e293b;
-      border-right: 1px solid #1e293b;
-      color: #e2e8f0;
-      text-align: center;
-      white-space: nowrap;
-    }
-    table.lms-table tr:hover td {
-      background: rgba(30, 41, 59, 0.45);
+
+    th {
+      background: #1a263b;
+      color: #bae6fd;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 2;
     }
 
-    .gc-btn-weekly {
-      background: #1e293b;
-      color: #e2e8f0;
-      border: 1px solid #334155;
-    }
-    .gc-btn-weekly:hover {
-      background: #38bdf8;
-      color: #0f172a;
-    }
-    .gc-btn-monthly {
-      background: rgba(132, 204, 22, 0.22);
-      color: #bef264;
-      border: 1px solid rgba(132, 204, 22, 0.5);
-    }
-    .gc-btn-monthly:hover {
-      background: #a3e635;
-      color: #0f172a;
-    }
-    .gc-btn-quarterly {
-      background: rgba(56, 189, 248, 0.22);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.5);
-    }
-    .gc-btn-quarterly:hover {
-      background: #38bdf8;
-      color: #0f172a;
-    }
-    .gc-btn-ready {
-      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.75);
-      color: #fde047;
-    }
-
-    .std-group-sep td {
-      border-bottom: 2px solid #475569 !important;
-    }
-    .term-col-sep {
-      border-right: 2px solid #475569 !important;
-    }
-
-    .id-link-btn {
-      color: #5eead4;
-      font-weight: 800;
-      font-family: monospace;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    tr.user-row {
       cursor: pointer;
-      background: transparent;
-      border: none;
-    }
-    .id-link-btn:hover {
-      color: #99f6e4;
+      background: #131d2e;
     }
 
-    .trial-pill-done {
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.45);
+    tr.user-row:hover {
+      background: #1c2b44;
     }
-    .trial-pill-open {
-      background: rgba(56, 189, 248, 0.18);
+
+    tr.user-row.selected {
+      outline: 2px solid var(--active-yellow);
+      outline-offset: -2px;
+    }
+
+    .id-link {
       color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
     }
-    .trial-pill-locked {
-      background: rgba(100, 116, 139, 0.18);
-      color: #94a3b8;
-      border: 1px solid rgba(100, 116, 139, 0.35);
+
+    /* 3 Expandable / Collapsible Sub-Rows */
+    .sub-row-label {
+      background: #0f172a;
+      color: #fbbf24;
+      font-weight: 700;
+      text-align: left;
+      padding-left: 10px;
+    }
+
+    .cell-done {
+      background: var(--ok-green);
+      color: var(--ok-green-text);
+      font-weight: 700;
+    }
+
+    .cell-locked {
+      background: var(--warn-orange);
+      color: var(--warn-orange-text);
+      font-weight: 700;
+    }
+
+    .cell-play {
+      background: var(--info-blue);
+      color: var(--info-blue-text);
+      font-weight: 700;
+    }
+
+    .play-link {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #0284c7;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .play-link:hover {
+      background: #0369a1;
+    }
+
+    .lock-tag {
+      display: inline-block;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: #f97316;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .register-box {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      background: var(--bg-sub);
+      border: 1px dashed var(--active-yellow);
+      border-radius: 6px;
+      padding: 8px;
+    }
+
+    .register-box.open {
+      display: grid;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (orientation: portrait) and (max-width: 768px) {
+      .topbar::after {
+        content: "⟳ Rotate landscape for full grid view";
+        width: 100%;
+        font-size: 0.75rem;
+        color: var(--active-yellow);
+      }
     }
   </style>
 </head>
-<body class="p-2 sm:p-4">
-
-  <div class="max-w-7xl mx-auto space-y-3 sm:space-y-4">
-    <!-- Top Header Bar -->
-    <header class="eye-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="bg-teal-600/30 text-teal-300 border border-teal-500/50 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
-            AMelur-LMS-26-27T2
-          </span>
-          <span class="text-xs font-semibold text-slate-400">PUPS Anjalam Melur • Tamil Nadu</span>
+<body>
+  <div class="app-shell">
+    <!-- Compact Symbol Toolbar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-title">🏫 AMelur-LMS-26-27T2</div>
+        <div class="user-badge" id="homeUserBadge">
+          👤 <span id="homeUserName">Enter 15-Char ID</span>
+          <span class="sub-id" id="homeUserIdSub"></span>
         </div>
-        <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight mt-0.5">
-          Homepage — Registration, Gameplay Entry, Term-2 GameCodes & Time Reports
-        </h1>
       </div>
 
-      <div class="flex items-center gap-2 flex-wrap">
-        <span id="todayDateBadge" class="text-xs font-mono bg-slate-800 text-amber-300 border border-slate-700 px-2.5 py-1 rounded-lg">
-          --/--/----
-        </span>
-        <button
-          type="button"
-          onclick="toggleRegistrationPanel()"
-          class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-3 py-1 rounded-lg text-xs cursor-pointer"
-        >+ New User Registration</button>
-        <button
-          type="button"
-          onclick="togglePageFullscreen()"
-          title="Full Screen"
-          class="bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600 font-extrabold px-3 py-1 rounded-lg text-xs cursor-pointer"
-        >⛶ Fullscreen</button>
-        <button
-          type="button"
-          id="refreshDataBtn"
-          onclick="loadLmsData(true)"
-          class="bg-teal-600 hover:bg-teal-500 text-slate-950 font-extrabold px-3 py-1 rounded-lg text-xs cursor-pointer"
-        >↻ Sync Sheet</button>
+      <div class="toolbar-actions">
+        <button class="icon-btn active" id="btnViewDash" title="Dashboard" onclick="switchView('dash')">📊</button>
+        <button class="icon-btn" id="btnViewDaywise" title="Daywise Report" onclick="switchView('daywise')">📅</button>
+        <button class="icon-btn" id="btnViewTrialwise" title="Trialwise Report" onclick="switchView('trialwise')">🎯</button>
+        <button class="icon-btn" id="btnRefresh" title="Sync Sheet" onclick="syncAllData()">🔄</button>
+        <a class="icon-btn" id="btnOpenM05" href="M05.html?gameCode=M05" title="Play M05">▶ M05</a>
       </div>
     </header>
 
-    <!-- Registered User Entry & Quick Gameplay Launch Strip -->
-    <section class="eye-card rounded-2xl p-3 sm:p-4">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
-        <div class="lg:col-span-4">
-          <label for="idLookupInput" class="block text-xs font-bold text-slate-300 mb-1">
-            Registered Stu_ID / Mem_ID (up to 15 chars)
-          </label>
-          <input
-            id="idLookupInput"
-            type="text"
-            maxlength="15"
-            placeholder="Enter registered Stu_ID or Mem_ID"
-            onkeydown="if(event.key==='Enter') enterRegisteredUser()"
-            class="eye-input w-full rounded-xl px-3 py-2 text-sm font-mono font-bold"
-          />
-        </div>
-
-        <div class="lg:col-span-3">
-          <label for="gameSelectInput" class="block text-xs font-bold text-slate-300 mb-1">
-            Game Code
-          </label>
-          <select id="gameSelectInput" class="eye-input w-full rounded-xl px-3 py-2 text-sm font-bold">
-            <option value="M514">M514 — Measurements (4.1–4.8)</option>
-            <option value="M313">M313 — SkipCounter</option>
-            <option value="E225">E225 — Days</option>
-            <option value="E325">E325 — Keyboard</option>
-          </select>
-        </div>
-
-        <div class="lg:col-span-2">
-          <label for="levelSelectInput" class="block text-xs font-bold text-slate-300 mb-1">
-            Level (1–8)
-          </label>
-          <select id="levelSelectInput" class="eye-input w-full rounded-xl px-3 py-2 text-sm font-bold">
-            <option value="1">Level 1 (4.1)</option>
-            <option value="2">Level 2 (4.2)</option>
-            <option value="3">Level 3 (4.3)</option>
-            <option value="4">Level 4 (4.4)</option>
-            <option value="5">Level 5 (4.5)</option>
-            <option value="6">Level 6 (4.6)</option>
-            <option value="7">Level 7 (4.7)</option>
-            <option value="8">Level 8 (4.8)</option>
-          </select>
-        </div>
-
-        <div class="lg:col-span-3 flex gap-2">
-          <button
-            type="button"
-            onclick="enterRegisteredUser()"
-            class="flex-1 bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold py-2 px-3 rounded-xl text-sm cursor-pointer"
-          >
-            Enter ID
-          </button>
-          <button
-            type="button"
-            onclick="launchSelectedGame()"
-            class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-2 px-3 rounded-xl text-sm cursor-pointer"
-          >
-            Play →
-          </button>
-        </div>
-      </div>
-
-      <div id="statusBanner" class="mt-2.5 text-xs text-slate-300 font-medium">
-        Live sheet mode: enter a registered Stu_ID / Mem_ID to open gameplay & 24 trials, or register a new user.
-      </div>
+    <!-- 15-Char ID & Game Filter Strip -->
+    <section class="id-bar">
+      <input
+        type="text"
+        id="stuIdInput"
+        class="id-input"
+        maxlength="15"
+        placeholder="15-Char Stu_ID / Mem_ID"
+        oninput="onIdInputChange()"
+      />
+      <select id="gameCodeSelect" class="select-box" onchange="onFilterChange()">
+        <option value="M05" selected>M05 (Measurement)</option>
+        <option value="M03">M03 (Skip Counter)</option>
+        <option value="E02">E02 (Days)</option>
+        <option value="E03">E03 (Keyboard)</option>
+      </select>
+      <select id="userPickerSelect" class="select-box" onchange="onUserDropdownChange()">
+        <option value="">-- Select Registered ID --</option>
+      </select>
+      <span class="status-pill" id="idStatusPill">Waiting for 15-char ID</span>
     </section>
 
-    <!-- New User Registration Card -->
-    <section id="registrationSection" class="eye-card rounded-2xl p-3 sm:p-4 hidden">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div>
-          <h2 class="text-sm sm:text-base font-extrabold text-amber-300">
-            New User Registration (Student / Member)
-          </h2>
-          <p class="text-xs text-slate-400">
-            Registers a new Stu_ID or Mem_ID into the roster & logs initial entry, then starts gameplay at Level 1 - Trial 1.
-          </p>
-        </div>
-        <button
-          type="button"
-          onclick="toggleRegistrationPanel(false)"
-          class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 px-3 py-1 rounded-lg text-xs font-bold cursor-pointer"
-        >✕ Hide</button>
-      </div>
-
-      <form id="newUserForm" onsubmit="submitNewUserRegistration(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
-        <div>
-          <label for="regIdInput" class="block text-xs font-bold text-slate-300 mb-1">Stu_ID / Mem_ID *</label>
-          <input id="regIdInput" type="text" maxlength="15" required placeholder="e.g. STU262701001099" class="eye-input w-full rounded-xl px-3 py-2 text-xs font-mono font-bold" />
-        </div>
-        <div>
-          <label for="regNameInput" class="block text-xs font-bold text-slate-300 mb-1">Full Name *</label>
-          <input id="regNameInput" type="text" required placeholder="Student / Member Name" class="eye-input w-full rounded-xl px-3 py-2 text-xs font-bold" />
-        </div>
-        <div>
-          <label for="regStdInput" class="block text-xs font-bold text-slate-300 mb-1">Standard / Group *</label>
-          <select id="regStdInput" class="eye-input w-full rounded-xl px-3 py-2 text-xs font-bold">
-            <option value="Std 1">Std 1</option>
-            <option value="Std 2">Std 2</option>
-            <option value="Std 3">Std 3</option>
-            <option value="Std 4">Std 4</option>
-            <option value="Std 5">Std 5</option>
-            <option value="Members">Members</option>
-          </select>
-        </div>
-        <div>
-          <label for="regGenderInput" class="block text-xs font-bold text-slate-300 mb-1">Gender *</label>
-          <select id="regGenderInput" class="eye-input w-full rounded-xl px-3 py-2 text-xs font-bold">
-            <option value="M">M</option>
-            <option value="F">F</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-        <div>
-          <label for="regWhatsappInput" class="block text-xs font-bold text-slate-300 mb-1">WhatsApp / Contact</label>
-          <input id="regWhatsappInput" type="text" placeholder="Optional" class="eye-input w-full rounded-xl px-3 py-2 text-xs font-bold" />
-        </div>
-        <div class="flex gap-2">
-          <button type="submit" class="flex-1 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-2 px-3 rounded-xl text-xs cursor-pointer">
-            Register & Play →
-          </button>
-        </div>
-      </form>
+    <!-- Quick Registration Box if 15-Char ID is New -->
+    <section class="register-box" id="quickRegisterBox">
+      <input type="text" id="regNameInput" class="mini-input" placeholder="Student / Member Name" />
+      <input type="text" id="regSchoolInput" class="mini-input" value="PUPS Anjalam Melur" placeholder="School" />
+      <input type="text" id="regWhatsappInput" class="mini-input" placeholder="WhatsApp / Cell" />
+      <button class="icon-btn active" onclick="submitQuickRegister()">➕ Save ID</button>
     </section>
 
-    <!-- Table-1: Term-2 GameCodes Grid (October, November, Dec • Std-1 to Std-5) -->
-    <section id="gameCodesSection" class="eye-card rounded-2xl p-3 sm:p-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-        <div>
-          <h2 class="text-sm sm:text-base font-extrabold text-teal-300">
-            Table-1 • Term-2 GameCodes (October • November • Dec)
-          </h2>
-          <p class="text-xs text-slate-400">
-            Displays <span class="text-amber-300 font-bold">M514</span> in Std-5 Maths (Nov W2) and launches <span class="font-mono">T2_NovW3_M514a.html</span> with <span class="font-mono">gameCode=T2_NovW3_M514a</span>.
-          </p>
+    <!-- VIEW 1: Game Dashboard with 3 Expandable Rows per 15-Char ID -->
+    <main class="panel" id="viewDash">
+      <div class="panel-header">
+        <div class="panel-title">
+          Click any 15-char ID row to expand/collapse 3 rows (Code, Score, Time) across L1-T1..L8-T3
         </div>
-        <div class="flex items-center gap-2 text-[11px] font-bold">
-          <span class="px-2 py-0.5 rounded gc-btn-weekly">Weekly</span>
-          <span class="px-2 py-0.5 rounded gc-btn-monthly">Monthly</span>
-          <span class="px-2 py-0.5 rounded gc-btn-quarterly">Term / Quarterly</span>
-        </div>
+        <div class="status-pill" id="todayDatePill">Date: --</div>
       </div>
 
-      <div class="lms-table-wrap">
-        <table class="lms-table text-xs" id="gameCodesGridTable">
+      <div class="table-wrap">
+        <table id="dashboardTable">
           <thead>
-            <tr>
-              <th colspan="2" class="term-col-sep text-teal-300">Term-2 GameCodes</th>
-              <th colspan="4" class="term-col-sep text-amber-300">October</th>
-              <th colspan="4" class="term-col-sep text-amber-300">November</th>
-              <th class="text-sky-300">Dec</th>
-            </tr>
-            <tr class="text-[11px] text-slate-400">
-              <th>Std</th>
-              <th class="term-col-sep">Subject</th>
-              <th>W1</th>
-              <th>W2</th>
-              <th>W3</th>
-              <th class="term-col-sep">Monthly</th>
-              <th>W1</th>
-              <th>W2</th>
-              <th>W3</th>
-              <th class="term-col-sep">Monthly</th>
-              <th>Term</th>
-            </tr>
-          </thead>
-          <tbody id="gameCodesGridBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 5+1 Standard Selector Tabs (Std 1 to Std 5 + Members) -->
-    <nav class="flex flex-wrap gap-2" aria-label="Standards and Members">
-      <button type="button" data-std="Std 1" onclick="selectStandard('Std 1')" class="std-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">Std 1</button>
-      <button type="button" data-std="Std 2" onclick="selectStandard('Std 2')" class="std-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">Std 2</button>
-      <button type="button" data-std="Std 3" onclick="selectStandard('Std 3')" class="std-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">Std 3</button>
-      <button type="button" data-std="Std 4" onclick="selectStandard('Std 4')" class="std-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">Std 4</button>
-      <button type="button" data-std="Std 5" onclick="selectStandard('Std 5')" class="std-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">Std 5</button>
-      <button type="button" data-std="Members" onclick="selectStandard('Members')" class="std-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">Members</button>
-    </nav>
-
-    <!-- Active Standard Roster Table -->
-    <section class="eye-card rounded-2xl p-3 sm:p-4">
-      <div class="flex items-center justify-between gap-2 mb-2.5">
-        <h2 id="rosterHeading" class="text-sm sm:text-base font-extrabold text-teal-300">
-          Std 1 — Daily Trial Status
-        </h2>
-        <span id="rosterCountBadge" class="text-xs font-mono text-slate-400">0 records</span>
-      </div>
-      <div class="lms-table-wrap">
-        <table class="lms-table" id="rosterTable">
-          <thead>
-            <tr>
+            <tr id="dashHeaderRow">
               <th>#</th>
-              <th>Stu_ID / Mem_ID</th>
+              <th>15-Char ID</th>
               <th>Name</th>
-              <th>Std / Group</th>
-              <th>Gender</th>
-              <th>Completed Trials Today</th>
-              <th>Total Used Time</th>
-              <th>Action</th>
+              <th>Game</th>
+              <th>Today</th>
+              <th>Next Trial</th>
             </tr>
           </thead>
-          <tbody id="rosterTableBody">
-            <tr><td colspan="8" class="text-slate-400 py-6">No sheet records loaded yet.</td></tr>
+          <tbody id="dashboardBody">
+            <tr><td colspan="6">Loading records...</td></tr>
           </tbody>
         </table>
       </div>
-    </section>
+    </main>
 
-    <!-- 24-Trial (L1-T1..L8-T3) Used Time & Trial_ID Matrix (Score Hidden on Homepage) -->
-    <section id="studentDetailSection" class="eye-card rounded-2xl p-3 sm:p-4 hidden">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div>
-          <h2 id="detailTitle" class="text-base sm:text-lg font-extrabold text-amber-300">
-            24-Trial Matrix (L1-T1 through L8-T3)
-          </h2>
-          <p id="detailSubtitle" class="text-xs text-slate-400">
-            Each trial can be completed once per day. Clicking an enabled Trial_ID launches that level & trial.
-          </p>
-        </div>
-        <button
-          type="button"
-          onclick="closeDetailPanel()"
-          class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 px-3 py-1 rounded-lg text-xs font-bold cursor-pointer"
-        >✕ Close</button>
+    <!-- VIEW 2: Daywise Report -->
+    <section class="panel hidden" id="viewDaywise">
+      <div class="panel-header">
+        <div class="panel-title">📅 Daywise Attempt &amp; Daily Lock Report</div>
       </div>
-
-      <div class="lms-table-wrap">
-        <table class="lms-table" id="trialMatrixTable">
+      <div class="table-wrap">
+        <table>
           <thead>
             <tr>
-              <th>Row</th>
-              <th>L1-T1</th><th>L1-T2</th><th>L1-T3</th>
-              <th>L2-T1</th><th>L2-T2</th><th>L2-T3</th>
-              <th>L3-T1</th><th>L3-T2</th><th>L3-T3</th>
-              <th>L4-T1</th><th>L4-T2</th><th>L4-T3</th>
-              <th>L5-T1</th><th>L5-T2</th><th>L5-T3</th>
-              <th>L6-T1</th><th>L6-T2</th><th>L6-T3</th>
-              <th>L7-T1</th><th>L7-T2</th><th>L7-T3</th>
-              <th>L8-T1</th><th>L8-T2</th><th>L8-T3</th>
+              <th>Date</th>
+              <th>15-Char ID</th>
+              <th>Name</th>
+              <th>Game</th>
+              <th>Attempts</th>
+              <th>Trials Played</th>
             </tr>
           </thead>
-          <tbody id="trialMatrixBody"></tbody>
+          <tbody id="daywiseBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Trialwise Report -->
+    <section class="panel hidden" id="viewTrialwise">
+      <div class="panel-header">
+        <div class="panel-title">🎯 Trialwise Report (L1-T1 through L8-T3)</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>15-Char ID</th>
+              <th>Name</th>
+              <th>Trial Slot</th>
+              <th>Score</th>
+              <th>Time</th>
+              <th>Date</th>
+              <th>Daily Status</th>
+            </tr>
+          </thead>
+          <tbody id="trialwiseBody"></tbody>
         </table>
       </div>
     </section>
   </div>
 
-
-
-
-
-<script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-0M2ByuvfRNJVjO48uPVzCerIl2U1uNrvQjsIU9eZHNetGUf3tYDjbTkriKaBwH8X/exec";
-
-    // Display M514 on screen, but map to T2_NovW3_M514a in code, URLs, and filename
-    const DISPLAY_TO_INTERNAL = {
-      M514: { gameCode: "T2_NovW3_M514a", fileName: "T2_NovW3_M514a.html" }
+  <script>
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyaTpCXZeVTpydpsZSF-J5g_X3ZDIYyFdZCTOEtbP1TvAXAJXZ5yNovxuEww7E6n2SEaA/exec";
+    const GAME_PAGE_MAP = {
+      M05: "M05.html"
     };
 
-    // Exact Term-2 GameCodes grid (October 4 cols, November 4 cols, Dec 1 col)
-    const TERM2_GAME_CODES = {
-      1: [
-        { subj: "Tamil",    oct: ["T110", "T111", "T112", "TM14"], nov: ["T113", "T114", "T115", "TM15"], dec: "TQ12" },
-        { subj: "English1", oct: ["E119", "E121", "E123", "EM1g"], nov: ["E125", "E127", "E129", "EM1i"], dec: "EQ13" },
-        { subj: "Maths",    oct: ["M110", "M111", "M112", "MM14"], nov: ["M113", "M114", "M115", "MM15"], dec: "MQ12" },
-        { subj: "Science",  oct: ["S110", "S111", "S112", "SM14"], nov: ["S113", "S114", "S115", "SM15"], dec: "SQ12" },
-        { subj: "BK/GK",    oct: ["G110", "G111", "G112", "GM14"], nov: ["G113", "G114", "G115", "GM15"], dec: "GQ12" },
-        { subj: "English2", oct: ["E120", "E122", "E124", "EM1h"], nov: ["E126", "E128", "E130", "EM1j"], dec: "EQ14" }
-      ],
-      2: [
-        { subj: "Tamil",    oct: ["T210", "T211", "T212", "TM24"], nov: ["T213", "T214", "T215", "TM25"], dec: "TQ22" },
-        { subj: "English1", oct: ["E219", "E221", "E223", "EM2g"], nov: ["E225", "E227", "E229", "EM2i"], dec: "EQ23" },
-        { subj: "Maths",    oct: ["M210", "M211", "M212", "MM24"], nov: ["M213", "M214", "M215", "MM25"], dec: "MQ22" },
-        { subj: "Science",  oct: ["S210", "S211", "S212", "SM24"], nov: ["S213", "S214", "S215", "SM25"], dec: "SQ22" },
-        { subj: "BK/GK",    oct: ["G210", "G211", "G212", "GM24"], nov: ["G213", "G214", "G215", "GM25"], dec: "GQ22" },
-        { subj: "English2", oct: ["E220", "E222", "E224", "EM2h"], nov: ["E226", "E228", "E230", "EM2j"], dec: "EQ24" }
-      ],
-      3: [
-        { subj: "Tamil",    oct: ["T310", "T311", "T312", "TM34"], nov: ["T313", "T314", "T315", "TM35"], dec: "TQ32" },
-        { subj: "English1", oct: ["E319", "E321", "E323", "EM3g"], nov: ["E325", "E327", "E329", "EM3i"], dec: "EQ33" },
-        { subj: "Maths",    oct: ["M310", "M311", "M312", "MM34"], nov: ["M313", "M314", "M315", "MM35"], dec: "MQ32" },
-        { subj: "Science",  oct: ["S310", "S311", "S312", "SM34"], nov: ["S313", "S314", "S315", "SM35"], dec: "SQ32" },
-        { subj: "BK/GK",    oct: ["G310", "G311", "G312", "GM34"], nov: ["G313", "G314", "G315", "GM35"], dec: "GQ32" },
-        { subj: "English2", oct: ["E320", "E322", "E324", "EM3h"], nov: ["E326", "E328", "E330", "EM3j"], dec: "EQ34" }
-      ],
-      4: [
-        { subj: "Tamil",    oct: ["T410", "T411", "T412", "TMR4"], nov: ["T413", "T414", "T415", "TMR5"], dec: "TQ42" },
-        { subj: "English1", oct: ["E419", "E421", "E423", "EM4g"], nov: ["E425", "E427", "E429", "EM4i"], dec: "EQ43" },
-        { subj: "Maths",    oct: ["M410", "M411", "M412", "MMR4"], nov: ["M413", "M414", "M415", "MMR5"], dec: "MQ42" },
-        { subj: "Science",  oct: ["S410", "S411", "S412", "SMR4"], nov: ["S413", "S414", "S415", "SMR5"], dec: "SQ42" },
-        { subj: "BK/GK",    oct: ["G410", "G411", "G412", "GMR4"], nov: ["G413", "G414", "G415", "GMR5"], dec: "GQ42" },
-        { subj: "English2", oct: ["E420", "E422", "E424", "EM4h"], nov: ["E426", "E428", "E430", "EM4j"], dec: "EQ44" }
-      ],
-      5: [
-        { subj: "Tamil",    oct: ["T510", "T511", "T512", "TMR4"], nov: ["T513", "T514", "T515", "TMR5"], dec: "TQ52" },
-        { subj: "English1", oct: ["E519", "E521", "E523", "EM5g"], nov: ["E525", "E527", "E529", "EM5i"], dec: "EQ53" },
-        { subj: "Maths",    oct: ["M510", "M511", "M512", "MMR4"], nov: ["M513", "M514", "M515", "MMR5"], dec: "MQ52" },
-        { subj: "Science",  oct: ["S510", "S511", "S512", "SMR4"], nov: ["S513", "S514", "S515", "SMR5"], dec: "SQ52" },
-        { subj: "BK/GK",    oct: ["G510", "G511", "G512", "GMR4"], nov: ["G513", "G514", "G515", "GMR5"], dec: "GQ52" },
-        { subj: "English2", oct: ["E520", "E522", "E524", "EM5h"], nov: ["E526", "E528", "E530", "EM5j"], dec: "EQ54" }
-      ]
+    const SLOTS = [];
+    for (let l = 1; l <= 8; l++) {
+      for (let t = 1; t <= 3; t++) {
+        SLOTS.push({ level: l, trial: t, key: `L${l}-T${t}` });
+      }
+    }
+
+    let state = {
+      today: "",
+      users: {},       // { [studentId]: { studentId, name, school, whatsapp, ... } }
+      records: [],     // array of record objects
+      selectedId: "",
+      expandedIds: {}, // { [studentId]: boolean }
+      activeView: "dash"
     };
 
-    const TRIAL_KEYS = [
-      "L1-T1","L1-T2","L1-T3",
-      "L2-T1","L2-T2","L2-T3",
-      "L3-T1","L3-T2","L3-T3",
-      "L4-T1","L4-T2","L4-T3",
-      "L5-T1","L5-T2","L5-T3",
-      "L6-T1","L6-T2","L6-T3",
-      "L7-T1","L7-T2","L7-T3",
-      "L8-T1","L8-T2","L8-T3"
-    ];
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const urlId = (params.get("studentId") || params.get("stuId") || localStorage.getItem("amelur_last_15_id") || "").trim().toUpperCase();
+      const urlGame = (params.get("gameCode") || "M05").trim().toUpperCase();
 
-    const REGISTERED_CACHE_KEY = "amelur_t2_registered_users_v1";
+      if (document.querySelector(`#gameCodeSelect option[value="${urlGame}"]`)) {
+        document.getElementById("gameCodeSelect").value = urlGame;
+      }
 
-    let allRecords = [];
-    let activeStandard = "Std 1";
-    let selectedRecordId = null;
+      if (urlId) {
+        document.getElementById("stuIdInput").value = urlId;
+        state.selectedId = urlId;
+        state.expandedIds[urlId] = true;
+      }
 
-    function formatDurationHHMMSS(val) {
-      if (val === null || val === undefined || val === "") return "--:--:--";
-      if (typeof val === "number" && !Number.isNaN(val)) {
-        const s = Math.max(0, Math.floor(val));
-        const hh = String(Math.floor(s / 3600)).padStart(2, "0");
-        const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
-        const ss = String(s % 60).padStart(2, "0");
-        return `${hh}:${mm}:${ss}`;
-      }
-      const str = String(val).trim();
-      if (/^\d{2}:\d{2}:\d{2}$/.test(str)) return str;
-      if (str.includes("T") && !Number.isNaN(Date.parse(str))) {
-        const d = new Date(str);
-        return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}:${String(d.getUTCSeconds()).padStart(2, "0")}`;
-      }
-      const parts = str.split(":").map(Number);
-      if (parts.length === 3 && parts.every(n => !Number.isNaN(n))) {
-        return `${String(parts[0]).padStart(2, "0")}:${String(parts[1]).padStart(2, "0")}:${String(parts[2]).padStart(2, "0")}`;
-      }
-      if (parts.length === 2 && parts.every(n => !Number.isNaN(n))) {
-        return formatDurationHHMMSS(parts[0] * 60 + parts[1]);
-      }
-      return str;
+      buildSlotHeaders();
+      syncAllData();
+    });
+
+    function buildSlotHeaders() {
+      const tr = document.getElementById("dashHeaderRow");
+      SLOTS.forEach(s => {
+        const th = document.createElement("th");
+        th.textContent = s.key;
+        tr.appendChild(th);
+      });
     }
 
-    function resolveDisplayCode(displayCode) {
-      const clean = String(displayCode || "").trim();
-      if (DISPLAY_TO_INTERNAL[clean]) {
-        return {
-          displayCode: clean,
-          gameCode: DISPLAY_TO_INTERNAL[clean].gameCode,
-          fileName: DISPLAY_TO_INTERNAL[clean].fileName
-        };
-      }
-      if (clean === "T2_NovW3_M514a") {
-        return {
-          displayCode: "M514",
-          gameCode: "T2_NovW3_M514a",
-          fileName: "T2_NovW3_M514a.html"
-        };
-      }
-      return {
-        displayCode: clean,
-        gameCode: clean,
-        fileName: `${clean}.html`
-      };
-    }
-
-    function getSelectedGameTarget() {
-      const chosen = (document.getElementById("gameSelectInput")?.value || "M514").trim();
-      return resolveDisplayCode(chosen);
-    }
-
-    function getTodayKey() {
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const dd = String(now.getDate()).padStart(2, "0");
-      return `${yyyy}-${mm}-${dd}`;
-    }
-
-    function togglePageFullscreen() {
-      const el = document.documentElement;
-      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
-        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-        if (screen.orientation && screen.orientation.lock) {
-          screen.orientation.lock("landscape").catch(() => {});
-        }
-      } else {
-        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
-        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-      }
-    }
-
-    function toggleRegistrationPanel(forceState = null) {
-      const sec = document.getElementById("registrationSection");
-      if (!sec) return;
-      const shouldShow = forceState !== null ? Boolean(forceState) : sec.classList.contains("hidden");
-      sec.classList.toggle("hidden", !shouldShow);
-      if (shouldShow) {
-        document.getElementById("regIdInput")?.focus();
-      }
-    }
-
-    function getLocallyRegisteredUsers() {
+    async function syncAllData() {
+      setStatus("Syncing...", "");
       try {
-        const raw = localStorage.getItem(REGISTERED_CACHE_KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveLocallyRegisteredUser(userObj) {
-      const list = getLocallyRegisteredUsers();
-      const idx = list.findIndex(u => u.id === userObj.id);
-      if (idx >= 0) list[idx] = { ...list[idx], ...userObj };
-      else list.push(userObj);
-      try {
-        localStorage.setItem(REGISTERED_CACHE_KEY, JSON.stringify(list));
-      } catch (e) {}
-    }
-
-    async function submitNewUserRegistration(event) {
-      event.preventDefault();
-      const rawId = (document.getElementById("regIdInput")?.value || "").trim().toUpperCase();
-      const name = (document.getElementById("regNameInput")?.value || "").trim();
-      const std = (document.getElementById("regStdInput")?.value || "Std 1").trim();
-      const gender = (document.getElementById("regGenderInput")?.value || "M").trim();
-      const whatsapp = (document.getElementById("regWhatsappInput")?.value || "").trim();
-
-      if (!rawId || rawId.length > 15 || !name) {
-        document.getElementById("statusBanner").textContent = "Please enter a valid Name and Stu_ID / Mem_ID (max 15 characters).";
-        return;
-      }
-
-      const target = getSelectedGameTarget();
-      const newUser = {
-        id: rawId,
-        name,
-        std,
-        gender,
-        whatsapp,
-        completedToday: [],
-        trialTimes: {}
-      };
-
-      saveLocallyRegisteredUser(newUser);
-      mergeRecords([newUser]);
-      selectStandard(std);
-      document.getElementById("idLookupInput").value = rawId;
-      document.getElementById("statusBanner").textContent = `Registered ${rawId} (${name}). Launching gameplay at Level 1 - Trial 1...`;
-
-      const body = new URLSearchParams({
-        action: "register",
-        gameCode: target.gameCode,
-        displayCode: target.displayCode,
-        studentId: rawId,
-        name,
-        school: "PUPS Anjalam Melur",
-        standard: std,
-        gender,
-        whatsapp,
-        level: "Level 1",
-        trialId: "L1-T1",
-        trialNumber: "1",
-        usedTime: "00:00:00",
-        levelScore: "REGISTERED",
-        totalUsedTime: "00:00:00"
-      });
-
-      try {
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-          body: body.toString()
-        });
-      } catch (e) {}
-
-      launchTrialWithCode(target.displayCode, rawId, 1, 1, newUser);
-    }
-
-    function parseSumSeconds(timesMap) {
-      let totalSec = 0;
-      Object.values(timesMap || {}).forEach(tStr => {
-        const formatted = formatDurationHHMMSS(tStr);
-        if (!/^\d{2}:\d{2}:\d{2}$/.test(formatted)) return;
-        const parts = formatted.split(":").map(Number);
-        totalSec += parts[0] * 3600 + parts[1] * 60 + parts[2];
-      });
-      return formatDurationHHMMSS(totalSec);
-    }
-
-    function normalizeRemoteRow(row) {
-      const id = String(row.studentId || row.Stu_ID || row.Mem_ID || row.id || "").trim().toUpperCase();
-      if (!id) return null;
-      const stdRaw = String(row.standard || row.std || "Std 1").trim();
-      const std = /^members?$/i.test(stdRaw) ? "Members" : stdRaw;
-      const completedSet = new Set(Array.isArray(row.completedToday) ? row.completedToday : []);
-      const trialTimes = {};
-
-      Object.entries(row.trialTimes || {}).forEach(([k, v]) => {
-        trialTimes[k] = formatDurationHHMMSS(v);
-      });
-
-      const trialKey = String(row.trialId || "").trim().toUpperCase();
-      const rowDate = String(row.date || row.dayKey || "").slice(0, 10);
-      if (TRIAL_KEYS.includes(trialKey)) {
-        const tmRaw = row.usedTime || row.levelTime;
-        if (tmRaw !== undefined && tmRaw !== null && String(tmRaw).trim() !== "") {
-          trialTimes[trialKey] = formatDurationHHMMSS(tmRaw);
-        }
-        const scVal = String(row.levelScore || row.score || "").trim();
-        if ((!rowDate || rowDate === getTodayKey()) && (scVal.indexOf("-100%") !== -1 || completedSet.has(trialKey))) {
-          completedSet.add(trialKey);
-        }
-      }
-
-      return {
-        id,
-        name: String(row.name || row.Name || "Student").trim(),
-        std,
-        gender: String(row.gender || row.Gender || "-").trim(),
-        whatsapp: String(row.whatsapp || row.WhatsApp || "").trim(),
-        completedToday: Array.from(completedSet),
-        trialTimes
-      };
-    }
-
-    function mergeRecords(incomingList) {
-      const map = new Map();
-
-      getLocallyRegisteredUsers().forEach(r => {
-        const norm = normalizeRemoteRow(r);
-        if (norm) map.set(norm.id, norm);
-      });
-
-      (incomingList || []).forEach(raw => {
-        const norm = normalizeRemoteRow(raw);
-        if (!norm) return;
-        const existing = map.get(norm.id);
-        if (!existing) {
-          map.set(norm.id, norm);
+        const res = await fetch(`${GAS_WEB_APP_URL}?action=getInitialData`, { cache: "no-store" });
+        const data = await res.json();
+        if (data && data.ok) {
+          state.today = data.today || new Date().toISOString().slice(0, 10);
+          state.users = data.users || {};
+          state.records = data.records || [];
+          document.getElementById("todayDatePill").textContent = `Date: ${state.today}`;
+          populateUserDropdown();
+          resolveCurrentIdAndRender();
+          setStatus("Synced with Google Sheet", "ok");
         } else {
-          existing.name = norm.name || existing.name;
-          existing.std = norm.std || existing.std;
-          existing.gender = norm.gender || existing.gender;
-          existing.whatsapp = norm.whatsapp || existing.whatsapp;
-          const mergedDone = new Set([...existing.completedToday, ...norm.completedToday]);
-          existing.completedToday = Array.from(mergedDone);
-          existing.trialTimes = { ...existing.trialTimes, ...norm.trialTimes };
-        }
-      });
-
-      allRecords = Array.from(map.values());
-    }
-
-    async function loadLmsData(showToast = false) {
-      const target = getSelectedGameTarget();
-      const banner = document.getElementById("statusBanner");
-      if (showToast) banner.textContent = `Syncing ${target.displayCode} (${target.gameCode}) sheet records...`;
-
-      try {
-        const url = `${GOOGLE_SCRIPT_URL}?action=getDashboard&gameCode=${encodeURIComponent(target.gameCode)}&date=${encodeURIComponent(getTodayKey())}`;
-        const res = await fetch(url, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          const rows = Array.isArray(data) ? data : (data.records || data.rows || data.students || []);
-          mergeRecords(rows);
-          if (showToast) banner.textContent = `Synced ${allRecords.length} record(s) for ${target.displayCode} (${getTodayKey()}).`;
+          setStatus("Sheet sync issue", "warn");
+          renderAll();
         }
       } catch (err) {
-        mergeRecords([]);
-        if (showToast) banner.textContent = `Could not reach sheet; showing locally registered users only.`;
+        console.error(err);
+        setStatus("Offline / Check GAS access", "warn");
+        renderAll();
       }
-
-      renderRosterTable();
-      if (selectedRecordId) renderTrialMatrix(selectedRecordId);
     }
 
-    function renderGameCodesGrid() {
-      const tbody = document.getElementById("gameCodesGridBody");
-      if (!tbody) return;
+    function setStatus(msg, cls) {
+      const pill = document.getElementById("idStatusPill");
+      pill.textContent = msg;
+      pill.className = "status-pill" + (cls ? ` ${cls}` : "");
+    }
 
-      const stds = [1, 2, 3, 4, 5];
-      let html = "";
+    function populateUserDropdown() {
+      const sel = document.getElementById("userPickerSelect");
+      const currentVal = sel.value;
+      sel.innerHTML = `<option value="">-- Select Registered 15-Char ID --</option>`;
 
-      stds.forEach((stdNum) => {
-        const rows = TERM2_GAME_CODES[stdNum] || [];
-        rows.forEach((r, sIdx) => {
-          const isLastInStd = sIdx === rows.length - 1;
-          html += `<tr class="${isLastInStd ? "std-group-sep" : ""}">`;
-          if (sIdx === 0) {
-            html += `<td rowspan="6" class="font-extrabold text-teal-300 bg-slate-900 term-col-sep">Std-${stdNum}</td>`;
+      const ids = Object.keys(state.users).sort((a, b) => {
+        const na = (state.users[a].name || "").toLowerCase();
+        const nb = (state.users[b].name || "").toLowerCase();
+        return na.localeCompare(nb);
+      });
+
+      ids.forEach(id => {
+        const u = state.users[id];
+        const opt = document.createElement("option");
+        opt.value = id;
+        opt.textContent = `${u.name || "Unnamed"} (${id})`;
+        sel.appendChild(opt);
+      });
+
+      if (currentVal && state.users[currentVal]) {
+        sel.value = currentVal;
+      }
+    }
+
+    function onUserDropdownChange() {
+      const chosen = document.getElementById("userPickerSelect").value;
+      if (!chosen) return;
+      document.getElementById("stuIdInput").value = chosen;
+      onIdInputChange();
+    }
+
+    async function onIdInputChange() {
+      const raw = document.getElementById("stuIdInput").value.trim().toUpperCase();
+      state.selectedId = raw;
+
+      if (raw.length === 15) {
+        localStorage.setItem("amelur_last_15_id", raw);
+        state.expandedIds[raw] = true;
+
+        // Immediate lookup from loaded users or records
+        let matchedUser = state.users[raw] || findUserFromRecords(raw);
+        if (matchedUser) {
+          displayHomeUserName(matchedUser.name, raw);
+          document.getElementById("quickRegisterBox").classList.remove("open");
+          setStatus(`Matched: ${matchedUser.name}`, "ok");
+        } else {
+          displayHomeUserName("New User (15-Char ID)", raw);
+          setStatus("Checking ID in sheet...", "");
+          try {
+            const r = await fetch(`${GAS_WEB_APP_URL}?action=getUser&studentId=${encodeURIComponent(raw)}`);
+            const info = await r.json();
+            if (info && info.registered && info.user) {
+              state.users[raw] = info.user;
+              populateUserDropdown();
+              displayHomeUserName(info.user.name, raw);
+              document.getElementById("quickRegisterBox").classList.remove("open");
+              setStatus(`Matched: ${info.user.name}`, "ok");
+            } else {
+              document.getElementById("quickRegisterBox").classList.add("open");
+              setStatus("15-char ID not registered yet", "warn");
+            }
+          } catch (_) {
+            document.getElementById("quickRegisterBox").classList.add("open");
           }
-          html += `<td class="font-bold text-slate-200 term-col-sep">${r.subj}</td>`;
+        }
+      } else {
+        displayHomeUserName(raw ? `Typing (${raw.length}/15)...` : "Enter 15-Char ID", raw);
+        document.getElementById("quickRegisterBox").classList.remove("open");
+        setStatus(raw.length > 0 ? `${raw.length}/15 characters` : "Waiting for 15-char ID", "");
+      }
 
-          r.oct.forEach((code, idx) => {
-            const isMonthly = idx === 3;
-            const cls = isMonthly ? "gc-btn-monthly" : "gc-btn-weekly";
-            const sep = isMonthly ? "term-col-sep" : "";
-            const readyCls = (code === "M514" && stdNum === 5) ? "gc-btn-ready" : "";
-            html += `<td class="${sep}"><button type="button" onclick="selectGridCodeAndLaunch('${code}', ${stdNum})" class="px-1.5 py-0.5 rounded font-mono font-bold text-[11px] cursor-pointer transition ${cls} ${readyCls}">${code}</button></td>`;
-          });
+      renderAll();
+    }
 
-          r.nov.forEach((code, idx) => {
-            const isMonthly = idx === 3;
-            const cls = isMonthly ? "gc-btn-monthly" : "gc-btn-weekly";
-            const sep = isMonthly ? "term-col-sep" : "";
-            const readyCls = (code === "M514" && stdNum === 5) ? "gc-btn-ready" : "";
-            html += `<td class="${sep}"><button type="button" onclick="selectGridCodeAndLaunch('${code}', ${stdNum})" class="px-1.5 py-0.5 rounded font-mono font-bold text-[11px] cursor-pointer transition ${cls} ${readyCls}">${code}</button></td>`;
-          });
+    function findUserFromRecords(id) {
+      const rec = state.records.find(r => r.studentId === id && r.name);
+      if (!rec) return null;
+      return { studentId: id, name: rec.name, school: rec.school || "PUPS Anjalam Melur" };
+    }
 
-          html += `<td><button type="button" onclick="selectGridCodeAndLaunch('${r.dec}', ${stdNum})" class="px-1.5 py-0.5 rounded font-mono font-bold text-[11px] cursor-pointer transition gc-btn-quarterly">${r.dec}</button></td>`;
+    function displayHomeUserName(name, id) {
+      document.getElementById("homeUserName").textContent = name || "Enter 15-Char ID";
+      document.getElementById("homeUserIdSub").textContent = id ? `[${id}]` : "";
+    }
 
-          html += `</tr>`;
+    function resolveCurrentIdAndRender() {
+      const id = state.selectedId;
+      if (id && id.length === 15) {
+        const u = state.users[id] || findUserFromRecords(id);
+        if (u) {
+          displayHomeUserName(u.name, id);
+          document.getElementById("quickRegisterBox").classList.remove("open");
+        } else {
+          displayHomeUserName("New User (15-Char ID)", id);
+          document.getElementById("quickRegisterBox").classList.add("open");
+        }
+      } else {
+        displayHomeUserName("Enter 15-Char ID", "");
+      }
+      renderAll();
+    }
+
+    async function submitQuickRegister() {
+      const id = state.selectedId.trim().toUpperCase();
+      const name = document.getElementById("regNameInput").value.trim();
+      const school = document.getElementById("regSchoolInput").value.trim() || "PUPS Anjalam Melur";
+      const whatsapp = document.getElementById("regWhatsappInput").value.trim();
+
+      if (id.length !== 15 || !name) {
+        alert("Please enter a valid 15-character ID and Name.");
+        return;
+      }
+
+      setStatus("Saving user...", "");
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "registerUser",
+            studentId: id,
+            name: name,
+            school: school,
+            whatsapp: whatsapp
+          })
         });
+        const data = await res.json();
+        if (data && data.ok) {
+          state.users[id] = data.user || { studentId: id, name, school, whatsapp };
+          document.getElementById("quickRegisterBox").classList.remove("open");
+          populateUserDropdown();
+          displayHomeUserName(state.users[id].name, id);
+          setStatus(`Registered: ${state.users[id].name}`, "ok");
+          renderAll();
+        }
+      } catch (e) {
+        setStatus("Error saving user", "warn");
+      }
+    }
+
+    function onFilterChange() {
+      renderAll();
+    }
+
+    function switchView(viewName) {
+      state.activeView = viewName;
+      document.getElementById("viewDash").classList.toggle("hidden", viewName !== "dash");
+      document.getElementById("viewDaywise").classList.toggle("hidden", viewName !== "daywise");
+      document.getElementById("viewTrialwise").classList.toggle("hidden", viewName !== "trialwise");
+
+      document.getElementById("btnViewDash").classList.toggle("active", viewName === "dash");
+      document.getElementById("btnViewDaywise").classList.toggle("active", viewName === "daywise");
+      document.getElementById("btnViewTrialwise").classList.toggle("active", viewName === "trialwise");
+      renderAll();
+    }
+
+    function getUserName(id) {
+      if (state.users[id] && state.users[id].name) return state.users[id].name;
+      const r = state.records.find(x => x.studentId === id && x.name);
+      return r ? r.name : id;
+    }
+
+    function buildMatrixForUser(studentId, gameCode) {
+      const map = {};
+      SLOTS.forEach(s => {
+        map[s.key] = {
+          key: s.key,
+          level: s.level,
+          trial: s.trial,
+          score: "-",
+          time: "-",
+          date: "",
+          completed: false,
+          playedToday: false
+        };
       });
 
-      tbody.innerHTML = html;
-    }
+      const userRecs = state.records.filter(
+        r => r.studentId === studentId && r.gameCode === gameCode
+      );
 
-    function selectGridCodeAndLaunch(displayCode, stdNum = null) {
-      if (stdNum) {
-        selectStandard(`Std ${stdNum}`);
-      }
-      const sel = document.getElementById("gameSelectInput");
-      if (sel && Array.from(sel.options).some(o => o.value === displayCode)) {
-        sel.value = displayCode;
-      }
-      const rawId = (document.getElementById("idLookupInput").value || "").trim().toUpperCase();
-      if (!rawId) {
-        document.getElementById("statusBanner").textContent = `Enter a registered Stu_ID / Mem_ID first or click "+ New User Registration".`;
-        toggleRegistrationPanel(true);
-        return;
-      }
-      const rec = allRecords.find(r => r.id === rawId);
-      if (!rec) {
-        document.getElementById("statusBanner").textContent = `ID "${rawId}" is not registered yet. Complete registration to start Level 1 - Trial 1.`;
-        document.getElementById("regIdInput").value = rawId;
-        toggleRegistrationPanel(true);
-        return;
-      }
-      const lvl = parseInt(document.getElementById("levelSelectInput").value || "1", 10);
-      const nextTrial = [1, 2, 3].find(t => !rec.completedToday.includes(`L${lvl}-T${t}`)) || 1;
-      launchTrialWithCode(displayCode, rawId, lvl, nextTrial, rec);
-    }
-
-    function selectStandard(stdName) {
-      activeStandard = stdName;
-      document.querySelectorAll(".std-tab").forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-std") === stdName);
+      userRecs.forEach(r => {
+        const key = `L${r.levelNum}-T${r.trialId}`;
+        if (!map[key]) return;
+        const isToday = (r.dateStr === state.today);
+        map[key] = {
+          key,
+          level: r.levelNum,
+          trial: r.trialId,
+          score: r.levelScore || "-",
+          time: r.levelTime || "-",
+          date: r.dateStr || "",
+          completed: true,
+          playedToday: map[key].playedToday || isToday
+        };
       });
-      renderRosterTable();
+
+      return map;
     }
 
-    function renderRosterTable() {
-      const tbody = document.getElementById("rosterTableBody");
-      const heading = document.getElementById("rosterHeading");
-      const badge = document.getElementById("rosterCountBadge");
-      const target = getSelectedGameTarget();
+    function buildPlayUrl(studentId, gameCode, level, trial) {
+      const page = GAME_PAGE_MAP[gameCode] || `${gameCode}.html`;
+      const uName = encodeURIComponent(getUserName(studentId));
+      return `${page}?studentId=${encodeURIComponent(studentId)}&name=${uName}&gameCode=${encodeURIComponent(gameCode)}&level=${level}&trial=${trial}`;
+    }
 
-      heading.textContent = `${activeStandard} — Daily Trial Status (${target.displayCode} → ${target.gameCode})`;
-      const filtered = allRecords.filter(r => r.std === activeStandard);
-      badge.textContent = `${filtered.length} ${filtered.length === 1 ? "record" : "records"}`;
+    function renderAll() {
+      renderDashboard();
+      renderDaywiseReport();
+      renderTrialwiseReport();
+    }
+
+    function renderDashboard() {
+      const tbody = document.getElementById("dashboardBody");
+      const gameCode = document.getElementById("gameCodeSelect").value;
+      const filterId = state.selectedId.trim().toUpperCase();
+
+      // Collect all valid 15-character IDs from Users & GameRecords
+      const idSet = new Set();
+      Object.keys(state.users).forEach(id => { if (id.length === 15) idSet.add(id); });
+      state.records.forEach(r => { if (r.studentId && r.studentId.length === 15) idSet.add(r.studentId); });
+      if (filterId.length === 15) idSet.add(filterId);
+
+      let ids = Array.from(idSet);
+      if (filterId.length > 0) {
+        ids = ids.filter(id => id.includes(filterId));
+      }
+
+      if (ids.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${6 + SLOTS.length}">No matching 15-character ID records found. Enter a 15-character ID above.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = "";
+      ids.forEach((id, idx) => {
+        const name = getUserName(id);
+        const matrix = buildMatrixForUser(id, gameCode);
+        const playedTodayCount = SLOTS.filter(s => matrix[s.key].playedToday).length;
+        const completedCount = SLOTS.filter(s => matrix[s.key].completed).length;
+        const nextSlot = SLOTS.find(s => !matrix[s.key].completed);
+        const isExpanded = !!state.expandedIds[id];
+
+        const tr = document.createElement("tr");
+        tr.className = "user-row" + (id === filterId ? " selected" : "");
+        tr.onclick = () => {
+          state.selectedId = id;
+          document.getElementById("stuIdInput").value = id;
+          displayHomeUserName(name, id);
+          state.expandedIds[id] = !state.expandedIds[id];
+          renderDashboard();
+        };
+
+        let nextCellHtml = `<span class="cell-done">100% Done</span>`;
+        if (nextSlot) {
+          if (matrix[nextSlot.key].playedToday) {
+            nextCellHtml = `<span class="lock-tag">🔒 ${nextSlot.key} (Today)</span>`;
+          } else {
+            nextCellHtml = `<a class="play-link" href="${buildPlayUrl(id, gameCode, nextSlot.level, nextSlot.trial)}" onclick="event.stopPropagation()">▶ ${nextSlot.key}</a>`;
+          }
+        }
+
+        let summaryCells = "";
+        SLOTS.forEach(s => {
+          const slot = matrix[s.key];
+          if (slot.completed) {
+            summaryCells += `<td class="cell-done" title="${slot.key}: ${slot.score} (${slot.time})">✓</td>`;
+          } else if (slot.playedToday) {
+            summaryCells += `<td class="cell-locked" title="${slot.key}: Locked today">🔒</td>`;
+          } else {
+            summaryCells += `<td class="cell-play" title="${slot.key}: Ready"><a class="play-link" href="${buildPlayUrl(id, gameCode, s.level, s.trial)}" onclick="event.stopPropagation()">▶</a></td>`;
+          }
+        });
+
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td><span class="id-link">${id}</span></td>
+          <td><strong>${name}</strong></td>
+          <td>${gameCode}</td>
+          <td>${playedTodayCount} today (${completedCount}/24)</td>
+          <td>${nextCellHtml}</td>
+          ${summaryCells}
+        `;
+        tbody.appendChild(tr);
+
+        // 3 Expandable / Collapsible Rows: Row 1 = GameCode/Stu_ID, Row 2 = Score, Row 3 = Time
+        if (isExpanded) {
+          const row1 = document.createElement("tr");
+          const row2 = document.createElement("tr");
+          const row3 = document.createElement("tr");
+
+          row1.innerHTML = `<td colspan="6" class="sub-row-label">▾ ${gameCode} / ${id} (${sKeyHeader()})</td>`;
+          row2.innerHTML = `<td colspan="6" class="sub-row-label">📊 Score (${name})</td>`;
+          row3.innerHTML = `<td colspan="6" class="sub-row-label">⏱ Time (${name})</td>`;
+
+          function sKeyHeader() { return isExpanded ? "Trial Link / Status" : ""; }
+
+          SLOTS.forEach(s => {
+            const slot = matrix[s.key];
+
+            // Row 1: GameCode or Trial Play Link (if not played today) / Lock badge
+            const td1 = document.createElement("td");
+            if (slot.playedToday) {
+              td1.className = "cell-locked";
+              td1.innerHTML = `<span class="lock-tag">🔒 Done</span>`;
+            } else {
+              td1.className = "cell-play";
+              td1.innerHTML = `<a class="play-link" href="${buildPlayUrl(id, gameCode, s.level, s.trial)}">▶ ${slot.key}</a>`;
+            }
+            row1.appendChild(td1);
+
+            // Row 2: Score
+            const td2 = document.createElement("td");
+            td2.textContent = slot.score;
+            if (slot.completed) td2.className = "cell-done";
+            row2.appendChild(td2);
+
+            // Row 3: Time
+            const td3 = document.createElement("td");
+            td3.textContent = slot.time;
+            if (slot.completed) td3.className = "cell-done";
+            row3.appendChild(td3);
+          });
+
+          tbody.appendChild(row1);
+          tbody.appendChild(row2);
+          tbody.appendChild(row3);
+        }
+      });
+    }
+
+    function renderDaywiseReport() {
+      const tbody = document.getElementById("daywiseBody");
+      const gameCode = document.getElementById("gameCodeSelect").value;
+      const filterId = state.selectedId.trim().toUpperCase();
+
+      const groups = {};
+      state.records.forEach(r => {
+        if (r.gameCode !== gameCode) return;
+        if (filterId && r.studentId !== filterId) return;
+        const k = `${r.dateStr || "Unknown"}__${r.studentId}`;
+        if (!groups[k]) {
+          groups[k] = {
+            date: r.dateStr || "Unknown",
+            studentId: r.studentId,
+            name: r.name || getUserName(r.studentId),
+            gameCode: r.gameCode,
+            count: 0,
+            slots: []
+          };
+        }
+        groups[k].count += 1;
+        groups[k].slots.push(`L${r.levelNum}-T${r.trialId}`);
+      });
+
+      const list = Object.values(groups).sort((a, b) => b.date.localeCompare(a.date));
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6">No daywise records for current filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(g => `
+        <tr>
+          <td>${g.date}</td>
+          <td>${g.studentId}</td>
+          <td>${g.name}</td>
+          <td>${g.gameCode}</td>
+          <td class="cell-done">${g.count}</td>
+          <td>${g.slots.join(", ")}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderTrialwiseReport() {
+      const tbody = document.getElementById("trialwiseBody");
+      const gameCode = document.getElementById("gameCodeSelect").value;
+      const filterId = state.selectedId.trim().toUpperCase();
+
+      const filtered = state.records.filter(r => {
+        if (r.gameCode !== gameCode) return false;
+        if (filterId && r.studentId !== filterId) return false;
+        return true;
+      });
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="text-slate-400 py-5">No registered records under ${activeStandard}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7">No trialwise records for current filter.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map((rec, idx) => {
-        const doneCount = rec.completedToday.length;
-        const totalTime = parseSumSeconds(rec.trialTimes);
+      tbody.innerHTML = filtered.slice().reverse().map(r => {
+        const isToday = (r.dateStr === state.today);
+        const statusHtml = isToday
+          ? `<span class="lock-tag">🔒 Locked Today</span>`
+          : `<span class="cell-done">Completed</span>`;
         return `
           <tr>
-            <td class="font-mono text-slate-400">${idx + 1}</td>
-            <td><button type="button" onclick="openStudentMatrix('${rec.id}')" class="id-link-btn">${rec.id}</button></td>
-            <td class="font-bold text-white">${rec.name}</td>
-            <td>${rec.std}</td>
-            <td>${rec.gender}</td>
-            <td><span class="px-2 py-0.5 rounded-full text-xs font-extrabold ${doneCount > 0 ? "trial-pill-done" : "trial-pill-open"}">${doneCount}/24 Today</span></td>
-            <td class="font-mono text-amber-300">${totalTime}</td>
-            <td class="flex items-center justify-center gap-1.5">
-              <button type="button" onclick="openStudentMatrix('${rec.id}')" class="bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-600 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">
-                24 Trials
-              </button>
-              <button type="button" onclick="enterAndPlayUser('${rec.id}')" class="bg-emerald-600 hover:bg-emerald-500 text-slate-950 px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">
-                Play
-              </button>
-            </td>
+            <td>${r.studentId}</td>
+            <td>${r.name || getUserName(r.studentId)}</td>
+            <td><strong>L${r.levelNum}-T${r.trialId}</strong> (${r.levelLabel || ""})</td>
+            <td>${r.levelScore || "-"}</td>
+            <td>${r.levelTime || "-"}</td>
+            <td>${r.dateStr || r.timestamp}</td>
+            <td>${statusHtml}</td>
           </tr>
         `;
       }).join("");
     }
-
-    function openStudentMatrix(id) {
-      const cleanId = String(id || "").trim().toUpperCase();
-      const record = allRecords.find(r => r.id === cleanId);
-      if (!record) {
-        document.getElementById("statusBanner").textContent = `ID "${cleanId}" not found in registered records. Opening registration...`;
-        document.getElementById("regIdInput").value = cleanId;
-        toggleRegistrationPanel(true);
-        return;
-      }
-      selectedRecordId = record.id;
-      if (record.std && record.std !== activeStandard) {
-        selectStandard(record.std);
-      }
-      document.getElementById("idLookupInput").value = record.id;
-      renderTrialMatrix(record.id);
-      document.getElementById("studentDetailSection").classList.remove("hidden");
-      document.getElementById("studentDetailSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function closeDetailPanel() {
-      selectedRecordId = null;
-      document.getElementById("studentDetailSection").classList.add("hidden");
-    }
-
-    function renderTrialMatrix(id) {
-      const record = allRecords.find(r => r.id === id);
-      if (!record) return;
-
-      const target = getSelectedGameTarget();
-      document.getElementById("detailTitle").textContent = `${record.id} — ${record.name} (${record.std}) • ${target.displayCode} (${target.fileName})`;
-      document.getElementById("detailSubtitle").textContent =
-        `Date: ${getTodayKey()} • Used Time format: HH:MM:SS • Completed once per day are disabled.`;
-
-      const timeCells = TRIAL_KEYS.map(tKey => {
-        const rawTm = record.trialTimes && record.trialTimes[tKey];
-        const tm = rawTm ? formatDurationHHMMSS(rawTm) : "--:--:--";
-        return `<td class="font-mono text-xs text-amber-300">${tm}</td>`;
-      }).join("");
-
-      const statusCells = TRIAL_KEYS.map(tKey => {
-        const isDoneToday = record.completedToday.includes(tKey);
-        const [lvlPart, trPart] = tKey.replace("L", "").split("-T");
-        if (isDoneToday) {
-          return `
-            <td>
-              <button type="button" disabled title="${tKey} already completed today" class="trial-pill-locked px-2 py-1 rounded-md text-[11px] font-extrabold opacity-60 cursor-not-allowed">
-                ${tKey} ✓
-              </button>
-            </td>
-          `;
-        }
-        return `
-          <td>
-            <button type="button" onclick="launchTrial('${record.id}', ${Number(lvlPart)}, ${Number(trPart)})" class="trial-pill-open hover:brightness-110 px-2 py-1 rounded-md text-[11px] font-extrabold cursor-pointer">
-              ${tKey}
-            </button>
-          </td>
-        `;
-      }).join("");
-
-      document.getElementById("trialMatrixBody").innerHTML = `
-        <tr>
-          <td class="font-extrabold text-amber-300 bg-slate-900 sticky left-0">Used Time</td>
-          ${timeCells}
-        </tr>
-        <tr>
-          <td class="font-extrabold text-teal-300 bg-slate-900 sticky left-0">Trial_ID</td>
-          ${statusCells}
-        </tr>
-      `;
-    }
-
-    function enterRegisteredUser() {
-      const val = (document.getElementById("idLookupInput").value || "").trim().toUpperCase();
-      if (!val) {
-        document.getElementById("statusBanner").textContent = "Enter a registered Stu_ID or Mem_ID first.";
-        return;
-      }
-      openStudentMatrix(val);
-    }
-
-    function enterAndPlayUser(id) {
-      const cleanId = String(id || "").trim().toUpperCase();
-      const rec = allRecords.find(r => r.id === cleanId);
-      if (!rec) {
-        document.getElementById("regIdInput").value = cleanId;
-        toggleRegistrationPanel(true);
-        return;
-      }
-      document.getElementById("idLookupInput").value = rec.id;
-      const lvl = parseInt(document.getElementById("levelSelectInput").value || "1", 10);
-      const nextTrial = [1, 2, 3].find(t => !rec.completedToday.includes(`L${lvl}-T${t}`)) || 1;
-      const chosen = document.getElementById("gameSelectInput")?.value || "M514";
-      launchTrialWithCode(chosen, rec.id, lvl, nextTrial, rec);
-    }
-
-    function launchTrialWithCode(displayCode, id, levelNum, trialNum, knownRecord = null) {
-      const rec = knownRecord || allRecords.find(r => r.id === id);
-      if (!rec) {
-        document.getElementById("statusBanner").textContent = `User "${id}" is not registered yet. Register to begin Level 1 - Trial 1.`;
-        document.getElementById("regIdInput").value = id;
-        toggleRegistrationPanel(true);
-        return;
-      }
-      if (rec.completedToday.includes(`L${levelNum}-T${trialNum}`)) {
-        document.getElementById("statusBanner").textContent = `Trial L${levelNum}-T${trialNum} is already completed today for ${id}.`;
-        return;
-      }
-      const target = resolveDisplayCode(displayCode);
-      const params = new URLSearchParams({
-        gameCode: target.gameCode,
-        displayCode: target.displayCode,
-        studentId: rec.id,
-        name: rec.name,
-        std: rec.std || activeStandard,
-        gender: rec.gender || "",
-        whatsapp: rec.whatsapp || "",
-        level: String(levelNum),
-        trialId: String(trialNum),
-        singleTrial: "1"
-      });
-      window.location.href = `${target.fileName}?${params.toString()}`;
-    }
-
-    function launchTrial(id, levelNum, trialNum) {
-      const chosen = document.getElementById("gameSelectInput")?.value || "M514";
-      launchTrialWithCode(chosen, id, levelNum, trialNum);
-    }
-
-    function launchSelectedGame() {
-      const rawId = (document.getElementById("idLookupInput").value || "").trim().toUpperCase();
-      if (!rawId) {
-        document.getElementById("statusBanner").textContent = "Enter a registered Stu_ID or Mem_ID to play, or register a new user.";
-        toggleRegistrationPanel(true);
-        return;
-      }
-      const rec = allRecords.find(r => r.id === rawId);
-      if (!rec) {
-        document.getElementById("statusBanner").textContent = `ID "${rawId}" is not registered yet. Complete registration to start Level 1 - Trial 1.`;
-        document.getElementById("regIdInput").value = rawId;
-        toggleRegistrationPanel(true);
-        return;
-      }
-      const lvl = parseInt(document.getElementById("levelSelectInput").value || "1", 10);
-      const nextTrial = [1, 2, 3].find(t => !rec.completedToday.includes(`L${lvl}-T${t}`)) || 1;
-      launchTrial(rec.id, lvl, nextTrial);
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("todayDateBadge").textContent = getTodayKey();
-      renderGameCodesGrid();
-      renderRosterTable();
-      loadLmsData(false).then(() => {
-        const qp = new URLSearchParams(window.location.search);
-        const qId = (qp.get("studentId") || "").trim().toUpperCase();
-        if (qId && qId !== "GUEST") {
-          openStudentMatrix(qId);
-        }
-      });
-    });
   </script>
 </body>
 </html>
-
-  
