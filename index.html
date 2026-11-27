@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMelur-LMS-26-27 | PUPS Anjalam Melur</title>
+  <title>AMelur-LMS-26-27 (T2_NovW3_M514a) | PUPS Anjalam Melur</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,7 +136,7 @@
       <div>
         <div class="flex items-center gap-2 flex-wrap">
           <span class="bg-teal-600/30 text-teal-300 border border-teal-500/50 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
-            AMelur-LMS-26-27
+            AMelur-LMS-26-27 • T2_NovW3_M514a
           </span>
           <span class="text-xs font-semibold text-slate-400">PUPS Anjalam Melur • Tamil Nadu</span>
         </div>
@@ -186,7 +186,7 @@
             Game Code
           </label>
           <select id="gameSelectInput" class="eye-input w-full rounded-xl px-3 py-2 text-sm font-bold">
-            <option value="M05">M05 — Measurements (4.1–4.8)</option>
+            <option value="T2_NovW3_M514a">T2_NovW3_M514a — Measurements (4.1–4.8)</option>
             <option value="M03">M03 — SkipCounter</option>
             <option value="E02">E02 — Days</option>
             <option value="E03">E03 — Keyboard</option>
@@ -228,7 +228,7 @@
       </div>
 
       <div id="statusBanner" class="mt-2.5 text-xs text-slate-300 font-medium">
-        Select a Standard tab below or click any Stu_ID / Mem_ID to inspect 24 trials (L1-T1 to L8-T3) with Score and Used Time rows.
+        Select a Standard tab below or click any Stu_ID / Mem_ID to inspect 24 trials (L1-T1 to L8-T3) with Score and Used Time rows for T2_NovW3_M514a.
       </div>
     </section>
 
@@ -246,7 +246,7 @@
     <section class="eye-card rounded-2xl p-3 sm:p-4">
       <div class="flex items-center justify-between gap-2 mb-2.5">
         <h2 id="rosterHeading" class="text-sm sm:text-base font-extrabold text-teal-300">
-          Std 1 — Students & Daily Trial Status
+          Std 1 — Daily Trial Status (T2_NovW3_M514a)
         </h2>
         <span id="rosterCountBadge" class="text-xs font-mono text-slate-400">0 records</span>
       </div>
@@ -315,28 +315,40 @@
 
 
 <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyDw4CuqxV5OjjB1btu_ptQ2MOa-PqjEb0GRovXrFdZXijEQnS6PBQvQuqd8UGL1Uc8/exec";
-    const TRIAL_IDS = [
-      'L1-T1','L1-T2','L1-T3',
-      'L2-T1','L2-T2','L2-T3',
-      'L3-T1','L3-T2','L3-T3',
-      'L4-T1','L4-T2','L4-T3',
-      'L5-T1','L5-T2','L5-T3',
-      'L6-T1','L6-T2','L6-T3',
-      'L7-T1','L7-T2','L7-T3',
-      'L8-T1','L8-T2','L8-T3'
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXM7qvdEFWXUGiPy-9ncmM8r78B4RwkzoqtFzI-W0YmWbYNYsinMMaY0lBWmR4gGvewg/exec";
+    const DEFAULT_GAME_CODE = "T2_NovW3_M514a";
+
+    const TRIAL_KEYS = [
+      "L1-T1","L1-T2","L1-T3",
+      "L2-T1","L2-T2","L2-T3",
+      "L3-T1","L3-T2","L3-T3",
+      "L4-T1","L4-T2","L4-T3",
+      "L5-T1","L5-T2","L5-T3",
+      "L6-T1","L6-T2","L6-T3",
+      "L7-T1","L7-T2","L7-T3",
+      "L8-T1","L8-T2","L8-T3"
     ];
 
-    let activeStandard = 'Std 1';
-    let allRecords = [];
+    const DEMO_ROSTER = [
+      { id: "STU262701001001", name: "Ananya R", std: "Std 1", gender: "F", completedToday: ["L1-T1"], trialScores: { "L1-T1": "4/4-100%" }, trialTimes: { "L1-T1": "00:00:42" } },
+      { id: "STU262701001002", name: "Karthikeyan S", std: "Std 1", gender: "M", completedToday: [], trialScores: {}, trialTimes: {} },
+      { id: "STU262702001001", name: "Divya M", std: "Std 2", gender: "F", completedToday: ["L1-T1","L1-T2"], trialScores: { "L1-T1": "4/4-100%", "L1-T2": "4/4-100%" }, trialTimes: { "L1-T1": "00:00:38", "L1-T2": "00:00:45" } },
+      { id: "STU262703001001", name: "Surya P", std: "Std 3", gender: "M", completedToday: ["L2-T1"], trialScores: { "L2-T1": "4/4-100%" }, trialTimes: { "L2-T1": "00:00:55" } },
+      { id: "STU262704001001", name: "Meenakshi K", std: "Std 4", gender: "F", completedToday: [], trialScores: {}, trialTimes: {} },
+      { id: "STU262705001001", name: "Vigneshwaran T", std: "Std 5", gender: "M", completedToday: ["L3-T1"], trialScores: { "L3-T1": "6/6-100%" }, trialTimes: { "L3-T1": "00:01:12" } },
+      { id: "MEM262700001001", name: "Durairaju R", std: "Members", gender: "M", completedToday: ["L1-T1"], trialScores: { "L1-T1": "4/4-100%" }, trialTimes: { "L1-T1": "00:00:25" } }
+    ];
+
+    let allRecords = [...DEMO_ROSTER];
+    let activeStandard = "Std 1";
     let selectedRecordId = null;
 
     function getTodayKey() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
     }
 
     function togglePageFullscreen() {
@@ -344,299 +356,274 @@
       if (!document.fullscreenElement && !document.webkitFullscreenElement) {
         if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
         else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock("landscape").catch(() => {});
+        }
       } else {
         if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
         else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
       }
     }
 
-    function selectStandard(stdLabel) {
-      activeStandard = stdLabel;
-      document.querySelectorAll('.std-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.std === stdLabel);
+    function parseSumSeconds(timesMap) {
+      let totalSec = 0;
+      Object.values(timesMap || {}).forEach(tStr => {
+        if (!tStr || typeof tStr !== "string") return;
+        const parts = tStr.split(":").map(Number);
+        if (parts.length === 3 && parts.every(n => !Number.isNaN(n))) {
+          totalSec += parts[0] * 3600 + parts[1] * 60 + parts[2];
+        }
       });
-      document.getElementById('rosterHeading').textContent = `${stdLabel} — Daily Trial Status`;
-      renderRosterTable();
+      const hh = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const mm = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const ss = String(totalSec % 60).padStart(2, "0");
+      return `${hh}:${mm}:${ss}`;
     }
 
-    function normalizeRecord(raw, idx) {
-      const id = String(
-        raw.studentId || raw.stuId || raw.memId || raw.memberId || raw.id || `ID${String(idx + 1).padStart(12, '0')}`
-      ).trim().toUpperCase();
+    function normalizeRemoteRow(row) {
+      const id = String(row.studentId || row.Stu_ID || row.Mem_ID || row.id || "").trim().toUpperCase();
+      if (!id) return null;
+      const stdRaw = String(row.standard || row.std || "Std 1").trim();
+      const std = /^members?$/i.test(stdRaw) ? "Members" : stdRaw;
+      const completedSet = new Set(Array.isArray(row.completedToday) ? row.completedToday : []);
+      const trialScores = Object.assign({}, row.trialScores || {});
+      const trialTimes = Object.assign({}, row.trialTimes || {});
 
-      const rawStd = String(raw.standard || raw.std || raw.className || raw.group || 'Std 1').trim();
-      let stdCategory = 'Std 1';
-      if (/member/i.test(rawStd)) stdCategory = 'Members';
-      else if (/5|v\b/i.test(rawStd)) stdCategory = 'Std 5';
-      else if (/4|iv\b/i.test(rawStd)) stdCategory = 'Std 4';
-      else if (/3|iii\b/i.test(rawStd)) stdCategory = 'Std 3';
-      else if (/2|ii\b/i.test(rawStd)) stdCategory = 'Std 2';
-      else if (/1|i\b/i.test(rawStd)) stdCategory = 'Std 1';
-
-      const trialsMap = {};
-      TRIAL_IDS.forEach(tId => {
-        const fromServer = raw.trials && raw.trials[tId];
-        trialsMap[tId] = {
-          score: fromServer && fromServer.score ? String(fromServer.score) : '—',
-          time: fromServer && fromServer.time ? String(fromServer.time) : '00:00:00',
-          date: fromServer && fromServer.date ? String(fromServer.date) : ''
-        };
-      });
-
-      // Merge any locally saved today submissions for this ID
-      const localStore = readLocalSubmissions();
-      const todayKey = getTodayKey();
-      const userLocal = localStore[id] && localStore[id][todayKey];
-      if (userLocal) {
-        Object.entries(userLocal).forEach(([tId, entry]) => {
-          if (trialsMap[tId]) {
-            trialsMap[tId] = {
-              score: entry.score || trialsMap[tId].score,
-              time: entry.time || trialsMap[tId].time,
-              date: todayKey
-            };
-          }
-        });
+      const trialKey = String(row.trialId || "").trim().toUpperCase();
+      const rowDate = String(row.date || row.dayKey || "").slice(0, 10);
+      if (TRIAL_KEYS.includes(trialKey)) {
+        if (row.levelScore || row.score) trialScores[trialKey] = row.levelScore || row.score;
+        if (row.usedTime || row.levelTime) trialTimes[trialKey] = row.usedTime || row.levelTime;
+        if (!rowDate || rowDate === getTodayKey()) completedSet.add(trialKey);
       }
 
       return {
         id,
-        name: String(raw.name || `Learner ${idx + 1}`).trim(),
-        stdLabel: rawStd || stdCategory,
-        stdCategory,
-        gender: String(raw.gender || '—').trim(),
-        trials: trialsMap
+        name: String(row.name || row.Name || "Student").trim(),
+        std,
+        gender: String(row.gender || row.Gender || "-").trim(),
+        completedToday: Array.from(completedSet),
+        trialScores,
+        trialTimes
       };
     }
 
-    function readLocalSubmissions() {
-      try {
-        return JSON.parse(localStorage.getItem('amelur_lms_26_27_daily') || '{}');
-      } catch (e) {
-        return {};
-      }
-    }
+    function mergeRecords(incomingList) {
+      const map = new Map();
+      DEMO_ROSTER.forEach(r => map.set(r.id, {
+        ...r,
+        completedToday: [...r.completedToday],
+        trialScores: { ...r.trialScores },
+        trialTimes: { ...r.trialTimes }
+      }));
 
-    function isTrialDoneToday(rec, tId) {
-      const todayKey = getTodayKey();
-      const tObj = rec.trials[tId];
-      if (!tObj) return false;
-      if (tObj.date === todayKey && tObj.score && tObj.score !== '—') return true;
-      const localStore = readLocalSubmissions();
-      return Boolean(localStore[rec.id] && localStore[rec.id][todayKey] && localStore[rec.id][todayKey][tId]);
-    }
-
-    function sumSecondsString(list) {
-      let totalSec = 0;
-      list.forEach(str => {
-        if (!str || typeof str !== 'string') return;
-        const parts = str.split(':').map(n => parseInt(n, 10) || 0);
-        if (parts.length === 3) totalSec += parts[0] * 3600 + parts[1] * 60 + parts[2];
-        else if (parts.length === 2) totalSec += parts[0] * 60 + parts[1];
+      (incomingList || []).forEach(raw => {
+        const norm = normalizeRemoteRow(raw);
+        if (!norm) return;
+        const existing = map.get(norm.id);
+        if (!existing) {
+          map.set(norm.id, norm);
+        } else {
+          existing.name = norm.name || existing.name;
+          existing.std = norm.std || existing.std;
+          existing.gender = norm.gender || existing.gender;
+          const mergedDone = new Set([...existing.completedToday, ...norm.completedToday]);
+          existing.completedToday = Array.from(mergedDone);
+          existing.trialScores = { ...existing.trialScores, ...norm.trialScores };
+          existing.trialTimes = { ...existing.trialTimes, ...norm.trialTimes };
+        }
       });
-      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
-      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
-      const s = String(totalSec % 60).padStart(2, '0');
-      return `${h}:${m}:${s}`;
+
+      allRecords = Array.from(map.values());
+    }
+
+    async function loadLmsData(showToast = false) {
+      const gameCode = (document.getElementById("gameSelectInput").value || DEFAULT_GAME_CODE).trim();
+      const banner = document.getElementById("statusBanner");
+      if (showToast) banner.textContent = `Syncing ${gameCode} records from Google Sheets...`;
+
+      try {
+        const url = `${GOOGLE_SCRIPT_URL}?action=getDashboard&gameCode=${encodeURIComponent(gameCode)}&date=${encodeURIComponent(getTodayKey())}`;
+        const res = await fetch(url, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          const rows = Array.isArray(data) ? data : (data.records || data.rows || data.students || []);
+          if (rows.length > 0) mergeRecords(rows);
+          if (showToast) banner.textContent = `Synced ${gameCode} for ${getTodayKey()}.`;
+        }
+      } catch (err) {
+        if (showToast) banner.textContent = `Showing cached/local ${gameCode} data (offline or CORS check).`;
+      }
+
+      renderRosterTable();
+      if (selectedRecordId) renderTrialMatrix(selectedRecordId);
+    }
+
+    function selectStandard(stdName) {
+      activeStandard = stdName;
+      document.querySelectorAll(".std-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-std") === stdName);
+      });
+      renderRosterTable();
     }
 
     function renderRosterTable() {
-      const tbody = document.getElementById('rosterTableBody');
-      const filtered = allRecords.filter(r => r.stdCategory === activeStandard);
-      document.getElementById('rosterCountBadge').textContent = `${filtered.length} records`;
+      const tbody = document.getElementById("rosterTableBody");
+      const heading = document.getElementById("rosterHeading");
+      const badge = document.getElementById("rosterCountBadge");
+      const gameCode = document.getElementById("gameSelectInput").value || DEFAULT_GAME_CODE;
+
+      heading.textContent = `${activeStandard} — Daily Trial Status (${gameCode})`;
+      const filtered = allRecords.filter(r => r.std === activeStandard);
+      badge.textContent = `${filtered.length} ${filtered.length === 1 ? "record" : "records"}`;
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="text-slate-400 py-5">No records found for ${activeStandard}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="text-slate-400 py-5">No records found under ${activeStandard}.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map((rec, i) => {
-        const doneCount = TRIAL_IDS.filter(tId => isTrialDoneToday(rec, tId)).length;
-        const timesList = TRIAL_IDS.map(tId => rec.trials[tId].time);
-        const totalUsed = sumSecondsString(timesList);
+      tbody.innerHTML = filtered.map((rec, idx) => {
+        const doneCount = rec.completedToday.length;
+        const totalTime = parseSumSeconds(rec.trialTimes);
         return `
           <tr>
-            <td class="font-mono text-slate-400">${i + 1}</td>
-            <td>
-              <button type="button" onclick="openStudentDetail('${rec.id}')" class="id-link-btn">
-                ${rec.id}
-              </button>
-            </td>
+            <td class="font-mono text-slate-400">${idx + 1}</td>
+            <td><button type="button" onclick="openStudentMatrix('${rec.id}')" class="id-link-btn">${rec.id}</button></td>
             <td class="font-bold text-white">${rec.name}</td>
-            <td>${rec.stdLabel}</td>
+            <td>${rec.std}</td>
             <td>${rec.gender}</td>
+            <td><span class="px-2 py-0.5 rounded-full text-xs font-extrabold ${doneCount > 0 ? "trial-pill-done" : "trial-pill-open"}">${doneCount}/24 Today</span></td>
+            <td class="font-mono text-amber-300">${totalTime}</td>
             <td>
-              <span class="px-2 py-0.5 rounded-full text-xs font-extrabold ${doneCount > 0 ? 'trial-pill-done' : 'trial-pill-open'}">
-                ${doneCount} / 24 Done Today
-              </span>
-            </td>
-            <td class="font-mono text-amber-300 font-bold">${totalUsed}</td>
-            <td>
-              <button
-                type="button"
-                onclick="openStudentDetail('${rec.id}')"
-                class="bg-slate-800 hover:bg-teal-700 text-teal-200 border border-slate-600 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer"
-              >24 Trials</button>
+              <button type="button" onclick="openStudentMatrix('${rec.id}')" class="bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-600 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">
+                24 Trials
+              </button>
             </td>
           </tr>
         `;
-      }).join('');
+      }).join("");
     }
 
-    function openStudentDetail(id) {
-      const cleanId = String(id || '').trim().toUpperCase();
-      if (!cleanId) return;
-      document.getElementById('idLookupInput').value = cleanId;
-
-      let rec = allRecords.find(r => r.id === cleanId);
-      if (!rec) {
-        rec = normalizeRecord({ studentId: cleanId, name: cleanId, standard: activeStandard }, allRecords.length);
-        allRecords.push(rec);
-        renderRosterTable();
+    function openStudentMatrix(id) {
+      const cleanId = String(id || "").trim().toUpperCase();
+      const record = allRecords.find(r => r.id === cleanId);
+      if (!record) {
+        document.getElementById("statusBanner").textContent = `ID "${cleanId}" not found in current roster.`;
+        return;
       }
-
-      selectedRecordId = rec.id;
-      document.getElementById('detailTitle').textContent =
-        `${rec.id} — ${rec.name} (${rec.stdLabel})`;
-      document.getElementById('detailSubtitle').textContent =
-        `Today (${getTodayKey()}): Completed trials are disabled once per day. Click an enabled Trial_ID to play.`;
-
-      const tbody = document.getElementById('trialMatrixBody');
-      const trialIdCells = TRIAL_IDS.map(tId => {
-        const doneToday = isTrialDoneToday(rec, tId);
-        const [lvlPart, trPart] = tId.replace('L', '').split('-T');
-        if (doneToday) {
-          return `<td><span class="inline-block px-1.5 py-0.5 rounded text-xs font-mono font-bold trial-pill-locked" title="Completed today">${tId} (Done)</span></td>`;
-        }
-        return `
-          <td>
-            <button
-              type="button"
-              onclick="launchTrialForUser('${rec.id}', '${encodeURIComponent(rec.name)}', ${lvlPart}, ${trPart})"
-              class="px-1.5 py-0.5 rounded text-xs font-mono font-extrabold trial-pill-open hover:bg-sky-500 hover:text-slate-950 cursor-pointer"
-              title="Start ${tId}"
-            >${tId}</button>
-          </td>
-        `;
-      }).join('');
-
-      const scoreCells = TRIAL_IDS.map(tId => {
-        const sc = rec.trials[tId].score;
-        const cls = sc !== '—' ? 'text-emerald-300 font-bold' : 'text-slate-500';
-        return `<td class="font-mono text-xs ${cls}">${sc}</td>`;
-      }).join('');
-
-      const timeCells = TRIAL_IDS.map(tId => {
-        const tm = rec.trials[tId].time;
-        return `<td class="font-mono text-xs text-amber-200">${tm}</td>`;
-      }).join('');
-
-      tbody.innerHTML = `
-        <tr class="bg-slate-900/70">
-          <td class="font-extrabold text-sky-300 sticky left-0 bg-slate-900">Trial_ID</td>
-          ${trialIdCells}
-        </tr>
-        <tr>
-          <td class="font-extrabold text-emerald-300 sticky left-0 bg-slate-950">Score</td>
-          ${scoreCells}
-        </tr>
-        <tr>
-          <td class="font-extrabold text-amber-300 sticky left-0 bg-slate-950">Used Time</td>
-          ${timeCells}
-        </tr>
-      `;
-
-      const section = document.getElementById('studentDetailSection');
-      section.classList.remove('hidden');
-      section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      selectedRecordId = record.id;
+      document.getElementById("idLookupInput").value = record.id;
+      renderTrialMatrix(record.id);
+      document.getElementById("studentDetailSection").classList.remove("hidden");
+      document.getElementById("studentDetailSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function closeDetailPanel() {
       selectedRecordId = null;
-      document.getElementById('studentDetailSection').classList.add('hidden');
+      document.getElementById("studentDetailSection").classList.add("hidden");
+    }
+
+    function renderTrialMatrix(id) {
+      const record = allRecords.find(r => r.id === id);
+      if (!record) return;
+
+      const gameCode = document.getElementById("gameSelectInput").value || DEFAULT_GAME_CODE;
+      document.getElementById("detailTitle").textContent = `${record.id} — ${record.name} (${record.std}) • ${gameCode}`;
+      document.getElementById("detailSubtitle").textContent =
+        `Date: ${getTodayKey()} • Completed once per day are disabled; remaining Trial_IDs are enabled for today.`;
+
+      const scoreCells = TRIAL_KEYS.map(tKey => {
+        const sc = (record.trialScores && record.trialScores[tKey]) ? record.trialScores[tKey] : "-";
+        return `<td class="font-mono text-xs font-bold text-emerald-300">${sc}</td>`;
+      }).join("");
+
+      const timeCells = TRIAL_KEYS.map(tKey => {
+        const tm = (record.trialTimes && record.trialTimes[tKey]) ? record.trialTimes[tKey] : "--:--:--";
+        return `<td class="font-mono text-xs text-amber-300">${tm}</td>`;
+      }).join("");
+
+      const statusCells = TRIAL_KEYS.map(tKey => {
+        const isDoneToday = record.completedToday.includes(tKey);
+        const [lvlPart, trPart] = tKey.replace("L", "").split("-T");
+        if (isDoneToday) {
+          return `
+            <td>
+              <button type="button" disabled title="${tKey} already completed today" class="trial-pill-locked px-2 py-1 rounded-md text-[11px] font-extrabold opacity-60 cursor-not-allowed">
+                ${tKey} ✓
+              </button>
+            </td>
+          `;
+        }
+        return `
+          <td>
+            <button type="button" onclick="launchTrial('${record.id}', ${Number(lvlPart)}, ${Number(trPart)})" class="trial-pill-open hover:brightness-110 px-2 py-1 rounded-md text-[11px] font-extrabold cursor-pointer">
+              ${tKey}
+            </button>
+          </td>
+        `;
+      }).join("");
+
+      document.getElementById("trialMatrixBody").innerHTML = `
+        <tr>
+          <td class="font-extrabold text-sky-300 bg-slate-900 sticky left-0">Score</td>
+          ${scoreCells}
+        </tr>
+        <tr>
+          <td class="font-extrabold text-amber-300 bg-slate-900 sticky left-0">Used Time</td>
+          ${timeCells}
+        </tr>
+        <tr>
+          <td class="font-extrabold text-teal-300 bg-slate-900 sticky left-0">Trial_ID</td>
+          ${statusCells}
+        </tr>
+      `;
     }
 
     function handleIdLookup() {
-      const val = document.getElementById('idLookupInput').value.trim().toUpperCase();
+      const val = (document.getElementById("idLookupInput").value || "").trim().toUpperCase();
       if (!val) {
-        document.getElementById('statusBanner').textContent = 'Enter a Stu_ID or Mem_ID first.';
+        document.getElementById("statusBanner").textContent = "Enter a 15-character Stu_ID or Mem_ID first.";
         return;
       }
-      openStudentDetail(val);
+      openStudentMatrix(val);
     }
 
-    function launchTrialForUser(studentId, encodedName, levelNum, trialNum) {
-      const gameCode = document.getElementById('gameSelectInput').value || 'M05';
-      const targetPage = gameCode === 'M05' ? 'M05.html' : `${gameCode}.html`;
+    function launchTrial(id, levelNum, trialNum) {
+      const rec = allRecords.find(r => r.id === id);
+      if (rec && rec.completedToday.includes(`L${levelNum}-T${trialNum}`)) {
+        document.getElementById("statusBanner").textContent = `Trial L${levelNum}-T${trialNum} is already completed today for ${id}.`;
+        return;
+      }
+      const gameCode = document.getElementById("gameSelectInput").value || DEFAULT_GAME_CODE;
       const params = new URLSearchParams({
         gameCode,
-        studentId,
-        name: decodeURIComponent(encodedName || studentId),
+        studentId: id,
+        name: rec ? rec.name : "Student",
+        std: rec ? rec.std : activeStandard,
+        gender: rec ? rec.gender : "",
         level: String(levelNum),
         trialId: String(trialNum),
-        singleTrial: '1'
+        singleTrial: "1"
       });
-      window.location.href = `${targetPage}?${params.toString()}`;
+      window.location.href = `M05.html?${params.toString()}`;
     }
 
     function launchSelectedGame() {
-      const studentId = (document.getElementById('idLookupInput').value.trim() || 'GUEST').toUpperCase();
-      const gameCode = document.getElementById('gameSelectInput').value || 'M05';
-      const levelNum = document.getElementById('levelSelectInput').value || '1';
-      const targetPage = gameCode === 'M05' ? 'M05.html' : `${gameCode}.html`;
-      const params = new URLSearchParams({
-        gameCode,
-        studentId,
-        name: studentId,
-        level: String(levelNum),
-        trialId: '1'
-      });
-      window.location.href = `${targetPage}?${params.toString()}`;
+      const rawId = (document.getElementById("idLookupInput").value || "").trim().toUpperCase();
+      const lvl = parseInt(document.getElementById("levelSelectInput").value || "1", 10);
+      const rec = allRecords.find(r => r.id === rawId);
+      const nextTrial = rec ? ([1, 2, 3].find(t => !rec.completedToday.includes(`L${lvl}-T${t}`)) || 1) : 1;
+      launchTrial(rawId || "GUEST", lvl, nextTrial);
     }
 
-    async function loadLmsData(showFeedback = false) {
-      const banner = document.getElementById('statusBanner');
-      if (showFeedback) banner.textContent = 'Syncing with Google Sheet...';
-
-      try {
-        const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getDashboardData`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        const rows = Array.isArray(data.records) ? data.records : (Array.isArray(data) ? data : []);
-        if (rows.length > 0) {
-          allRecords = rows.map((r, idx) => normalizeRecord(r, idx));
-          renderRosterTable();
-          if (selectedRecordId) openStudentDetail(selectedRecordId);
-          banner.textContent = `Synced ${allRecords.length} records from Google Sheet.`;
-          return;
-        }
-      } catch (e) {
-        // Fallback when sheet returns empty or CORS/network differs
-      }
-
-      if (!allRecords.length) {
-        allRecords = [
-          normalizeRecord({ studentId: 'PUPS26270010001', name: 'Anbu', standard: 'Std 1', gender: 'Boy' }, 0),
-          normalizeRecord({ studentId: 'PUPS26270020001', name: 'Kaviya', standard: 'Std 2', gender: 'Girl' }, 1),
-          normalizeRecord({ studentId: 'PUPS26270030001', name: 'Karthik', standard: 'Std 3', gender: 'Boy' }, 2),
-          normalizeRecord({ studentId: 'PUPS26270040001', name: 'Kavitha', standard: 'Std 4', gender: 'Girl' }, 3),
-          normalizeRecord({ studentId: 'PUPS26270050001', name: 'Senthamizh', standard: 'Std 5', gender: 'Boy' }, 4),
-          normalizeRecord({ studentId: 'PUPS2627MEM0001', name: 'Staff Member 1', standard: 'Members', gender: '—' }, 5)
-        ];
-        renderRosterTable();
-      }
-      banner.textContent = showFeedback
-        ? 'Checked Google Sheet endpoint; showing available records and local daily trial log.'
-        : 'Ready. Click any Stu_ID / Mem_ID to view its 24 trials (L1-T1 to L8-T3) with Score and Used Time rows.';
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('todayDateBadge').textContent = getTodayKey();
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("todayDateBadge").textContent = getTodayKey();
+      renderRosterTable();
       loadLmsData(false);
     });
   </script>
 </body>
-</html>  
+</html>
 
 
-
+  
