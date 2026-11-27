@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game T2_NovW3_M514a - Measurements (4.1 - 4.8) | AMelur-LMS-26-27</title>
+  <title>Game T2_NovW3_M514a - Measurements (4.1 - 4.8) | AMelur-LMS-26-27T2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -201,7 +201,7 @@
         <button type="button" onclick="goToHomepageReports()" class="bg-sky-600 hover:bg-sky-500 text-slate-950 font-extrabold px-2.5 py-0.5 rounded-md transition cursor-pointer">
           ← Home & Reports
         </button>
-        <span class="bg-emerald-600 text-white font-bold px-2.5 py-0.5 rounded-md tracking-wide">AMelur-LMS-26-27</span>
+        <span class="bg-emerald-600 text-white font-bold px-2.5 py-0.5 rounded-md tracking-wide">AMelur-LMS-26-27T2</span>
         <span class="text-slate-300 font-semibold truncate" id="studentInfoBadge">T2_NovW3_M514a • Measurements</span>
       </div>
       <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 shrink-0">
@@ -220,7 +220,7 @@
         <h1 id="mainQuestionTitle" class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">Write the length of the ribbon in metres.</h1>
       </div>
       <span id="conversionHintBadge" class="text-xs font-semibold text-sky-950 bg-white/90 px-2.5 py-0.5 rounded-full border border-sky-300">
-        100% score required per trial • Used Time tracked
+        100% score required per trial • Used Time (HH:MM:SS) tracked
       </span>
     </header>
 
@@ -261,113 +261,219 @@
 
 
 
-
-  
-<!-- LMS Completion & Submission Summary Modal -->
-  <div id="completionModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-emerald-400 text-center space-y-4">
-      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-extrabold">
-        ★
-      </div>
-      <h2 class="text-xl font-extrabold text-slate-900">Congratulations!</h2>
-      <p class="text-sm text-slate-600 font-medium" id="completionSubText">
-        You have completed all levels of T2_NovW3_M514a (Level1-T2_NovW3_M514a-4.1 through Level8-T2_NovW3_M514a-4.8) with 100% score!
-      </p>
-
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-left text-xs sm:text-sm space-y-1.5">
-        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Stu_ID / Mem_ID:</span> <span class="font-bold text-indigo-700" id="sumStudentId">--</span></div>
-        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Name:</span> <span class="font-bold text-slate-800" id="sumStudentName">--</span></div>
-        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level1-T2_NovW3_M514a-4.1:</span> <span class="font-bold text-blue-700" id="sumL1">--</span></div>
-        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level2-T2_NovW3_M514a-4.2:</span> <span class="font-bold text-purple-700" id="sumL2">--</span></div>
-        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level3-T2_NovW3_M514a-4.3:</span> <span class="font-bold text-emerald-700" id="sumL3">--</span></div>
-        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level4-T2_NovW3_M514a-4.4:</span> <span class="font-bold text-pink-700" id="sumL4">--</span></div>
-        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level5-T2_NovW3_M514a-4.5:</span> <span class="font-bold text-sky-700" id="sumL5">--</span></div>
-        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level6-T2_NovW3_M514a-4.6:</span> <span class="font-bold text-orange-700" id="sumL6">--</span></div>
-        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level7-T2_NovW3_M514a-4.7:</span> <span class="font-bold text-indigo-700" id="sumL7">--</span></div>
-        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level8-T2_NovW3_M514a-4.8:</span> <span class="font-bold text-fuchsia-700" id="sumL8">--</span></div>
-        <div class="flex justify-between border-t pt-1.5"><span class="text-slate-700 font-bold">Total Score & Used Time:</span> <span class="font-extrabold text-emerald-600" id="sumTotal">--</span></div>
-        <div class="flex justify-between"><span class="text-slate-500 font-semibold">LMS Status:</span> <span class="font-bold text-amber-600" id="sumSyncStatus">Saved to AMelur-LMS-26-27 ✓</span></div>
-      </div>
-
-      <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-        <button onclick="playAgainFullGame()" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer">
-          Play Again
-        </button>
-        <button type="button" onclick="goToHomepageReports()" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm cursor-pointer">
-          Home & Reports
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Password Modal to Skip Directly to Next Level -->
-  <div id="skipPasswordModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-slate-300 text-center space-y-3.5">
-      <div class="w-11 h-11 bg-slate-100 text-slate-700 rounded-full flex items-center justify-center mx-auto text-xl font-extrabold">
-        →
-      </div>
-      <h3 class="text-lg font-extrabold text-slate-900">Next Level</h3>
-      <p class="text-xs sm:text-sm text-slate-600 font-medium" id="skipModalSubText">
-        Enter password to go to the next level.
-      </p>
-      <input
-        type="password"
-        id="skipPasswordInput"
-        placeholder="Password"
-        onkeydown="if(event.key === 'Enter') verifySkipPassword()"
-        class="w-full px-3.5 py-2.5 text-center font-bold text-slate-800 border-2 border-slate-300 focus:border-indigo-500 rounded-xl outline-none"
-      />
-      <div id="skipPasswordError" class="hidden text-xs font-bold text-rose-600">
-        Incorrect password. Please try again.
-      </div>
-      <div class="flex gap-2.5 pt-1">
-        <button onclick="closeSkipLevelModal()" class="flex-1 py-2 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm cursor-pointer">
-          Cancel
-        </button>
-        <button onclick="verifySkipPassword()" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm cursor-pointer">
-          Go →
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwHVV_wvLcWfiQV8CPULQhRDY7Y6-tUY1RAmqy_uvVJWrn2XeyR4czISvB_cg0EYmMQsg/exec";
-    const TEACHER_SKIP_PASSWORD = "pups";
+<script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzg84FfscaRRhsdzyHL6I8vYtoo7razrV9LTxoAQcmsehx9heH-ZxmVHS8z5xRIJLrd-A/exec";
+    const GAME_FILE_NAME = "T2_NovW3_M514a.html";
+    const DEFAULT_GAME_CODE = "T2_NovW3_M514a";
 
     const urlParams = new URLSearchParams(window.location.search);
-    const parsedInitialLevel = Math.min(8, Math.max(1, parseInt(urlParams.get('level') || '1', 10) || 1));
-    const parsedInitialTrial = Math.min(3, Math.max(1, parseInt(urlParams.get('trialId') || '1', 10) || 1));
+    const paramGameCodeRaw = (urlParams.get("gameCode") || "").trim();
+    const ACTIVE_GAME_CODE = (!paramGameCodeRaw || paramGameCodeRaw === "M514") ? DEFAULT_GAME_CODE : paramGameCodeRaw;
+    const DISPLAY_GAME_CODE = (urlParams.get("displayCode") || "").trim() || (ACTIVE_GAME_CODE === DEFAULT_GAME_CODE ? "M514" : ACTIVE_GAME_CODE);
+    const SESSION_STUDENT_ID = (urlParams.get("studentId") || urlParams.get("stuId") || urlParams.get("memberId") || urlParams.get("memId") || urlParams.get("userId") || "GUEST").trim().toUpperCase();
+    const SESSION_NAME = (urlParams.get("name") || "").trim() || "Student";
+    const SESSION_SCHOOL = (urlParams.get("school") || "").trim() || "PUPS Anjalam Melur";
+    const SESSION_STD = (urlParams.get("std") || urlParams.get("standard") || "").trim();
+    const SESSION_GENDER = (urlParams.get("gender") || "").trim();
+    const SESSION_WHATSAPP = (urlParams.get("whatsapp") || "").trim();
+    const INITIAL_LEVEL = Math.min(8, Math.max(1, parseInt(urlParams.get("level") || "1", 10) || 1));
+    const INITIAL_TRIAL = Math.min(3, Math.max(1, parseInt(urlParams.get("trialId") || urlParams.get("trial") || "1", 10) || 1));
+    const SINGLE_TRIAL_MODE = (urlParams.get("singleTrial") === "1" || urlParams.get("singleTrial") === "true");
 
-    const lmsContext = {
-      gameCode: (urlParams.get('gameCode') || 'T2_NovW3_M514a').trim(),
-      displayCode: (urlParams.get('displayCode') || 'M514').trim(),
-      studentId: (urlParams.get('studentId') || urlParams.get('stuId') || 'GUEST').trim().toUpperCase(),
-      name: (urlParams.get('name') || 'Student').trim(),
-      school: (urlParams.get('school') || 'PUPS Anjalam Melur').trim(),
-      standard: (urlParams.get('std') || '').trim(),
-      gender: (urlParams.get('gender') || '').trim(),
-      whatsapp: (urlParams.get('whatsapp') || '').trim(),
-      initialLevel: parsedInitialLevel,
-      initialTrial: parsedInitialTrial,
-      singleTrial: urlParams.get('singleTrial') === '1'
+    const TRIAL_LOCK_STORAGE_KEY = `amelur_t2_trial_locks_${ACTIVE_GAME_CODE}_${SESSION_STUDENT_ID}`;
+    const ADMIN_SKIP_PASSCODE = "2026";
+
+    const LEVEL_META = {
+      1: { code: "4.1", title: "Write the length of the ribbon in metres.", hint: "1 m = 100 cm • Drag or tap an answer card into each pink box", headerClass: "textbook-header-l1", badgeClass: "badge-l1", totalItems: 36, passScore: 36 },
+      2: { code: "4.2", title: "Write the distance between each pair of places in km and m.", hint: "1 km = 1000 m • Type km and m, then click Check Answers", headerClass: "textbook-header-l2", badgeClass: "badge-l2", totalItems: 12, passScore: 12 },
+      3: { code: "4.3", title: "Write the measurements in fractional form.", hint: "1 m = 100 cm • 1 km = 1000 m • Choose unit and fraction", headerClass: "textbook-header-l3", badgeClass: "badge-l3", totalItems: 12, passScore: 12 },
+      4: { code: "4.4", title: "Convert the given distances into metres.", hint: "1 km = 1000 m • Choose unit (km / m) and write metres", headerClass: "textbook-header-l4", badgeClass: "badge-l4", totalItems: 12, passScore: 12 },
+      5: { code: "4.5", title: "Match the weights with their gram equivalents and weight stones.", hint: "1 kg = 1000 g • Click a weight, then its grams, then its stone", headerClass: "textbook-header-l5", badgeClass: "badge-l5", totalItems: 12, passScore: 12 },
+      6: { code: "4.6", title: "Select the weight stones to weigh the given items and write kg and g.", hint: "Click weight stones to match the item weight, then fill ___ kg ___ g", headerClass: "textbook-header-l6", badgeClass: "badge-l6", totalItems: 10, passScore: 10 },
+      7: { code: "4.7", title: "Add or subtract the given weights in kg and g.", hint: "1 kg = 1000 g • Enter kg and g in each row and click Check Answers", headerClass: "textbook-header-l7", badgeClass: "badge-l7", totalItems: 12, passScore: 12 },
+      8: { code: "4.8", title: "Choose the correct answer for each measurement question.", hint: "Read each question carefully and select one option per item", headerClass: "textbook-header-l8", badgeClass: "badge-l8", totalItems: 12, passScore: 12 }
     };
 
-    function goToHomepageReports() {
-      const target = new URL("index.html", window.location.href);
-      if (lmsContext.studentId && lmsContext.studentId !== "GUEST") {
-        target.searchParams.set("studentId", lmsContext.studentId);
+    const OPTION_POOL_L1 = [
+      { id: "opt-1-2", num: 1, den: 2, label: "1/2 m" },
+      { id: "opt-1-4", num: 1, den: 4, label: "1/4 m" },
+      { id: "opt-3-4", num: 3, den: 4, label: "3/4 m" },
+      { id: "opt-1-5", num: 1, den: 5, label: "1/5 m" },
+      { id: "opt-2-5", num: 2, den: 5, label: "2/5 m" },
+      { id: "opt-3-5", num: 3, den: 5, label: "3/5 m" },
+      { id: "opt-4-5", num: 4, den: 5, label: "4/5 m" },
+      { id: "opt-1-10", num: 1, den: 10, label: "1/10 m" },
+      { id: "opt-3-10", num: 3, den: 10, label: "3/10 m" },
+      { id: "opt-7-10", num: 7, den: 10, label: "7/10 m" },
+      { id: "opt-9-10", num: 9, den: 10, label: "9/10 m" },
+      { id: "opt-1-20", num: 1, den: 20, label: "1/20 m" }
+    ];
+
+    const L2_PAIRS = [
+      { from: "Pon Nagar", to: "Koodal Nagar", km: 2, m: 450, display: "2,450 m" },
+      { from: "Pasumai Nagar", to: "Thendral Nagar", km: 3, m: 600, display: "3,600 m" },
+      { from: "Valar Nagar", to: "Anbu Nagar", km: 4, m: 250, display: "4,250 m" },
+      { from: "Muthu Nagar", to: "Pothigai Nagar", km: 5, m: 800, display: "5,800 m" },
+      { from: "Kaveri Nagar", to: "Bharathi Nagar", km: 1, m: 750, display: "1,750 m" },
+      { from: "Mullai Nagar", to: "Kurinji Nagar", km: 6, m: 300, display: "6,300 m" }
+    ];
+
+    const L3_ITEMS = [
+      { given: "1 m 50 cm", unit: "m", whole: 1, num: 1, den: 2 },
+      { given: "5 km 750 m", unit: "km", whole: 5, num: 3, den: 4 },
+      { given: "2 m 25 cm", unit: "m", whole: 2, num: 1, den: 4 },
+      { given: "7 km 500 m", unit: "km", whole: 7, num: 1, den: 2 },
+      { given: "3 m 75 cm", unit: "m", whole: 3, num: 3, den: 4 },
+      { given: "9 km 250 m", unit: "km", whole: 9, num: 1, den: 4 }
+    ];
+
+    const L4_ROWS = [
+      { id: "r1", subject: "Aravindhan", verb: "walks", distText: "3/4 km", unit: "km", meters: 750 },
+      { id: "r2", subject: "Kavitha", verb: "cycles", distText: "1 1/2 km", unit: "km", meters: 1500 },
+      { id: "r3", subject: "Thirumurugan", verb: "runs", distText: "2 1/4 km", unit: "km", meters: 2250 },
+      { id: "r4", subject: "Deepika", verb: "jogs", distText: "4 3/4 km", unit: "km", meters: 4750 }
+    ];
+
+    const L5_ITEMS = [
+      { id: "w1", kgText: "1 kg", grams: "1000 g", stone: "1 kg stone" },
+      { id: "w2", kgText: "1/2 kg", grams: "500 g", stone: "500 g stone" },
+      { id: "w3", kgText: "1/4 kg", grams: "250 g", stone: "250 g stone" },
+      { id: "w4", kgText: "3/4 kg", grams: "750 g", stone: "500 g + 250 g" }
+    ];
+
+    const STONE_VALUES = [
+      { label: "2 kg", grams: 2000 },
+      { label: "1 kg", grams: 1000 },
+      { label: "500 g", grams: 500 },
+      { label: "200 g", grams: 200 },
+      { label: "100 g", grams: 100 },
+      { label: "50 g", grams: 50 }
+    ];
+
+    const L6_QUESTIONS = [
+      { item: "Rice Bag", targetGrams: 3750, ansKg: 3, ansG: 750, hint: "3 3/4 kg" },
+      { item: "Sugar Packet", targetGrams: 1500, ansKg: 1, ansG: 500, hint: "1 1/2 kg" },
+      { item: "Wheat Sack", targetGrams: 2250, ansKg: 2, ansG: 250, hint: "2 1/4 kg" },
+      { item: "Dhal Pouch", targetGrams: 1250, ansKg: 1, ansG: 250, hint: "1 1/4 kg" },
+      { item: "Groundnut Tin", targetGrams: 2750, ansKg: 2, ansG: 750, hint: "2 3/4 kg" }
+    ];
+
+    const L7_ROWS = [
+      { expr: "2 kg 400 g + 1 kg 350 g", ansKg: 3, ansG: 750 },
+      { expr: "4 kg 650 g + 2 kg 250 g", ansKg: 6, ansG: 900 },
+      { expr: "5 kg 800 g - 2 kg 300 g", ansKg: 3, ansG: 500 },
+      { expr: "7 kg 500 g - 3 kg 750 g", ansKg: 3, ansG: 750 },
+      { expr: "3 kg 450 g + 4 kg 650 g", ansKg: 8, ansG: 100 },
+      { expr: "6 kg 200 g - 1 kg 450 g", ansKg: 4, ansG: 750 }
+    ];
+
+    const L8_QUESTIONS = [
+      { q: "1 metre is equal to how many centimetres?", opts: ["10 cm", "100 cm", "1000 cm"], ans: "100 cm" },
+      { q: "Half of 1 kilometre is:", opts: ["500 m", "250 m", "750 m"], ans: "500 m" },
+      { q: "Three-quarters of 1 kg is:", opts: ["250 g", "500 g", "750 g"], ans: "750 g" },
+      { q: "350 cm written in metres and cm is:", opts: ["3 m 50 cm", "35 m", "0 m 35 cm"], ans: "3 m 50 cm" },
+      { q: "2 km 250 m in metres is:", opts: ["225 m", "2250 m", "2500 m"], ans: "2250 m" },
+      { q: "1/4 of 1 metre in centimetres is:", opts: ["20 cm", "25 cm", "50 cm"], ans: "25 cm" }
+    ];
+
+    let currentLevel = INITIAL_LEVEL;
+    let currentTrial = INITIAL_TRIAL;
+    let totalScore = 0;
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+    let currentQuestions = [];
+    let activeOptions = [];
+    let selectedOptionId = null;
+    let l5Selected = { left: null, mid: null, right: null };
+    let l5Matches = [];
+    let l6SelectedStones = [[], [], [], [], []];
+    let l8Selected = {};
+    let isTrialSubmitted = false;
+    let isSubmittingLog = false;
+    let trialRecords = [];
+    let completedTodaySet = new Set();
+
+    function formatSecondsHHMMSS(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const hh = String(Math.floor(s / 3600)).padStart(2, "0");
+      const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    function normalizeDurationHHMMSS(val) {
+      if (typeof val === "number" && !Number.isNaN(val)) return formatSecondsHHMMSS(val);
+      const str = String(val || "").trim();
+      if (/^\d{2}:\d{2}:\d{2}$/.test(str)) return str;
+      const parts = str.split(":").map(Number);
+      if (parts.length === 3 && parts.every(n => !Number.isNaN(n))) {
+        return formatSecondsHHMMSS(parts[0] * 3600 + parts[1] * 60 + parts[2]);
       }
-      window.location.href = target.toString();
+      if (parts.length === 2 && parts.every(n => !Number.isNaN(n))) {
+        return formatSecondsHHMMSS(parts[0] * 60 + parts[1]);
+      }
+      return formatSecondsHHMMSS(elapsedSeconds);
+    }
+
+    function getTodayDateKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    function getTrialLockKey(lvl, tr) {
+      return `${getTodayDateKey()}_L${lvl}-T${tr}`;
+    }
+
+    function loadTrialLocks() {
+      try {
+        const raw = localStorage.getItem(TRIAL_LOCK_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        const today = getTodayDateKey();
+        completedTodaySet = new Set((Array.isArray(parsed) ? parsed : []).filter(k => String(k).startsWith(today)));
+      } catch (e) {
+        completedTodaySet = new Set();
+      }
+    }
+
+    function saveTrialLock(lvl, tr) {
+      completedTodaySet.add(getTrialLockKey(lvl, tr));
+      try {
+        localStorage.setItem(TRIAL_LOCK_STORAGE_KEY, JSON.stringify(Array.from(completedTodaySet)));
+      } catch (e) {}
+      refreshTrialButtonsUI();
+    }
+
+    function isTrialCompletedToday(lvl, tr) {
+      return completedTodaySet.has(getTrialLockKey(lvl, tr));
+    }
+
+    function refreshTrialButtonsUI() {
+      [1, 2, 3].forEach(t => {
+        const btn = document.getElementById(`trial${t}Btn`);
+        if (!btn) return;
+        const locked = isTrialCompletedToday(currentLevel, t);
+        btn.disabled = locked;
+        btn.classList.toggle("opacity-40", locked);
+        btn.classList.toggle("cursor-not-allowed", locked);
+        btn.classList.toggle("cursor-pointer", !locked);
+        btn.title = locked ? `L${currentLevel}-T${t} already completed today` : `Start Trial ${t}`;
+      });
+    }
+
+    function goToHomepageReports() {
+      const params = new URLSearchParams();
+      if (SESSION_STUDENT_ID && SESSION_STUDENT_ID !== "GUEST") params.set("studentId", SESSION_STUDENT_ID);
+      if (DISPLAY_GAME_CODE) params.set("gameCode", DISPLAY_GAME_CODE);
+      window.location.href = `index.html${params.toString() ? `?${params.toString()}` : ""}`;
     }
 
     function toggleLandscapeFullscreen() {
-      const elem = document.documentElement;
+      const target = document.getElementById("lmsGameShell") || document.documentElement;
       if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        if (elem.requestFullscreen) elem.requestFullscreen().catch(() => {});
-        else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
+        if (target.requestFullscreen) target.requestFullscreen().catch(() => {});
+        else if (target.webkitRequestFullscreen) target.webkitRequestFullscreen();
         if (screen.orientation && screen.orientation.lock) {
-          screen.orientation.lock('landscape').catch(() => {});
+          screen.orientation.lock("landscape").catch(() => {});
         }
       } else {
         if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
@@ -375,585 +481,670 @@
       }
     }
 
-    let activeRulerMode = 'cm_m';
-    let rulerPointerSteps = 0;
-
-    const RULER_MODES = {
-      mm_cm: {
-        label: 'm.m. & c.m.', subUnit: 'm.m.', mainUnit: 'c.m.', subPerMain: 10, maxMain: 30,
-        stepSize: 1, pxPerStep: 4, minorEvery: 1, midEvery: 5, majorEvery: 10,
-        formatReadout(steps) { return `${steps} m.m. = ${Math.floor(steps / 10)} c.m. ${steps % 10} m.m.`; }
-      },
-      cm_m: {
-        label: 'c.m. & m.', subUnit: 'c.m.', mainUnit: 'm.', subPerMain: 100, maxMain: 5,
-        stepSize: 5, pxPerStep: 12.5, minorEvery: 1, midEvery: 10, majorEvery: 20,
-        formatReadout(steps) {
-          const totalCm = steps * 5;
-          const m = Math.floor(totalCm / 100);
-          const cm = totalCm % 100;
-          let fracStr = '';
-          if (cm === 25) fracStr = m > 0 ? ` (${m} ¼ m.)` : ` (¼ m.)`;
-          else if (cm === 50) fracStr = m > 0 ? ` (${m} ½ m.)` : ` (½ m.)`;
-          else if (cm === 75) fracStr = m > 0 ? ` (${m} ¾ m.)` : ` (¾ m.)`;
-          else if (cm === 0 && m > 0) fracStr = ` (${m} m.)`;
-          return `${totalCm} c.m. = ${m} m. ${cm} c.m.${fracStr}`;
-        }
-      },
-      m_km: {
-        label: 'm. & k.m.', subUnit: 'm.', mainUnit: 'k.m.', subPerMain: 1000, maxMain: 10,
-        stepSize: 50, pxPerStep: 8.5, minorEvery: 1, midEvery: 10, majorEvery: 20,
-        formatReadout(steps) {
-          const totalM = steps * 50;
-          const km = Math.floor(totalM / 1000);
-          const m = totalM % 1000;
-          let fracStr = '';
-          if (m === 250) fracStr = km > 0 ? ` (${km} ¼ k.m.)` : ` (¼ k.m.)`;
-          else if (m === 500) fracStr = km > 0 ? ` (${km} ½ k.m.)` : ` (½ k.m.)`;
-          else if (m === 750) fracStr = km > 0 ? ` (${km} ¾ k.m.)` : ` (¾ k.m.)`;
-          else if (m === 0 && km > 0) fracStr = ` (${km} k.m.)`;
-          return `${totalM} m. = ${km} k.m. ${m} m.${fracStr}`;
-        }
-      }
-    };
-
-    function setVirtualRulerMode(mode) {
-      if (!RULER_MODES[mode]) return;
-      activeRulerMode = mode;
-      rulerPointerSteps = 0;
-      renderLengthScalesForLevel(currentLevel);
-    }
-
-    function updateRulerPointer(stepVal, shouldAutoScroll = true) {
-      const cfg = RULER_MODES[activeRulerMode];
-      const maxSteps = Math.round((cfg.maxMain * cfg.subPerMain) / cfg.stepSize);
-      rulerPointerSteps = Math.max(0, Math.min(maxSteps, parseInt(stepVal, 10) || 0));
-      const leftPx = 24 + rulerPointerSteps * cfg.pxPerStep;
-      const pointerEl = document.getElementById('rulerPointerLine');
-      const readoutEl = document.getElementById('rulerPointerReadout');
-      const sliderEl = document.getElementById('rulerRangeSlider');
-      const viewportEl = document.getElementById('rulerScrollViewport');
-
-      if (pointerEl) pointerEl.style.left = `${leftPx}px`;
-      if (readoutEl) readoutEl.textContent = cfg.formatReadout(rulerPointerSteps);
-      if (sliderEl && parseInt(sliderEl.value, 10) !== rulerPointerSteps) sliderEl.value = String(rulerPointerSteps);
-      if (shouldAutoScroll && viewportEl) {
-        viewportEl.scrollTo({ left: Math.max(0, leftPx - viewportEl.clientWidth * 0.5), behavior: 'smooth' });
+    function openSkipLevelModal() {
+      const code = prompt("Enter passcode to advance level:");
+      if (code === ADMIN_SKIP_PASSCODE) {
+        const nextLvl = currentLevel < 8 ? currentLevel + 1 : 1;
+        loadLevel(nextLvl, 1, true);
       }
     }
 
-    function handleRulerStripClick(event) {
-      const stripEl = document.getElementById('rulerStripCanvas');
-      if (!stripEl) return;
-      const rect = stripEl.getBoundingClientRect();
-      const cfg = RULER_MODES[activeRulerMode];
-      updateRulerPointer(Math.round((event.clientX - rect.left - 24) / cfg.pxPerStep), false);
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isTrialSubmitted) {
+          elapsedSeconds += 1;
+          document.getElementById("timerDisplay").textContent = formatSecondsHHMMSS(elapsedSeconds);
+        }
+      }, 1000);
     }
 
-    function renderLengthScalesForLevel(lvl, resetDefaultMode = false) {
-      const container = document.getElementById('virtualRulerContainer');
+    function renderVirtualRuler() {
+      const container = document.getElementById("virtualRulerContainer");
       if (!container) return;
-      if (lvl > 4) { container.classList.add('hidden'); container.innerHTML = ''; return; }
-      if (resetDefaultMode) { activeRulerMode = lvl === 1 ? 'cm_m' : 'm_km'; rulerPointerSteps = 0; }
-      container.classList.remove('hidden');
-
-      const cfg = RULER_MODES[activeRulerMode];
-      const maxSteps = Math.round((cfg.maxMain * cfg.subPerMain) / cfg.stepSize);
-      const totalWidthPx = 48 + maxSteps * cfg.pxPerStep;
-      let ticksHTML = '';
-      for (let s = 0; s <= maxSteps; s++) {
-        const x = 24 + s * cfg.pxPerStep;
-        if (s % cfg.majorEvery === 0) {
-          const mainVal = (s * cfg.stepSize) / cfg.subPerMain;
-          const subVal = s * cfg.stepSize;
-          ticksHTML += `<div class="ruler-major-tick" style="left:${x}px;"></div><div class="ruler-major-label" style="left:${x}px;">${s === 0 ? `0 (${cfg.mainUnit})` : `${mainVal}`}</div><div class="ruler-frac-label" style="left:${x}px;">${s === 0 ? `0 (${cfg.subUnit})` : `${subVal}`}</div>`;
-        } else if (s % cfg.midEvery === 0) {
-          const midText = activeRulerMode === 'mm_cm' ? `${(s * cfg.stepSize) / 10}` : `${s * cfg.stepSize}`;
-          ticksHTML += `<div class="ruler-mid-tick" style="left:${x}px;"></div><div class="ruler-frac-label" style="left:${x}px;">${midText}</div>`;
+      const cmCount = 100;
+      const pxPerCm = 12;
+      let ticksHtml = "";
+      for (let cm = 0; cm <= cmCount; cm++) {
+        const left = cm * pxPerCm;
+        const isMajor = cm % 10 === 0;
+        const isMid = !isMajor && cm % 5 === 0;
+        if (isMajor) {
+          ticksHtml += `<div class="ruler-major-tick" style="left:${left}px"></div>`;
+          ticksHtml += `<div class="ruler-major-label" style="left:${left}px">${cm} cm</div>`;
+          if (cm > 0) {
+            ticksHtml += `<div class="ruler-frac-label" style="left:${left}px">${cm}/100 m</div>`;
+          }
+        } else if (isMid) {
+          ticksHtml += `<div class="ruler-mid-tick" style="left:${left}px"></div>`;
         } else {
-          ticksHTML += `<div class="ruler-minor-tick" style="left:${x}px;"></div>`;
+          ticksHtml += `<div class="ruler-minor-tick" style="left:${left}px"></div>`;
         }
       }
-
-      const modeButtonsHTML = Object.entries(RULER_MODES).map(([key, mObj]) => {
-        const isActive = key === activeRulerMode;
-        return `<button type="button" onclick="setVirtualRulerMode('${key}')" class="px-2.5 py-1 rounded-lg border text-xs font-extrabold transition cursor-pointer ${isActive ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-slate-800 text-slate-200 border-slate-600 hover:bg-slate-700'}">${mObj.label}</button>`;
-      }).join('');
-
       container.innerHTML = `
         <div class="virtual-ruler-panel">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-extrabold text-slate-300 uppercase tracking-wide mr-1">Virtual Ruler:</span>${modeButtonsHTML}</div>
-            <div class="bg-slate-900 border border-rose-500/70 text-rose-300 px-2.5 py-0.5 rounded-lg text-xs sm:text-sm font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1.5">
+            <span class="font-extrabold text-sky-300">Virtual Ruler (0 cm – 100 cm = 1 m)</span>
+            <span id="rulerReadout" class="font-mono font-bold text-amber-300">0 cm (0/100 m)</span>
           </div>
-          <div id="rulerScrollViewport" class="ruler-scroll-viewport">
-            <div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" class="ruler-strip cursor-crosshair" style="width:${totalWidthPx}px; min-width:${totalWidthPx}px;">
-              ${ticksHTML}
-              <div id="rulerPointerLine" class="ruler-pointer-line" style="left:${24 + rulerPointerSteps * cfg.pxPerStep}px;"><div class="ruler-pointer-head"></div></div>
+          <div class="ruler-scroll-viewport" id="rulerViewport">
+            <div class="ruler-strip" style="width:${cmCount * pxPerCm + 24}px">
+              <div class="ruler-pointer-line" id="rulerPointer" style="left:0px"><div class="ruler-pointer-head"></div></div>
+              ${ticksHtml}
             </div>
           </div>
           <div class="ruler-slider-row">
-            <span class="text-[11px] font-extrabold text-slate-300 shrink-0">0</span>
-            <input id="rulerRangeSlider" type="range" min="0" max="${maxSteps}" step="1" value="${rulerPointerSteps}" oninput="updateRulerPointer(this.value, true)" class="ruler-slider" />
-            <span class="text-[11px] font-extrabold text-slate-300 shrink-0">${cfg.maxMain} ${cfg.mainUnit}</span>
+            <span class="text-xs font-bold text-slate-300">Slide:</span>
+            <input type="range" min="0" max="100" value="0" id="rulerSlider" class="ruler-slider" oninput="updateRulerPointer(this.value)" />
           </div>
         </div>
       `;
     }
 
-    function openSkipLevelModal() {
-      const modal = document.getElementById('skipPasswordModal');
-      document.getElementById('skipPasswordError').classList.add('hidden');
-      document.getElementById('skipPasswordInput').value = '';
-      document.getElementById('skipModalSubText').textContent = currentLevel < 8
-        ? `Enter password to move from Level ${currentLevel} to Level ${currentLevel + 1}.`
-        : 'You are on the final level (Level8-T2_NovW3_M514a-4.8). Enter password to open summary.';
-      modal.classList.remove('hidden');
-      setTimeout(() => document.getElementById('skipPasswordInput').focus(), 50);
+    function updateRulerPointer(cmVal) {
+      const cm = Math.max(0, Math.min(100, Number(cmVal) || 0));
+      const pxPerCm = 12;
+      const pointer = document.getElementById("rulerPointer");
+      const readout = document.getElementById("rulerReadout");
+      const slider = document.getElementById("rulerSlider");
+      if (pointer) pointer.style.left = `${cm * pxPerCm}px`;
+      if (slider) slider.value = cm;
+      if (readout) readout.textContent = `${cm} cm (${cm}/100 m)`;
     }
 
-    function closeSkipLevelModal() { document.getElementById('skipPasswordModal').classList.add('hidden'); }
-
-    function verifySkipPassword() {
-      if (document.getElementById('skipPasswordInput').value.trim().toLowerCase() !== TEACHER_SKIP_PASSWORD.toLowerCase()) {
-        playSound('error'); document.getElementById('skipPasswordError').classList.remove('hidden'); return;
-      }
-      playSound('place'); closeSkipLevelModal();
-      if (currentLevel < 8) setupLevel(currentLevel + 1, 1);
-      else { levelCompleted = true; openFinalSummaryModal(); }
+    function gcd(a, b) {
+      let x = Math.abs(a), y = Math.abs(b);
+      while (y) { const t = y; y = x % y; x = t; }
+      return x || 1;
     }
 
-    const ENGLISH_UNIT_OPTIONS = [{ value: 'mm', label: 'm.m.' }, { value: 'cm', label: 'c.m.' }, { value: 'm', label: 'm.' }, { value: 'km', label: 'k.m.' }];
-    const MASS_UNIT_OPTIONS = [{ value: 'mg', label: 'm.g.' }, { value: 'g', label: 'g.' }, { value: 'kg', label: 'k.g.' }];
-
-    function renderUnitDropdownHTML(selectedValue, onChangeAttr, disabledAttr, ariaLabel, extraClasses = '') {
-      return `<select ${disabledAttr} onclick="event.stopPropagation()" onchange="${onChangeAttr}" aria-label="${ariaLabel}" class="unit-select px-1 py-0.5 text-xs sm:text-sm ${extraClasses}"><option value="" ${!selectedValue ? 'selected' : ''}>unit</option>${ENGLISH_UNIT_OPTIONS.map(o => `<option value="${o.value}" ${selectedValue === o.value ? 'selected' : ''}>${o.label}</option>`).join('')}</select>`;
-    }
-
-    function renderMassUnitDropdownHTML(selectedValue, onChangeAttr, disabledAttr, ariaLabel, extraClasses = '') {
-      return `<select ${disabledAttr} onchange="${onChangeAttr}" aria-label="${ariaLabel}" class="unit-select px-1 py-0.5 text-xs sm:text-sm ${extraClasses}"><option value="" ${!selectedValue ? 'selected' : ''}>unit</option>${MASS_UNIT_OPTIONS.map(o => `<option value="${o.value}" ${selectedValue === o.value ? 'selected' : ''}>${o.label}</option>`).join('')}</select>`;
-    }
-
-    const LEVEL1_POOL = [
-      { id: 'c25', cm: 25, whole: '', num: '1', den: '4' }, { id: 'c50', cm: 50, whole: '', num: '1', den: '2' },
-      { id: 'c75', cm: 75, whole: '', num: '3', den: '4' }, { id: 'c100', cm: 100, whole: '1', num: '', den: '' },
-      { id: 'c125', cm: 125, whole: '1', num: '1', den: '4' }, { id: 'c150', cm: 150, whole: '1', num: '1', den: '2' },
-      { id: 'c175', cm: 175, whole: '1', num: '3', den: '4' }, { id: 'c200', cm: 200, whole: '2', num: '', den: '' },
-      { id: 'c225', cm: 225, whole: '2', num: '1', den: '4' }, { id: 'c250', cm: 250, whole: '2', num: '1', den: '2' },
-      { id: 'c275', cm: 275, whole: '2', num: '3', den: '4' }, { id: 'c300', cm: 300, whole: '3', num: '', den: '' }
-    ];
-
-    const PLACE_PAIRS = [
-      { left: 'Pon Nagar', right: 'Koodal Nagar', leftBorder: '#c026d3', rightBorder: '#ec4899' },
-      { left: 'Pasumai Nagar', right: 'Thendral Nagar', leftBorder: '#4d7c0f', rightBorder: '#7e22ce' },
-      { left: 'Valar Nagar', right: 'Anbu Nagar', leftBorder: '#ca8a04', rightBorder: '#0284c7' },
-      { left: 'Muthu Nagar', right: 'Pothigai Nagar', leftBorder: '#f43f5e', rightBorder: '#f97316' }
-    ];
-
-    const LEVEL2_DIST_POOL = [
-      { whole: 1, num: 1, den: 2, km: 1, m: 500 }, { whole: 1, num: 1, den: 4, km: 1, m: 250 },
-      { whole: 2, num: 3, den: 4, km: 2, m: 750 }, { whole: 3, num: 1, den: 2, km: 3, m: 500 },
-      { whole: 2, num: 1, den: 4, km: 2, m: 250 }, { whole: 3, num: 3, den: 4, km: 3, m: 750 },
-      { whole: 4, num: 1, den: 2, km: 4, m: 500 }, { whole: 4, num: 1, den: 4, km: 4, m: 250 }
-    ];
-
-    const LEVEL3_POOL = [
-      { label: '1 m. 50 c.m.', unit: 'm', whole: 1, num: 1, den: 2 }, { label: '2 m. 25 c.m.', unit: 'm', whole: 2, num: 1, den: 4 },
-      { label: '3 m. 75 c.m.', unit: 'm', whole: 3, num: 3, den: 4 }, { label: '4 m. 50 c.m.', unit: 'm', whole: 4, num: 1, den: 2 },
-      { label: '5 k.m. 750 m.', unit: 'km', whole: 5, num: 3, den: 4 }, { label: '7 k.m. 500 m.', unit: 'km', whole: 7, num: 1, den: 2 },
-      { label: '9 k.m. 250 m.', unit: 'km', whole: 9, num: 1, den: 4 }, { label: '6 k.m. 250 m.', unit: 'km', whole: 6, num: 1, den: 4 }
-    ];
-    const L3_BUCKET_COLORS = ['#f59e0b', '#f87171', '#ef4444', '#84cc16', '#c084fc', '#60a5fa'];
-
-    const LEVEL4_STORY_THEMES = [
-      { traveller: 'Karthik', possPron: 'his', subjPron: 'he', place1: "uncle's house", place2: "aunt's house", destination: 'a waterfall' },
-      { traveller: 'Kavitha', possPron: 'her', subjPron: 'she', place1: "teacher's home", place2: 'the library', destination: 'the hill park' }
-    ];
-
-    const LEVEL4_VEHICLE_POOL = [
-      { id: 'bicycle', label: 'Bicycle', whole: '', num: '1', den: '4', km: 0, m: 250, givenInTable: true },
-      { id: 'car', label: 'Car', whole: '3', num: '', den: '', km: 3, m: 0, givenInTable: false },
-      { id: 'motorcycle', label: 'Motorcycle', whole: '2', num: '1', den: '2', km: 2, m: 500, givenInTable: false },
-      { id: 'scooter', label: 'Scooter', whole: '1', num: '3', den: '4', km: 1, m: 750, givenInTable: false }
-    ];
-
-    function renderVehicleIconSVG(id) {
-      return `<span class="inline-block px-2 py-0.5 rounded bg-sky-100 text-sky-900 font-extrabold text-xs">${id}</span>`;
-    }
-
-    const LEVEL5_MATCH_ITEMS = [
-      { id: 'yam', name: 'Elephant Yam', whole: '1', num: '', den: '', grams: 1000, weights: ['1 k.g.'] },
-      { id: 'chayote', name: 'Chayote', whole: '', num: '1', den: '4', grams: 250, weights: ['200 g.', '50 g.'] },
-      { id: 'cabbage', name: 'Cabbage', whole: '', num: '1', den: '2', grams: 500, weights: ['500 g.'] },
-      { id: 'cauliflower', name: 'Cauliflower', whole: '', num: '3', den: '4', grams: 750, weights: ['500 g.', '200 g.', '50 g.'] }
-    ];
-
-    function renderHexWeightSVG(label) {
-      return `<span class="inline-flex items-center justify-center bg-slate-900 text-white font-extrabold text-xs px-2 py-1 rounded-md border border-slate-500">${label}</span>`;
-    }
-
-    const LEVEL6_WEIGHT_LIST = [
-      { id: '2kg', label: '2 k.g.', grams: 2000 }, { id: '1kg', label: '1 k.g.', grams: 1000 },
-      { id: '500g', label: '500 g.', grams: 500 }, { id: '200g', label: '200 g.', grams: 200 },
-      { id: '100g', label: '100 g.', grams: 100 }, { id: '50g', label: '50 g.', grams: 50 }
-    ];
-
-    const LEVEL6_POOL = [
-      { id: 'apples', name: 'Apples Basket', whole: '3', num: '3', den: '4', kg: 3, g: 750, reqWeights: ['2kg', '1kg', '500g', '200g', '50g'] },
-      { id: 'oranges', name: 'Oranges Basket', whole: '2', num: '1', den: '4', kg: 2, g: 250, reqWeights: ['2kg', '200g', '50g'] },
-      { id: 'mangoes', name: 'Mangoes Basket', whole: '1', num: '3', den: '4', kg: 1, g: 750, reqWeights: ['1kg', '500g', '200g', '50g'] },
-      { id: 'tomatoes', name: 'Tomatoes Basket', whole: '2', num: '1', den: '2', kg: 2, g: 500, reqWeights: ['2kg', '500g'] },
-      { id: 'guavas', name: 'Guavas Basket', whole: '3', num: '1', den: '2', kg: 3, g: 500, reqWeights: ['2kg', '1kg', '500g'] }
-    ];
-
-    const LEVEL7_CHILD_NAMES = ['Naveen', 'Kavya', 'Arjun', 'Divya'];
-    const LEVEL7_VEG_POOL = [
-      { name: 'Garlic', kg: 1, g: 250, whole: 1, num: 1, den: 4 },
-      { name: 'Potatoes', kg: 2, g: 500, whole: 2, num: 1, den: 2 },
-      { name: 'Onions', kg: 3, g: 250, whole: 3, num: 1, den: 4 },
-      { name: "Lady's finger", kg: 0, g: 750, whole: 0, num: 3, den: 4 },
-      { name: 'Beans', kg: 1, g: 500, whole: 1, num: 1, den: 2 },
-      { name: 'Brinjal', kg: 2, g: 250, whole: 2, num: 1, den: 4 },
-      { name: 'Tomatoes', kg: 4, g: 750, whole: 4, num: 3, den: 4 }
-    ];
-
-    function buildLevel8Questions() {
-      return [
-        { numLabel: '1)', promptHTML: 'Weight of 1 k.g. + 200 g. + 50 g. is:', correctId: 'a', options: [{ id: 'a', frac: { whole: 1, num: 1, den: 4 }, unit: 'k.g.' }, { id: 'b', frac: { whole: 1, num: 1, den: 2 }, unit: 'k.g.' }, { id: 'c', frac: { whole: 1, num: 3, den: 4 }, unit: 'k.g.' }, { id: 'd', text: '2 k.g.' }] },
-        { numLabel: '2)', promptHTML: '500 g. is equal to:', correctId: 'b', options: [{ id: 'a', frac: { whole: '', num: 1, den: 4 }, unit: 'k.g.' }, { id: 'b', frac: { whole: '', num: 1, den: 2 }, unit: 'k.g.' }, { id: 'c', frac: { whole: '', num: 3, den: 4 }, unit: 'k.g.' }, { id: 'd', text: '1 k.g.' }] },
-        { numLabel: '3)', promptHTML: '1 ℓ + ½ ℓ of milk is:', correctId: 'c', options: [{ id: 'a', text: '1 ℓ 250 mℓ' }, { id: 'b', text: '1 ℓ 750 mℓ' }, { id: 'c', text: '1 ℓ 500 mℓ' }, { id: 'd', text: '2 ℓ' }] },
-        { numLabel: '4)', promptHTML: '10 ℓ 750 mℓ in litres is:', correctId: 'd', options: [{ id: 'a', frac: { whole: 10, num: 1, den: 4 }, unit: 'ℓ' }, { id: 'b', frac: { whole: 10, num: 1, den: 2 }, unit: 'ℓ' }, { id: 'c', frac: { whole: 7, num: 3, den: 4 }, unit: 'ℓ' }, { id: 'd', frac: { whole: 10, num: 3, den: 4 }, unit: 'ℓ' }] }
-      ];
-    }
-
-    let currentLevel = lmsContext.initialLevel;
-    let currentTrial = lmsContext.initialTrial;
-    let currentRows = [], currentL4Story = LEVEL4_STORY_THEMES[0], currentL7ChildName = 'Naveen';
-    let optionTiles = [], placedAnswers = [null, null, null, null], l1UnitAnswers = ['', '', '', ''];
-    let l2TypedAnswers = Array.from({ length: 4 }, () => ({ km: '', kmUnit: '', m: '', mUnit: '' }));
-    let l3TypedAnswers = Array.from({ length: 6 }, () => ({ whole: '', num: '', den: '', unit: '' }));
-    let l4TypedAnswers = Array.from({ length: 3 }, () => ({ col2Unit: '', km: '', kmUnit: '', m: '', mUnit: '' }));
-    let l5LeftItems = [], l5MidItems = [], l5RightItems = [], l5LeftToMid = {}, l5MidToRight = {}, l5SelectedNode = null;
-    let l6TypedAnswers = Array.from({ length: 5 }, () => ({ checked: [], kg: '', kgUnit: '', g: '', gUnit: '' }));
-    let l7TypedAnswers = Array.from({ length: 7 }, () => ({ whole: '', num: '', den: '', unit: '' }));
-    let l8SelectedAnswers = [null, null, null, null];
-    let selectedOptionId = null, draggedOptionId = null, draggedFromSlotIndex = null, levelCompleted = false;
-
-    const LEVEL_MAX_QUESTIONS = { 1: 4, 2: 4, 3: 6, 4: 3, 5: 4, 6: 5, 7: 6, 8: 4 };
-    const TOTAL_MAX_SCORE = 36;
-
-    function createEmptyLevelStats() {
-      const s = {};
-      for (let lvl = 1; lvl <= 8; lvl++) s[lvl] = { total: LEVEL_MAX_QUESTIONS[lvl], trials: { 1: { correct: 0, seconds: 0, done: false, passed100: false }, 2: { correct: 0, seconds: 0, done: false, passed100: false }, 3: { correct: 0, seconds: 0, done: false, passed100: false } } };
-      return s;
-    }
-
-    let levelStats = createEmptyLevelStats();
-    let trialStartTime = Date.now(), timerInterval = null, autoAdvanceTimeout = null, synth = null;
-
-    function playSound(type) {
-      try {
-        if (typeof Tone === 'undefined') return;
-        if (!synth) { synth = new Tone.PolySynth(Tone.Synth).toDestination(); synth.volume.value = -10; }
-        if (Tone.context.state !== 'running') Tone.start();
-        if (type === 'place') synth.triggerAttackRelease('C5', '16n');
-        else if (type === 'remove') synth.triggerAttackRelease('A4', '16n');
-        else if (type === 'success') synth.triggerAttackRelease(['C5', 'E5', 'G5', 'C6'], '8n');
-        else if (type === 'error') synth.triggerAttackRelease(['E4', 'Eb4'], '8n');
-        else if (type === 'reset') synth.triggerAttackRelease(['G4', 'C5'], '16n');
-      } catch (e) {}
-    }
-
-    function formatSecondsHHMMSS(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-    }
-
-    function getLevelBestCorrect(lvl) { const t = levelStats[lvl].trials; return Math.max(t[1].correct, t[2].correct, t[3].correct); }
-    function getLevelTotalSeconds(lvl) { const t = levelStats[lvl].trials; return t[1].seconds + t[2].seconds + t[3].seconds; }
-    function getAllLevelsTotalElapsed() { let sum = 0; for (let l = 1; l <= 8; l++) sum += getLevelTotalSeconds(l); return sum; }
-
-    function startTrialTimer() {
-      if (timerInterval) clearInterval(timerInterval);
-      trialStartTime = Date.now();
-      timerInterval = setInterval(() => {
-        if (!levelCompleted) {
-          levelStats[currentLevel].trials[currentTrial].seconds = Math.floor((Date.now() - trialStartTime) / 1000);
-          document.getElementById('timerDisplay').textContent = formatSecondsHHMMSS(getAllLevelsTotalElapsed());
-        }
-      }, 1000);
-    }
-
-    function getLevelTag(lvl) {
-      return `Level${lvl}-${lmsContext.gameCode}-4.${lvl}`;
-    }
-
-    function updateHeaderDisplay() {
-      const tag = getLevelTag(currentLevel);
-      document.getElementById('studentInfoBadge').textContent = `${lmsContext.gameCode} (${lmsContext.displayCode}) • ${lmsContext.studentId}`;
-      document.getElementById('levelDisplay').textContent = `${tag} (${currentLevel}/8)`;
-      document.getElementById('trialBadge').textContent = `Trial ${currentTrial}/3`;
-      let tot = 0; for (let l = 1; l <= 8; l++) tot += getLevelBestCorrect(l);
-      document.getElementById('scoreCounter').textContent = `Score: ${tot}/${TOTAL_MAX_SCORE}`;
-    }
-
-    function shuffleArray(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-      return a;
-    }
-
-    function renderFractionHTML(item, unitLabel = '', compact = false) {
-      let h = `<span class="inline-flex items-center gap-0.5 font-extrabold ${compact ? 'text-xs sm:text-sm' : 'text-base sm:text-lg'} text-slate-900">`;
-      if (item.whole !== '' && item.whole !== 0 && item.whole !== '0') h += `<span>${item.whole}</span>`;
-      if (item.num && item.den) h += `<span class="frac text-xs"><span class="frac-num">${item.num}</span><span class="frac-den">${item.den}</span></span>`;
-      if (unitLabel) h += `<span class="ml-0.5 font-bold">${unitLabel}</span>`;
-      return h + `</span>`;
-    }
-
-    function recordTrialSnapshot(lvl, tr, earned, passed100) {
-      const tObj = levelStats[lvl].trials[tr];
-      tObj.seconds = Math.max(1, Math.floor((Date.now() - trialStartTime) / 1000));
-      tObj.correct = Math.max(tObj.correct, earned);
-      tObj.done = true;
-      if (passed100) tObj.passed100 = true;
-      updateHeaderDisplay();
-    }
-
-    function syncTrialToGoogleSheet(lvl, tr) {
-      const tObj = levelStats[lvl].trials[tr];
-      const maxQ = levelStats[lvl].total;
-      const pct = Math.round((tObj.correct / maxQ) * 100);
-      const payload = {
-        action: 'saveGameData',
-        gameCode: lmsContext.gameCode,
-        displayCode: lmsContext.displayCode,
-        studentId: lmsContext.studentId,
-        name: lmsContext.name,
-        school: lmsContext.school,
-        standard: lmsContext.standard,
-        gender: lmsContext.gender,
-        level: getLevelTag(lvl),
-        trialId: `L${lvl}-T${tr}`,
-        trialNumber: String(tr),
-        usedTime: formatSecondsHHMMSS(tObj.seconds),
-        levelScore: `${tObj.correct}/${maxQ}-${pct}%`,
-        levelTime: formatSecondsHHMMSS(tObj.seconds),
-        totalUsedTime: formatSecondsHHMMSS(getAllLevelsTotalElapsed())
-      };
-      fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST', mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(payload).toString()
-      }).catch(() => {});
-    }
-
-    function startTrial(targetTrial, saveCurrentFirst = true) {
-      if (autoAdvanceTimeout) { clearTimeout(autoAdvanceTimeout); autoAdvanceTimeout = null; }
-      if (saveCurrentFirst && currentTrial !== targetTrial) {
-        levelStats[currentLevel].trials[currentTrial].seconds = Math.max(levelStats[currentLevel].trials[currentTrial].seconds, Math.floor((Date.now() - trialStartTime) / 1000));
-        syncTrialToGoogleSheet(currentLevel, currentTrial);
-      }
-      playSound('reset'); setupLevel(currentLevel, targetTrial);
-    }
-
-    function setupLevel(levelNum, trialNum = 1) {
-      if (autoAdvanceTimeout) { clearTimeout(autoAdvanceTimeout); autoAdvanceTimeout = null; }
-      currentLevel = levelNum; currentTrial = trialNum; levelCompleted = false;
-      placedAnswers = [null, null, null, null]; l1UnitAnswers = ['', '', '', ''];
-      l2TypedAnswers = Array.from({ length: 4 }, () => ({ km: '', kmUnit: '', m: '', mUnit: '' }));
-      l3TypedAnswers = Array.from({ length: 6 }, () => ({ whole: '', num: '', den: '', unit: '' }));
-      l4TypedAnswers = Array.from({ length: 3 }, () => ({ col2Unit: '', km: '', kmUnit: '', m: '', mUnit: '' }));
-      l5LeftToMid = {}; l5MidToRight = {}; l5SelectedNode = null;
-      l6TypedAnswers = Array.from({ length: 5 }, () => ({ checked: [], kg: '', kgUnit: '', g: '', gUnit: '' }));
-      l7TypedAnswers = Array.from({ length: 7 }, () => ({ whole: '', num: '', den: '', unit: '' }));
-      l8SelectedAnswers = [null, null, null, null];
-      selectedOptionId = null; draggedOptionId = null; draggedFromSlotIndex = null;
-
-      document.getElementById('checkBtn').classList.remove('hidden');
-      document.getElementById('clearBtn').classList.remove('hidden');
-      document.getElementById('feedbackBanner').classList.add('hidden');
-      renderLengthScalesForLevel(currentLevel, true);
-
-      const optionBankWrapper = document.getElementById('optionBankWrapper');
-      const rowsContainer = document.getElementById('rowsContainer');
-      document.getElementById('badgeActivityCode').textContent = `4.${currentLevel}`;
-      document.getElementById('levelSubHeader').textContent = `${getLevelTag(currentLevel)} (Trial ${currentTrial}/3): Score 100% to advance.`;
-
-      if (currentLevel === 1) {
-        optionBankWrapper.classList.remove('hidden');
-        rowsContainer.className = 'lg:col-span-8 flex flex-col justify-between gap-3 min-w-0';
-        currentRows = shuffleArray(LEVEL1_POOL).slice(0, 4);
-        optionTiles = shuffleArray(currentRows);
-      } else if (currentLevel === 2) {
-        optionBankWrapper.classList.add('hidden');
-        rowsContainer.className = 'lg:col-span-12 divide-y divide-slate-300 bg-white rounded-xl border border-slate-300';
-        currentRows = shuffleArray(PLACE_PAIRS).map((p, i) => ({ ...p, ...shuffleArray(LEVEL2_DIST_POOL)[i] }));
-      } else if (currentLevel === 3) {
-        optionBankWrapper.classList.add('hidden');
-        rowsContainer.className = 'lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-3.5';
-        currentRows = shuffleArray(LEVEL3_POOL).slice(0, 6).map((item, i) => ({ ...item, borderColor: L3_BUCKET_COLORS[i % L3_BUCKET_COLORS.length] }));
-      } else if (currentLevel === 4) {
-        optionBankWrapper.classList.add('hidden');
-        rowsContainer.className = 'lg:col-span-12 flex flex-col gap-3';
-        currentL4Story = LEVEL4_STORY_THEMES[Math.floor(Math.random() * LEVEL4_STORY_THEMES.length)];
-        currentRows = [LEVEL4_VEHICLE_POOL[0], ...shuffleArray(LEVEL4_VEHICLE_POOL.slice(1)).slice(0, 2)];
-      } else if (currentLevel === 5) {
-        optionBankWrapper.classList.add('hidden');
-        rowsContainer.className = 'lg:col-span-12';
-        l5LeftItems = shuffleArray(LEVEL5_MATCH_ITEMS);
-        l5MidItems = shuffleArray(LEVEL5_MATCH_ITEMS);
-        l5RightItems = shuffleArray(LEVEL5_MATCH_ITEMS);
-        currentRows = l5LeftItems;
-      } else if (currentLevel === 6) {
-        optionBankWrapper.classList.add('hidden');
-        rowsContainer.className = 'lg:col-span-12';
-        currentRows = shuffleArray(LEVEL6_POOL).slice(0, 5);
-      } else if (currentLevel === 7) {
-        optionBankWrapper.classList.add('hidden');
-        rowsContainer.className = 'lg:col-span-12 flex flex-col gap-3';
-        currentL7ChildName = LEVEL7_CHILD_NAMES[Math.floor(Math.random() * LEVEL7_CHILD_NAMES.length)];
-        currentRows = shuffleArray(LEVEL7_VEG_POOL).slice(0, 7).map((v, i) => ({ ...v, isExample: i === 0 }));
-      } else {
-        optionBankWrapper.classList.add('hidden');
-        rowsContainer.className = 'lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-3.5';
-        currentRows = buildLevel8Questions();
-      }
-
-      updateHeaderDisplay(); startTrialTimer(); renderBoard();
-    }
-
-    function clearCurrentSlots() { if (!levelCompleted) { playSound('remove'); setupLevel(currentLevel, currentTrial); } }
-
-    function handleOptionClick(id) { if (!levelCompleted && !placedAnswers.includes(id)) { selectedOptionId = selectedOptionId === id ? null : id; playSound('place'); renderBoard(); } }
-    function handleSlotClick(idx) {
-      if (levelCompleted) return;
-      if (placedAnswers[idx]) { placedAnswers[idx] = null; playSound('remove'); renderBoard(); }
-      else if (selectedOptionId) { placedAnswers[idx] = selectedOptionId; selectedOptionId = null; playSound('place'); renderBoard(); }
-    }
-    function handleDragStart(e, id) { draggedOptionId = id; draggedFromSlotIndex = null; if (e.dataTransfer) e.dataTransfer.setData('text/plain', id); }
-    function handlePlacedCardDragStart(e, id, idx) { e.stopPropagation(); draggedOptionId = id; draggedFromSlotIndex = idx; }
-    function handleDragEnd() { draggedOptionId = null; draggedFromSlotIndex = null; }
-    function handleDragOver(e, idx) { e.preventDefault(); document.getElementById(`slot-${idx}`)?.classList.add('drag-over'); }
-    function handleDragLeave(idx) { document.getElementById(`slot-${idx}`)?.classList.remove('drag-over'); }
-    function handleDrop(e, idx) {
-      e.preventDefault(); document.getElementById(`slot-${idx}`)?.classList.remove('drag-over');
-      const id = draggedOptionId || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
-      if (!id || placedAnswers[idx] !== null) return;
-      if (draggedFromSlotIndex !== null) placedAnswers[draggedFromSlotIndex] = null;
-      placedAnswers[idx] = id; handleDragEnd(); playSound('place'); renderBoard();
-    }
-
-    function updateL1Unit(i, v) { l1UnitAnswers[i] = v; }
-    function updateL2Answer(i, f, v) { l2TypedAnswers[i][f] = f.includes('Unit') ? v : v.replace(/[^0-9]/g, ''); }
-    function updateL3Answer(i, f, v) { l3TypedAnswers[i][f] = f === 'unit' ? v : v.replace(/[^0-9]/g, ''); }
-    function updateL4Answer(i, f, v) { l4TypedAnswers[i][f] = f.includes('Unit') ? v : v.replace(/[^0-9]/g, ''); }
-    function toggleL6Weight(i, w) { const arr = l6TypedAnswers[i].checked; const p = arr.indexOf(w); if (p === -1) arr.push(w); else arr.splice(p, 1); playSound('place'); renderBoard(); }
-    function updateL6Answer(i, f, v) { l6TypedAnswers[i][f] = f.includes('Unit') ? v : v.replace(/[^0-9]/g, ''); }
-    function updateL7Answer(i, f, v) { l7TypedAnswers[i][f] = f === 'unit' ? v : v.replace(/[^0-9]/g, ''); }
-    function selectL8Option(q, id) { l8SelectedAnswers[q] = id; playSound('place'); renderBoard(); }
-
-    function handleL5NodeClick(col, id) {
-      if (!l5SelectedNode) { l5SelectedNode = { col, id }; renderBoard(); return; }
-      if (l5SelectedNode.col === 'left' && col === 'mid') l5LeftToMid[l5SelectedNode.id] = id;
-      else if (l5SelectedNode.col === 'mid' && col === 'left') l5LeftToMid[id] = l5SelectedNode.id;
-      else if (l5SelectedNode.col === 'mid' && col === 'right') l5MidToRight[l5SelectedNode.id] = id;
-      else if (l5SelectedNode.col === 'right' && col === 'mid') l5MidToRight[id] = l5SelectedNode.id;
-      l5SelectedNode = null; playSound('place'); renderBoard();
-    }
-
-    function renderBoard() {
-      const rowsContainer = document.getElementById('rowsContainer');
-      const optionsContainer = document.getElementById('optionsContainer');
-      rowsContainer.innerHTML = '';
-      const dis = levelCompleted ? 'disabled' : '';
-
-      if (currentLevel === 1) {
-        currentRows.forEach((r, idx) => {
-          const placed = placedAnswers[idx] ? LEVEL1_POOL.find(x => x.id === placedAnswers[idx]) : null;
-          const barPct = Math.min(72, Math.max(24, Math.round((r.cm / 300) * 72)));
-          rowsContainer.innerHTML += `<div class="ribbon-row-wrap"><div class="ribbon-bar h-12 flex items-center px-3" style="width:${barPct}%"><span class="ribbon-label text-sm sm:text-base">${r.cm} c.m.</span></div><div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" class="answer-slot px-2 min-w-[125px] h-14 flex items-center justify-center gap-1.5 cursor-pointer">${placed ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedCardDragStart(event,'${placed.id}',${idx})" ondragend="handleDragEnd()" class="dropped-card-chip">${renderFractionHTML(placed,'',true)}</div>` : `<span class="text-pink-300 text-xs font-bold">?</span>`}${renderUnitDropdownHTML(l1UnitAnswers[idx],`updateL1Unit(${idx},this.value)`,dis,'Unit')}</div></div>`;
+    function buildLevel1Questions() {
+      const denChoices = [2, 4, 5, 10, 20];
+      const questions = [];
+      for (let i = 0; i < 4; i++) {
+        const den = denChoices[(i + currentTrial) % denChoices.length];
+        const num = Math.max(1, Math.min(den - 1, ((i + 1) % (den - 1)) || 1));
+        const g = gcd(num, den);
+        const sNum = num / g, sDen = den / g;
+        const cm = (100 * num) / den;
+        questions.push({
+          idx: i,
+          cm,
+          ansNum: sNum,
+          ansDen: sDen,
+          placed: null
         });
-        optionsContainer.innerHTML = optionTiles.map(opt => `<div draggable="${!placedAnswers.includes(opt.id) && !levelCompleted}" onclick="handleOptionClick('${opt.id}')" ondragstart="handleDragStart(event,'${opt.id}')" ondragend="handleDragEnd()" class="fraction-tile w-24 h-16 flex items-center justify-center ${placedAnswers.includes(opt.id)?'used':''} ${selectedOptionId===opt.id?'selected':''}">${renderFractionHTML(opt,'',false)}</div>`).join('');
-      } else if (currentLevel === 2) {
-        rowsContainer.innerHTML = currentRows.map((r, i) => `<div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-2 p-2.5 bg-white"><div class="sm:col-span-3 place-box py-1.5 px-2 text-xs sm:text-sm" style="border-color:${r.leftBorder}">${r.left}</div><div class="sm:col-span-6 flex flex-col items-center gap-1"><div class="dist-pill-top px-3 py-0.5">${renderFractionHTML(r,'k.m.',true)}</div><div class="flex flex-wrap items-center justify-center gap-1"><input type="text" maxlength="2" value="${l2TypedAnswers[i].km}" ${dis} oninput="updateL2Answer(${i},'km',this.value)" class="km-m-input w-8 h-7 text-xs"/>${renderUnitDropdownHTML(l2TypedAnswers[i].kmUnit,`updateL2Answer(${i},'kmUnit',this.value)`,dis,'u1')}<input type="text" maxlength="3" value="${l2TypedAnswers[i].m}" ${dis} oninput="updateL2Answer(${i},'m',this.value)" class="km-m-input w-11 h-7 text-xs"/>${renderUnitDropdownHTML(l2TypedAnswers[i].mUnit,`updateL2Answer(${i},'mUnit',this.value)`,dis,'u2')}</div></div><div class="sm:col-span-3 place-box py-1.5 px-2 text-xs sm:text-sm" style="border-color:${r.rightBorder}">${r.right}</div></div>`).join('');
-      } else if (currentLevel === 3) {
-        rowsContainer.innerHTML = currentRows.map((r, i) => `<div class="torch-item flex items-center py-1"><div class="torch-handle-box"><span class="torch-switch-dot"></span><span class="torch-body-label text-xs sm:text-sm">${r.label}</span></div><div id="l3-bucket-${i}" class="torch-head-wrap"><svg class="torch-head-svg" viewBox="0 0 170 82" preserveAspectRatio="none"><path class="torch-head-fill torch-head-rim" d="M 2 19 L 18 19 L 154 6 Q 165 5 165 18 L 165 64 Q 165 77 154 76 L 18 63 L 2 63 Z" stroke="${r.borderColor}" stroke-width="6"/></svg><div class="torch-head-content"><input type="text" maxlength="2" value="${l3TypedAnswers[i].whole}" ${dis} oninput="updateL3Answer(${i},'whole',this.value)" class="frac-input w-6 h-7 text-xs"/><div class="inline-flex flex-col gap-0.5"><input type="text" maxlength="2" value="${l3TypedAnswers[i].num}" ${dis} oninput="updateL3Answer(${i},'num',this.value)" class="frac-input w-6 h-5 text-[11px]"/><span class="w-6 h-[2px] bg-pink-600"></span><input type="text" maxlength="2" value="${l3TypedAnswers[i].den}" ${dis} oninput="updateL3Answer(${i},'den',this.value)" class="frac-input w-6 h-5 text-[11px]"/></div>${renderUnitDropdownHTML(l3TypedAnswers[i].unit,`updateL3Answer(${i},'unit',this.value)`,dis,'u','text-xs')}</div></div></div>`).join('');
-      } else if (currentLevel === 4) {
-        rowsContainer.innerHTML = `<div class="l4-story-box p-3 text-xs sm:text-sm">${currentL4Story.traveller} travelled by ${currentRows[0].label} (${renderFractionHTML(currentRows[0],'k.m.',true)}), ${currentRows[1].label} (${renderFractionHTML(currentRows[1],'k.m.',true)}), and ${currentRows[2].label} (${renderFractionHTML(currentRows[2],'k.m.',true)}).</div><table class="l4-table"><thead><tr><th>Vehicle</th><th>Fraction + Unit</th><th>k.m. & m.</th></tr></thead><tbody>${currentRows.map((v, i) => `<tr><td>${renderVehicleIconSVG(v.id)}</td><td>${renderFractionHTML(v,'',true)} ${renderUnitDropdownHTML(l4TypedAnswers[i].col2Unit,`updateL4Answer(${i},'col2Unit',this.value)`,dis,'u')}</td><td>${v.givenInTable ? `${v.m} m.` : `<input type="text" maxlength="2" value="${l4TypedAnswers[i].km}" ${dis} oninput="updateL4Answer(${i},'km',this.value)" class="km-m-input w-8 h-7 text-xs"/>${renderUnitDropdownHTML(l4TypedAnswers[i].kmUnit,`updateL4Answer(${i},'kmUnit',this.value)`,dis,'u1')}<input type="text" maxlength="3" value="${l4TypedAnswers[i].m}" ${dis} oninput="updateL4Answer(${i},'m',this.value)" class="km-m-input w-11 h-7 text-xs"/>${renderUnitDropdownHTML(l4TypedAnswers[i].mUnit,`updateL4Answer(${i},'mUnit',this.value)`,dis,'u2')}`}</td></tr>`).join('')}</tbody></table>`;
-      } else if (currentLevel === 5) {
-        rowsContainer.innerHTML = `<div class="grid grid-cols-3 gap-4"><div class="flex flex-col gap-2">${l5LeftItems.map(x => `<div id="l5-left-${x.id}" onclick="handleL5NodeClick('left','${x.id}')" class="l5-node p-2 text-center ${l5LeftToMid[x.id]?'matched-left':''}">${renderFractionHTML(x,'k.g.',true)}</div>`).join('')}</div><div class="flex flex-col gap-2">${l5MidItems.map(x => `<div id="l5-mid-${x.id}" onclick="handleL5NodeClick('mid','${x.id}')" class="l5-node p-3 text-center font-extrabold text-xs sm:text-sm ${l5MidToRight[x.id]?'matched-mid':''}">${x.grams} g.</div>`).join('')}</div><div class="flex flex-col gap-2">${l5RightItems.map(x => `<div id="l5-right-${x.id}" onclick="handleL5NodeClick('right','${x.id}')" class="l5-node p-2 flex flex-wrap gap-1 justify-center ${Object.values(l5MidToRight).includes(x.id)?'matched-right':''}">${x.weights.map(w => renderHexWeightSVG(w)).join('')}</div>`).join('')}</div></div>`;
-      } else if (currentLevel === 6) {
-        rowsContainer.innerHTML = `<table class="l6-table"><tbody>${currentRows.map((item, i) => `<tr><td class="font-bold text-xs">${item.name}<br/>${renderFractionHTML(item,'k.g.',true)}</td><td><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap gap-1.5">${LEVEL6_WEIGHT_LIST.map(w => `<button type="button" ${dis} onclick="toggleL6Weight(${i},'${w.id}')" class="l6-weight-checkbox ${l6TypedAnswers[i].checked.includes(w.id)?'checked':''}" title="${w.label}">${l6TypedAnswers[i].checked.includes(w.id)?'✓':w.label.split(' ')[0]}</button>`).join('')}</div><div id="l6-pill-${i}" class="l6-answer-pill"><input type="text" maxlength="2" value="${l6TypedAnswers[i].kg}" ${dis} oninput="updateL6Answer(${i},'kg',this.value)" class="km-m-input w-8 h-7 text-xs"/>${renderMassUnitDropdownHTML(l6TypedAnswers[i].kgUnit,`updateL6Answer(${i},'kgUnit',this.value)`,dis,'u1','text-xs')}<input type="text" maxlength="3" value="${l6TypedAnswers[i].g}" ${dis} oninput="updateL6Answer(${i},'g',this.value)" class="km-m-input w-11 h-7 text-xs"/>${renderMassUnitDropdownHTML(l6TypedAnswers[i].gUnit,`updateL6Answer(${i},'gUnit',this.value)`,dis,'u2','text-xs')}</div></div></td></tr>`).join('')}</tbody></table>`;
-      } else if (currentLevel === 7) {
-        rowsContainer.innerHTML = `<div class="l7-prompt-banner text-xs sm:text-sm">${currentL7ChildName} wrote vegetable weights as fractions of k.g.:</div><table class="l7-table"><thead><tr><th>Vegetable</th><th>Qty</th><th>Fraction</th></tr></thead><tbody>${currentRows.map((item, i) => item.isExample ? `<tr><td class="font-bold text-xs">${item.name}</td><td class="text-xs">${item.kg?item.kg+' k.g. ':''}${item.g} g.</td><td>${renderFractionHTML(item,'k.g.',true)}</td></tr>` : `<tr><td class="font-bold text-xs">${item.name}</td><td class="text-xs">${item.kg?item.kg+' k.g. ':''}${item.g} g.</td><td id="l7-ans-${i}" class="l7-ans-cell"><input type="text" maxlength="2" value="${l7TypedAnswers[i].whole}" ${dis} oninput="updateL7Answer(${i},'whole',this.value)" placeholder="0" class="frac-input w-6 h-7 text-xs"/><input type="text" maxlength="2" value="${l7TypedAnswers[i].num}" ${dis} oninput="updateL7Answer(${i},'num',this.value)" placeholder="n" class="frac-input w-6 h-7 text-xs"/>/<input type="text" maxlength="2" value="${l7TypedAnswers[i].den}" ${dis} oninput="updateL7Answer(${i},'den',this.value)" placeholder="d" class="frac-input w-6 h-7 text-xs"/>${renderMassUnitDropdownHTML(l7TypedAnswers[i].unit,`updateL7Answer(${i},'unit',this.value)`,dis,'u','text-xs')}</td></tr>`).join('')}</tbody></table>`;
-      } else {
-        rowsContainer.innerHTML = currentRows.map((q, qi) => `<div id="l8-qcard-${qi}" class="l8-q-card flex flex-col gap-2"><div class="font-bold text-xs sm:text-sm text-slate-900">${q.numLabel} ${q.promptHTML}</div><div class="grid grid-cols-2 gap-2">${q.options.map(opt => `<button type="button" ${dis} onclick="selectL8Option(${qi},'${opt.id}')" class="l8-opt-btn ${l8SelectedAnswers[qi]===opt.id?'selected':''}">${opt.frac?renderFractionHTML(opt.frac,opt.unit,true):`<span class="font-extrabold text-xs sm:text-sm">${opt.text}</span>`}</button>`).join('')}</div></div>`).join('');
       }
+      return questions;
+    }
+
+    function renderLevel1() {
+      const rowsEl = document.getElementById("rowsContainer");
+      const optsEl = document.getElementById("optionsContainer");
+      const bankWrap = document.getElementById("optionBankWrapper");
+      const gridEl = document.getElementById("workspaceGrid");
+      bankWrap.classList.remove("hidden");
+      gridEl.className = "grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch";
+      rowsEl.className = "lg:col-span-8 flex flex-col justify-between gap-3";
+
+      rowsEl.innerHTML = currentQuestions.map((q, i) => {
+        const widthPct = Math.max(12, Math.min(92, q.cm));
+        const chipHtml = q.placed
+          ? `<div class="dropped-card-chip text-sm font-extrabold text-blue-900" onclick="removePlacedChip(${i})">
+               <span class="frac"><span>${q.placed.num}</span><span class="border-t border-slate-800 px-1">${q.placed.den}</span></span> m
+             </div>`
+          : `<span class="text-xs font-bold text-pink-400">Drop m</span>`;
+
+        return `
+          <div class="ribbon-row-wrap bg-slate-50 border border-slate-200 rounded-xl p-2">
+            <div class="ribbon-bar px-3 py-2 flex items-center justify-between" style="width:${widthPct}%; min-width:96px;" onclick="updateRulerPointer(${q.cm})">
+              <span class="ribbon-label text-xs sm:text-sm">${q.cm} cm</span>
+            </div>
+            <div
+              id="slot-${i}"
+              data-slot="${i}"
+              ondragover="event.preventDefault(); this.classList.add('drag-over');"
+              ondragleave="this.classList.remove('drag-over');"
+              ondrop="handleDropOnSlot(event, ${i})"
+              onclick="handleSlotTap(${i})"
+              class="answer-slot h-12 px-3 flex items-center justify-center cursor-pointer"
+            >${chipHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      const pool = [...OPTION_POOL_L1].sort(() => Math.random() - 0.5).slice(0, 6);
+      currentQuestions.forEach(q => {
+        if (!pool.some(p => p.num === q.ansNum && p.den === q.ansDen)) {
+          pool[q.idx % pool.length] = { id: `req-${q.idx}`, num: q.ansNum, den: q.ansDen, label: `${q.ansNum}/${q.ansDen} m` };
+        }
+      });
+      activeOptions = pool;
+
+      optsEl.innerHTML = activeOptions.map(opt => {
+        const isSel = selectedOptionId === opt.id;
+        return `
+          <button
+            type="button"
+            draggable="true"
+            ondragstart="handleDragStart(event, '${opt.id}')"
+            onclick="selectOptionCard('${opt.id}')"
+            class="fraction-tile w-full py-2.5 px-2 flex flex-col items-center justify-center ${isSel ? "selected" : ""}"
+          >
+            <span class="frac text-sm text-slate-900">
+              <span>${opt.num}</span>
+              <span class="border-t border-slate-900 px-1.5">${opt.den}</span>
+            </span>
+            <span class="text-[11px] font-bold text-slate-600 mt-0.5">m</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function handleDragStart(ev, optId) {
+      selectedOptionId = optId;
+      if (ev.dataTransfer) ev.dataTransfer.setData("text/plain", optId);
+    }
+
+    function selectOptionCard(optId) {
+      selectedOptionId = (selectedOptionId === optId) ? null : optId;
+      renderLevel1();
+    }
+
+    function handleDropOnSlot(ev, slotIdx) {
+      ev.preventDefault();
+      const slotEl = document.getElementById(`slot-${slotIdx}`);
+      if (slotEl) slotEl.classList.remove("drag-over");
+      const optId = (ev.dataTransfer && ev.dataTransfer.getData("text/plain")) || selectedOptionId;
+      placeOptionIntoSlot(optId, slotIdx);
+    }
+
+    function handleSlotTap(slotIdx) {
+      if (selectedOptionId) {
+        placeOptionIntoSlot(selectedOptionId, slotIdx);
+      } else if (currentQuestions[slotIdx] && currentQuestions[slotIdx].placed) {
+        removePlacedChip(slotIdx);
+      }
+    }
+
+    function placeOptionIntoSlot(optId, slotIdx) {
+      const opt = activeOptions.find(o => o.id === optId);
+      if (!opt || !currentQuestions[slotIdx]) return;
+      currentQuestions[slotIdx].placed = { num: opt.num, den: opt.den };
+      selectedOptionId = null;
+      renderLevel1();
+    }
+
+    function removePlacedChip(slotIdx) {
+      if (!currentQuestions[slotIdx]) return;
+      currentQuestions[slotIdx].placed = null;
+      renderLevel1();
+    }
+
+    function renderLevel2() {
+      document.getElementById("optionBankWrapper").classList.add("hidden");
+      document.getElementById("workspaceGrid").className = "grid grid-cols-1";
+      const rowsEl = document.getElementById("rowsContainer");
+      rowsEl.className = "grid grid-cols-1 md:grid-cols-2 gap-3";
+      rowsEl.innerHTML = L2_PAIRS.map((p, idx) => `
+        <div id="l2-row-${idx}" class="p-3 rounded-xl border-2 border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-sky-700">${p.from} ↔ ${p.to}</div>
+            <div class="text-base font-extrabold text-slate-900">${p.display}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <input id="l2-km-${idx}" type="number" min="0" max="99" placeholder="km" class="km-m-input w-16 py-1 text-sm" />
+            <span class="text-xs font-extrabold text-slate-700">km</span>
+            <input id="l2-m-${idx}" type="number" min="0" max="999" placeholder="m" class="km-m-input w-20 py-1 text-sm" />
+            <span class="text-xs font-extrabold text-slate-700">m</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderLevel3() {
+      document.getElementById("optionBankWrapper").classList.add("hidden");
+      document.getElementById("workspaceGrid").className = "grid grid-cols-1";
+      const rowsEl = document.getElementById("rowsContainer");
+      rowsEl.className = "grid grid-cols-1 md:grid-cols-2 gap-3";
+      rowsEl.innerHTML = L3_ITEMS.map((item, idx) => `
+        <div id="l3-torch-${idx}" class="torch-item flex items-center bg-slate-50 p-2 rounded-xl border border-slate-200">
+          <div class="torch-handle-box">
+            <span class="torch-switch-dot"></span>
+            <span class="torch-body-label text-sm">${item.given}</span>
+          </div>
+          <div id="l3-head-${idx}" class="torch-head-wrap">
+            <svg class="torch-head-svg" viewBox="0 0 170 82" preserveAspectRatio="none">
+              <polygon points="8,14 162,4 162,78 8,68" class="torch-head-fill torch-head-rim" stroke="#1e293b" stroke-width="3" />
+            </svg>
+            <div class="torch-head-content">
+              <input id="l3-w-${idx}" type="number" min="0" max="20" placeholder="0" class="frac-input w-11 py-0.5 text-xs" />
+              <span class="frac text-xs">
+                <input id="l3-n-${idx}" type="number" min="1" max="9" placeholder="n" class="frac-input w-9 py-0 text-xs" />
+                <input id="l3-d-${idx}" type="number" min="2" max="10" placeholder="d" class="frac-input w-9 py-0 text-xs mt-0.5" />
+              </span>
+              <select id="l3-u-${idx}" class="unit-select text-xs px-1 py-0.5">
+                <option value="m">m</option>
+                <option value="km">km</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderLevel4() {
+      document.getElementById("optionBankWrapper").classList.add("hidden");
+      document.getElementById("workspaceGrid").className = "grid grid-cols-1";
+      const rowsEl = document.getElementById("rowsContainer");
+      rowsEl.className = "space-y-3";
+      rowsEl.innerHTML = `
+        <div class="l4-story-box p-3 text-xs sm:text-sm">
+          During morning exercise, Aravindhan walks 3/4 km, Kavitha cycles 1 1/2 km, Thirumurugan runs 2 1/4 km, and Deepika jogs 4 3/4 km. Convert each distance into metres.
+        </div>
+        <div class="overflow-x-auto">
+          <table class="l4-table text-xs sm:text-sm">
+            <thead>
+              <tr>
+                <th>Person</th>
+                <th>Distance</th>
+                <th>Unit</th>
+                <th>In Metres (m)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${L4_ROWS.map((r, i) => `
+                <tr id="l4-row-${i}" class="l4-cell-status">
+                  <td class="font-bold text-slate-900">${r.subject} ${r.verb}</td>
+                  <td class="font-extrabold text-sky-800">${r.distText}</td>
+                  <td>
+                    <select id="l4-unit-${i}" class="unit-select px-2 py-1 text-xs">
+                      <option value="km">k. m.</option>
+                      <option value="cm">c. m.</option>
+                    </select>
+                  </td>
+                  <td>
+                    <input id="l4-m-${i}" type="number" min="0" max="20000" placeholder="metres" class="km-m-input w-24 py-1 text-xs sm:text-sm" />
+                    <span class="ml-1 font-bold text-slate-700">m</span>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderLevel5() {
+      document.getElementById("optionBankWrapper").classList.add("hidden");
+      document.getElementById("workspaceGrid").className = "grid grid-cols-1";
+      const rowsEl = document.getElementById("rowsContainer");
+      rowsEl.className = "space-y-2";
+      rowsEl.innerHTML = `
+        <div class="text-xs font-bold text-slate-700">Selected: <span id="l5SelText" class="text-pink-700">None</span> • Matched: <span id="l5MatchCount" class="text-emerald-700">0/4</span></div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="space-y-2">
+            ${L5_ITEMS.map(item => `<div id="l5-left-${item.id}" onclick="pickL5('left','${item.id}')" class="l5-node p-2.5 text-center font-extrabold text-xs sm:text-sm ${l5Selected.left === item.id ? "selected" : ""}">${item.kgText}</div>`).join("")}
+          </div>
+          <div class="space-y-2">
+            ${[...L5_ITEMS].sort(() => Math.random() - 0.5).map(item => `<div id="l5-mid-${item.id}" onclick="pickL5('mid','${item.id}')" class="l5-node p-2.5 text-center font-extrabold text-xs sm:text-sm ${l5Selected.mid === item.id ? "selected" : ""}">${item.grams}</div>`).join("")}
+          </div>
+          <div class="space-y-2">
+            ${[...L5_ITEMS].sort(() => Math.random() - 0.5).map(item => `<div id="l5-right-${item.id}" onclick="pickL5('right','${item.id}')" class="l5-node p-2.5 text-center font-extrabold text-xs sm:text-sm ${l5Selected.right === item.id ? "selected" : ""}">${item.stone}</div>`).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function pickL5(col, id) {
+      l5Selected[col] = id;
+      if (l5Selected.left && l5Selected.mid && l5Selected.right) {
+        l5Matches.push({ ...l5Selected });
+        l5Selected = { left: null, mid: null, right: null };
+      }
+      renderLevel5();
+    }
+
+    function renderLevel6() {
+      document.getElementById("optionBankWrapper").classList.add("hidden");
+      document.getElementById("workspaceGrid").className = "grid grid-cols-1";
+      const rowsEl = document.getElementById("rowsContainer");
+      rowsEl.className = "overflow-x-auto";
+      rowsEl.innerHTML = `
+        <table class="l6-table text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-100">
+              <th class="p-2">Item</th>
+              ${STONE_VALUES.map(s => `<th class="p-2">${s.label}</th>`).join("")}
+              <th class="p-2">Total Weight</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${L6_QUESTIONS.map((q, qIdx) => {
+              const selArr = l6SelectedStones[qIdx] || [];
+              return `
+                <tr>
+                  <td class="font-bold text-slate-900">${q.item} <span class="text-xs text-sky-700">(${q.hint})</span></td>
+                  ${STONE_VALUES.map((st, sIdx) => {
+                    const checked = selArr.includes(sIdx);
+                    return `<td><button type="button" onclick="toggleStone(${qIdx},${sIdx})" class="l6-weight-checkbox ${checked ? "checked" : ""}">${checked ? "✓" : ""}</button></td>`;
+                  }).join("")}
+                  <td>
+                    <span class="l6-answer-pill">
+                      <input id="l6-kg-${qIdx}" type="number" min="0" max="20" placeholder="kg" class="km-m-input w-12 py-0.5 text-xs" />
+                      <span class="font-bold text-xs">kg</span>
+                      <input id="l6-g-${qIdx}" type="number" min="0" max="999" placeholder="g" class="km-m-input w-14 py-0.5 text-xs" />
+                      <span class="font-bold text-xs">g</span>
+                    </span>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function toggleStone(qIdx, sIdx) {
+      const arr = l6SelectedStones[qIdx];
+      const pos = arr.indexOf(sIdx);
+      if (pos >= 0) arr.splice(pos, 1);
+      else arr.push(sIdx);
+      renderLevel6();
+    }
+
+    function renderLevel7() {
+      document.getElementById("optionBankWrapper").classList.add("hidden");
+      document.getElementById("workspaceGrid").className = "grid grid-cols-1";
+      const rowsEl = document.getElementById("rowsContainer");
+      rowsEl.className = "overflow-x-auto";
+      rowsEl.innerHTML = `
+        <div class="l7-prompt-banner mb-2.5 text-xs sm:text-sm">Add or subtract the weights carefully and write the answer in kg and g.</div>
+        <table class="l7-table text-xs sm:text-sm">
+          <thead>
+            <tr>
+              <th>Problem</th>
+              <th>kg</th>
+              <th>g</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${L7_ROWS.map((r, idx) => `
+              <tr>
+                <td class="font-extrabold text-slate-900">${r.expr}</td>
+                <td><input id="l7-kg-${idx}" type="number" min="0" max="99" placeholder="kg" class="km-m-input w-16 py-1 text-xs" /></td>
+                <td><input id="l7-g-${idx}" type="number" min="0" max="999" placeholder="g" class="km-m-input w-20 py-1 text-xs" /></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderLevel8() {
+      document.getElementById("optionBankWrapper").classList.add("hidden");
+      document.getElementById("workspaceGrid").className = "grid grid-cols-1";
+      const rowsEl = document.getElementById("rowsContainer");
+      rowsEl.className = "grid grid-cols-1 md:grid-cols-2 gap-3";
+      rowsEl.innerHTML = L8_QUESTIONS.map((item, qIdx) => `
+        <div class="l8-q-card">
+          <div class="text-xs sm:text-sm font-extrabold text-slate-900 mb-2">${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-3 gap-2">
+            ${item.opts.map(opt => {
+              const active = l8Selected[qIdx] === opt;
+              return `<button type="button" onclick="pickL8(${qIdx}, '${opt}')" class="l8-opt-btn text-xs font-bold ${active ? "selected" : ""}">${opt}</button>`;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function pickL8(qIdx, opt) {
+      l8Selected[qIdx] = opt;
+      renderLevel8();
+    }
+
+    function evaluateCurrentLevel() {
+      const meta = LEVEL_META[currentLevel];
+      let correctCount = 0;
+
+      if (currentLevel === 1) {
+        currentQuestions.forEach((q, idx) => {
+          const slotEl = document.getElementById(`slot-${idx}`);
+          const ok = q.placed && q.placed.num === q.ansNum && q.placed.den === q.ansDen;
+          if (ok) correctCount += 1;
+          if (slotEl) {
+            slotEl.classList.remove("correct", "incorrect");
+            slotEl.classList.add(ok ? "correct" : "incorrect");
+          }
+        });
+        return { earned: correctCount * 9, maxScore: meta.totalItems, correctCount, totalCount: currentQuestions.length };
+      }
+
+      if (currentLevel === 2) {
+        L2_PAIRS.forEach((p, idx) => {
+          const kmVal = parseInt(document.getElementById(`l2-km-${idx}`)?.value ?? "", 10);
+          const mVal = parseInt(document.getElementById(`l2-m-${idx}`)?.value ?? "", 10);
+          const ok = kmVal === p.km && mVal === p.m;
+          if (ok) correctCount += 1;
+          const rowEl = document.getElementById(`l2-row-${idx}`);
+          if (rowEl) {
+            rowEl.classList.remove("border-emerald-500", "bg-emerald-50", "border-rose-500", "bg-rose-50");
+            rowEl.classList.add(ok ? "border-emerald-500" : "border-rose-500", ok ? "bg-emerald-50" : "bg-rose-50");
+          }
+        });
+        return { earned: correctCount * 2, maxScore: meta.totalItems, correctCount, totalCount: L2_PAIRS.length };
+      }
+
+      if (currentLevel === 3) {
+        L3_ITEMS.forEach((item, idx) => {
+          const w = parseInt(document.getElementById(`l3-w-${idx}`)?.value ?? "", 10);
+          const n = parseInt(document.getElementById(`l3-n-${idx}`)?.value ?? "", 10);
+          const d = parseInt(document.getElementById(`l3-d-${idx}`)?.value ?? "", 10);
+          const u = document.getElementById(`l3-u-${idx}`)?.value;
+          const ok = w === item.whole && n === item.num && d === item.den && u === item.unit;
+          if (ok) correctCount += 1;
+          const headEl = document.getElementById(`l3-head-${idx}`);
+          if (headEl) {
+            headEl.classList.remove("correct", "incorrect");
+            headEl.classList.add(ok ? "correct" : "incorrect");
+          }
+        });
+        return { earned: correctCount * 2, maxScore: meta.totalItems, correctCount, totalCount: L3_ITEMS.length };
+      }
+
+      if (currentLevel === 4) {
+        L4_ROWS.forEach((r, idx) => {
+          const mVal = parseInt(document.getElementById(`l4-m-${idx}`)?.value ?? "", 10);
+          const ok = mVal === r.meters;
+          if (ok) correctCount += 1;
+          const rowEl = document.getElementById(`l4-row-${idx}`);
+          if (rowEl) {
+            rowEl.classList.remove("correct", "incorrect");
+            rowEl.classList.add(ok ? "correct" : "incorrect");
+          }
+        });
+        return { earned: correctCount * 3, maxScore: meta.totalItems, correctCount, totalCount: L4_ROWS.length };
+      }
+
+      if (currentLevel === 5) {
+        l5Matches.forEach(m => {
+          if (m.left === m.mid && m.mid === m.right) correctCount += 1;
+        });
+        return { earned: correctCount * 3, maxScore: meta.totalItems, correctCount, totalCount: L5_ITEMS.length };
+      }
+
+      if (currentLevel === 6) {
+        L6_QUESTIONS.forEach((q, idx) => {
+          const kgVal = parseInt(document.getElementById(`l6-kg-${idx}`)?.value ?? "", 10);
+          const gVal = parseInt(document.getElementById(`l6-g-${idx}`)?.value ?? "", 10);
+          const stoneSum = (l6SelectedStones[idx] || []).reduce((acc, sIdx) => acc + STONE_VALUES[sIdx].grams, 0);
+          const ok = kgVal === q.ansKg && gVal === q.ansG && stoneSum === q.targetGrams;
+          if (ok) correctCount += 1;
+        });
+        return { earned: correctCount * 2, maxScore: meta.totalItems, correctCount, totalCount: L6_QUESTIONS.length };
+      }
+
+      if (currentLevel === 7) {
+        L7_ROWS.forEach((r, idx) => {
+          const kgVal = parseInt(document.getElementById(`l7-kg-${idx}`)?.value ?? "", 10);
+          const gVal = parseInt(document.getElementById(`l7-g-${idx}`)?.value ?? "", 10);
+          const ok = kgVal === r.ansKg && gVal === r.ansG;
+          if (ok) correctCount += 1;
+        });
+        return { earned: correctCount * 2, maxScore: meta.totalItems, correctCount, totalCount: L7_ROWS.length };
+      }
+
+      L8_QUESTIONS.forEach((q, idx) => {
+        if (l8Selected[idx] === q.ans) correctCount += 1;
+      });
+      return { earned: correctCount * 2, maxScore: meta.totalItems, correctCount, totalCount: L8_QUESTIONS.length };
     }
 
     function checkAnswers() {
-      if (levelCompleted) return;
-      let correct = 0;
-      const total = LEVEL_MAX_QUESTIONS[currentLevel];
+      if (isTrialSubmitted) return;
+      const meta = LEVEL_META[currentLevel];
+      const res = evaluateCurrentLevel();
+      totalScore = res.earned;
+      const pct = Math.round((res.earned / res.maxScore) * 100);
+      const passed100 = (res.earned === res.maxScore);
+      const formattedTime = formatSecondsHHMMSS(elapsedSeconds);
+      const scoreString = `${res.earned}/${res.maxScore}-${pct}%`;
 
-      if (currentLevel === 1) currentRows.forEach((r, i) => { if (placedAnswers[i] === r.id && l1UnitAnswers[i] === 'm') correct++; });
-      else if (currentLevel === 2) currentRows.forEach((r, i) => { if (parseInt(l2TypedAnswers[i].km, 10) === r.km && parseInt(l2TypedAnswers[i].m, 10) === r.m && l2TypedAnswers[i].kmUnit === 'km' && l2TypedAnswers[i].mUnit === 'm') correct++; });
-      else if (currentLevel === 3) currentRows.forEach((r, i) => { const d = parseInt(l3TypedAnswers[i].den, 10); if (parseInt(l3TypedAnswers[i].whole, 10) === r.whole && d > 0 && Math.abs(parseInt(l3TypedAnswers[i].num, 10) / d - r.num / r.den) < 0.0001 && l3TypedAnswers[i].unit === r.unit) correct++; });
-      else if (currentLevel === 4) currentRows.forEach((v, i) => { const uOk = l4TypedAnswers[i].col2Unit === 'km'; if (v.givenInTable) { if (uOk) correct++; } else if (uOk && parseInt(l4TypedAnswers[i].km, 10) === v.km && parseInt(l4TypedAnswers[i].m, 10) === v.m && l4TypedAnswers[i].kmUnit === 'km' && l4TypedAnswers[i].mUnit === 'm') correct++; });
-      else if (currentLevel === 5) LEVEL5_MATCH_ITEMS.forEach(x => { if (l5LeftToMid[x.id] === x.id && l5MidToRight[x.id] === x.id) correct++; });
-      else if (currentLevel === 6) currentRows.forEach((it, i) => { const uW = [...l6TypedAnswers[i].checked].sort(); const rW = [...it.reqWeights].sort(); if (uW.length === rW.length && uW.every((w, k) => w === rW[k]) && parseInt(l6TypedAnswers[i].kg, 10) === it.kg && parseInt(l6TypedAnswers[i].g, 10) === it.g && l6TypedAnswers[i].kgUnit === 'kg' && l6TypedAnswers[i].gUnit === 'g') correct++; });
-      else if (currentLevel === 7) currentRows.forEach((it, i) => { if (it.isExample) return; const w = l7TypedAnswers[i].whole.trim() === '' ? 0 : parseInt(l7TypedAnswers[i].whole, 10); const d = parseInt(l7TypedAnswers[i].den, 10); if (w === it.whole && d > 0 && Math.abs(parseInt(l7TypedAnswers[i].num, 10) / d - it.num / it.den) < 0.0001 && l7TypedAnswers[i].unit === 'kg') correct++; });
-      else currentRows.forEach((q, qi) => { if (l8SelectedAnswers[qi] === q.correctId) correct++; });
+      document.getElementById("scoreCounter").textContent = `Score: ${res.earned}/${res.maxScore}`;
+      const banner = document.getElementById("feedbackBanner");
+      banner.classList.remove("hidden", "bg-emerald-100", "text-emerald-900", "bg-amber-100", "text-amber-900");
 
-      const passed100 = correct === total;
-      recordTrialSnapshot(currentLevel, currentTrial, correct, passed100);
-      syncTrialToGoogleSheet(currentLevel, currentTrial);
+      if (passed100) {
+        banner.classList.add("bg-emerald-100", "text-emerald-900");
+        banner.textContent = `100% Completed (${scoreString}) in Used Time ${formattedTime}!`;
+      } else {
+        banner.classList.add("bg-amber-100", "text-amber-900");
+        banner.textContent = `Trial recorded (${scoreString}) in Used Time ${formattedTime}. 100% is needed for full mastery.`;
+      }
 
-      const banner = document.getElementById('feedbackBanner');
-      banner.classList.remove('hidden');
-      const tStr = formatSecondsHHMMSS(levelStats[currentLevel].trials[currentTrial].seconds);
+      isTrialSubmitted = true;
+      saveTrialLock(currentLevel, currentTrial);
+      trialRecords.push({
+        level: currentLevel,
+        trial: currentTrial,
+        trialId: `L${currentLevel}-T${currentTrial}`,
+        score: scoreString,
+        usedTime: formattedTime
+      });
 
-      if (!passed100) {
-        playSound('error');
-        banner.className = 'mt-2.5 rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm border bg-rose-100 text-rose-950 border-rose-400';
-        banner.textContent = `${getLevelTag(currentLevel)} Trial ${currentTrial}/3 scored ${correct}/${total} (${tStr}). 100% score is required before moving to the next trial.`;
+      syncTrialToGoogleSheet(scoreString, formattedTime);
+    }
+
+    async function syncTrialToGoogleSheet(scoreString, formattedTime) {
+      if (isSubmittingLog) return;
+      isSubmittingLog = true;
+      const safeTime = normalizeDurationHHMMSS(formattedTime || elapsedSeconds);
+      const body = new URLSearchParams({
+        gameCode: ACTIVE_GAME_CODE,
+        displayCode: DISPLAY_GAME_CODE,
+        studentId: SESSION_STUDENT_ID,
+        name: SESSION_NAME,
+        school: SESSION_SCHOOL,
+        standard: SESSION_STD || "Std 5",
+        gender: SESSION_GENDER,
+        whatsapp: SESSION_WHATSAPP,
+        level: `Level ${currentLevel}`,
+        trialId: `L${currentLevel}-T${currentTrial}`,
+        trialNumber: String(currentTrial),
+        usedTime: safeTime,
+        levelTime: safeTime,
+        levelScore: scoreString,
+        totalUsedTime: safeTime
+      });
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: body.toString()
+        });
+      } catch (e) {}
+      isSubmittingLog = false;
+    }
+
+    function clearCurrentSlots() {
+      if (isTrialSubmitted) return;
+      selectedOptionId = null;
+      l5Selected = { left: null, mid: null, right: null };
+      l5Matches = [];
+      l6SelectedStones = [[], [], [], [], []];
+      l8Selected = {};
+      loadLevel(currentLevel, currentTrial, false);
+    }
+
+    function startTrial(trialNum, resetClock = true) {
+      if (isTrialCompletedToday(currentLevel, trialNum)) {
+        const banner = document.getElementById("feedbackBanner");
+        banner.classList.remove("hidden");
+        banner.textContent = `Trial L${currentLevel}-T${trialNum} is already completed today.`;
         return;
       }
-
-      levelCompleted = true;
-      document.getElementById('checkBtn').classList.add('hidden');
-      document.getElementById('clearBtn').classList.add('hidden');
-      playSound('success');
-      banner.className = 'mt-2.5 rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm border bg-emerald-100 text-emerald-950 border-emerald-400';
-      banner.textContent = `${getLevelTag(currentLevel)} Trial ${currentTrial}/3: 100% (${correct}/${total}) in ${tStr}!`;
-
-      autoAdvanceTimeout = setTimeout(() => {
-        if (lmsContext.singleTrial) openFinalSummaryModal();
-        else if (currentTrial < 3) setupLevel(currentLevel, currentTrial + 1);
-        else if (currentLevel < 8) setupLevel(currentLevel + 1, 1);
-        else openFinalSummaryModal();
-      }, 1400);
+      loadLevel(currentLevel, trialNum, resetClock);
     }
 
-    function openFinalSummaryModal() {
-      let tot = 0; for (let l = 1; l <= 8; l++) tot += getLevelBestCorrect(l);
-      document.getElementById('sumStudentId').textContent = lmsContext.studentId;
-      document.getElementById('sumStudentName').textContent = lmsContext.name;
-      for (let i = 1; i <= 8; i++) {
-        const t = levelStats[i].trials;
-        document.getElementById(`sumL${i}`).textContent = `${getLevelBestCorrect(i)}/${levelStats[i].total} • ${formatSecondsHHMMSS(getLevelTotalSeconds(i))} [T1:${t[1].correct}, T2:${t[2].correct}, T3:${t[3].correct}]`;
+    function loadLevel(lvl, trialNum = 1, resetClock = true) {
+      currentLevel = Math.min(8, Math.max(1, Number(lvl) || 1));
+      currentTrial = Math.min(3, Math.max(1, Number(trialNum) || 1));
+      isTrialSubmitted = false;
+      totalScore = 0;
+
+      if (resetClock) {
+        elapsedSeconds = 0;
+        document.getElementById("timerDisplay").textContent = "00:00:00";
       }
-      document.getElementById('sumTotal').textContent = `${tot}/${TOTAL_MAX_SCORE} • ${formatSecondsHHMMSS(getAllLevelsTotalElapsed())}`;
-      document.getElementById('completionModal').classList.remove('hidden');
+
+      const meta = LEVEL_META[currentLevel];
+      document.getElementById("textbookHeader").className = `${meta.headerClass} px-3 py-2 sm:px-5 sm:py-2.5 flex flex-wrap items-center justify-between gap-2`;
+      document.getElementById("badgeActivityCode").className = `${meta.badgeClass} px-2.5 py-0.5 text-sm sm:text-lg tracking-tight`;
+      document.getElementById("badgeActivityCode").textContent = meta.code;
+      document.getElementById("mainQuestionTitle").textContent = meta.title;
+      document.getElementById("conversionHintBadge").textContent = meta.hint;
+      document.getElementById("levelDisplay").textContent = `Level${currentLevel}-${ACTIVE_GAME_CODE}-${meta.code}`;
+      document.getElementById("trialBadge").textContent = `Trial ${currentTrial}/3`;
+      document.getElementById("scoreCounter").textContent = `Score: 0/${meta.totalItems}`;
+      document.getElementById("levelSubHeader").textContent = `Level${currentLevel}-${ACTIVE_GAME_CODE}-${meta.code} (Trial ${currentTrial}/3): Used Time in HH:MM:SS (e.g. 00:00:37).`;
+      document.getElementById("feedbackBanner").classList.add("hidden");
+
+      if (currentLevel === 1) {
+        currentQuestions = buildLevel1Questions();
+        renderLevel1();
+      } else if (currentLevel === 2) {
+        renderLevel2();
+      } else if (currentLevel === 3) {
+        renderLevel3();
+      } else if (currentLevel === 4) {
+        renderLevel4();
+      } else if (currentLevel === 5) {
+        l5Matches = [];
+        l5Selected = { left: null, mid: null, right: null };
+        renderLevel5();
+      } else if (currentLevel === 6) {
+        l6SelectedStones = [[], [], [], [], []];
+        renderLevel6();
+      } else if (currentLevel === 7) {
+        renderLevel7();
+      } else {
+        l8Selected = {};
+        renderLevel8();
+      }
+
+      refreshTrialButtonsUI();
     }
 
-    function playAgainFullGame() {
-      levelStats = createEmptyLevelStats();
-      document.getElementById('completionModal').classList.add('hidden');
-      setupLevel(1, 1);
-    }
-
-    window.addEventListener('DOMContentLoaded', () => { setupLevel(currentLevel, currentTrial); });
+    window.addEventListener("DOMContentLoaded", () => {
+      loadTrialLocks();
+      renderVirtualRuler();
+      document.getElementById("studentInfoBadge").textContent = `${DISPLAY_GAME_CODE} (${ACTIVE_GAME_CODE}) • ${SESSION_STUDENT_ID}`;
+      loadLevel(INITIAL_LEVEL, INITIAL_TRIAL, true);
+      startTimer();
+    });
   </script>
 </body>
 </html>
