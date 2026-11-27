@@ -181,7 +181,7 @@
           <span class="text-xs font-semibold text-slate-400">PUPS Anjalam Melur • Tamil Nadu</span>
         </div>
         <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight mt-0.5">
-          Homepage — Registration, Gameplay Entry, Term-2 GameCodes & Reports
+          Homepage — Registration, Gameplay Entry, Term-2 GameCodes & Time Reports
         </h1>
       </div>
 
@@ -420,7 +420,7 @@
       </div>
     </section>
 
-    <!-- 24-Trial (L1-T1..L8-T3) Score & Used Time Detail Matrix for Selected Stu_ID / Mem_ID -->
+    <!-- 24-Trial (L1-T1..L8-T3) Used Time & Trial_ID Matrix (Score Hidden on Homepage) -->
     <section id="studentDetailSection" class="eye-card rounded-2xl p-3 sm:p-4 hidden">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
@@ -442,7 +442,7 @@
         <table class="lms-table" id="trialMatrixTable">
           <thead>
             <tr>
-              <th>Metric</th>
+              <th>Row</th>
               <th>L1-T1</th><th>L1-T2</th><th>L1-T3</th>
               <th>L2-T1</th><th>L2-T2</th><th>L2-T3</th>
               <th>L3-T1</th><th>L3-T2</th><th>L3-T3</th>
@@ -456,12 +456,14 @@
           <tbody id="trialMatrixBody"></tbody>
         </table>
       </div>
+    </section>
+  </div>
 
-    
-    
-    
-    
-    <script>
+
+
+
+
+<script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzg84FfscaRRhsdzyHL6I8vYtoo7razrV9LTxoAQcmsehx9heH-ZxmVHS8z5xRIJLrd-A/exec";
 
     // Display M514 on screen, but map to T2_NovW3_M514a in code, URLs, and filename
@@ -469,8 +471,7 @@
       M514: { gameCode: "T2_NovW3_M514a", fileName: "T2_NovW3_M514a.html" }
     };
 
-    // Exact Term-2 GameCodes grid from image (October 4 cols, November 4 cols, Dec 1 col)
-    // Subject order per standard: Tamil, English1, Maths, Science, BK/GK, English2
+    // Exact Term-2 GameCodes grid (October 4 cols, November 4 cols, Dec 1 col)
     const TERM2_GAME_CODES = {
       1: [
         { subj: "Tamil",    oct: ["T110", "T111", "T112", "TM14"], nov: ["T113", "T114", "T115", "TM15"], dec: "TQ12" },
@@ -657,7 +658,6 @@
         gender,
         whatsapp,
         completedToday: [],
-        trialScores: {},
         trialTimes: {}
       };
 
@@ -714,7 +714,6 @@
       const stdRaw = String(row.standard || row.std || "Std 1").trim();
       const std = /^members?$/i.test(stdRaw) ? "Members" : stdRaw;
       const completedSet = new Set(Array.isArray(row.completedToday) ? row.completedToday : []);
-      const trialScores = Object.assign({}, row.trialScores || {});
       const trialTimes = {};
 
       Object.entries(row.trialTimes || {}).forEach(([k, v]) => {
@@ -724,13 +723,12 @@
       const trialKey = String(row.trialId || "").trim().toUpperCase();
       const rowDate = String(row.date || row.dayKey || "").slice(0, 10);
       if (TRIAL_KEYS.includes(trialKey)) {
-        const scVal = String(row.levelScore || row.score || "").trim();
-        if (scVal && scVal !== "REGISTERED") trialScores[trialKey] = scVal;
         const tmRaw = row.usedTime || row.levelTime;
         if (tmRaw !== undefined && tmRaw !== null && String(tmRaw).trim() !== "") {
           trialTimes[trialKey] = formatDurationHHMMSS(tmRaw);
         }
-        if ((!rowDate || rowDate === getTodayKey()) && scVal.indexOf("-100%") !== -1) {
+        const scVal = String(row.levelScore || row.score || "").trim();
+        if ((!rowDate || rowDate === getTodayKey()) && (scVal.indexOf("-100%") !== -1 || completedSet.has(trialKey))) {
           completedSet.add(trialKey);
         }
       }
@@ -742,7 +740,6 @@
         gender: String(row.gender || row.Gender || "-").trim(),
         whatsapp: String(row.whatsapp || row.WhatsApp || "").trim(),
         completedToday: Array.from(completedSet),
-        trialScores,
         trialTimes
       };
     }
@@ -768,7 +765,6 @@
           existing.whatsapp = norm.whatsapp || existing.whatsapp;
           const mergedDone = new Set([...existing.completedToday, ...norm.completedToday]);
           existing.completedToday = Array.from(mergedDone);
-          existing.trialScores = { ...existing.trialScores, ...norm.trialScores };
           existing.trialTimes = { ...existing.trialTimes, ...norm.trialTimes };
         }
       });
@@ -946,12 +942,7 @@
       const target = getSelectedGameTarget();
       document.getElementById("detailTitle").textContent = `${record.id} — ${record.name} (${record.std}) • ${target.displayCode} (${target.fileName})`;
       document.getElementById("detailSubtitle").textContent =
-        `Date: ${getTodayKey()} • Used Time format: HH:MM:SS (e.g. 00:00:37) • Completed once per day are disabled.`;
-
-      const scoreCells = TRIAL_KEYS.map(tKey => {
-        const sc = (record.trialScores && record.trialScores[tKey]) ? record.trialScores[tKey] : "-";
-        return `<td class="font-mono text-xs font-bold text-emerald-300">${sc}</td>`;
-      }).join("");
+        `Date: ${getTodayKey()} • Used Time format: HH:MM:SS • Completed once per day are disabled.`;
 
       const timeCells = TRIAL_KEYS.map(tKey => {
         const rawTm = record.trialTimes && record.trialTimes[tKey];
@@ -981,10 +972,6 @@
       }).join("");
 
       document.getElementById("trialMatrixBody").innerHTML = `
-        <tr>
-          <td class="font-extrabold text-sky-300 bg-slate-900 sticky left-0">Score</td>
-          ${scoreCells}
-        </tr>
         <tr>
           <td class="font-extrabold text-amber-300 bg-slate-900 sticky left-0">Used Time</td>
           ${timeCells}
@@ -1088,5 +1075,4 @@
 </body>
 </html>
 
-Say **"next"** for **Part 3 of 4** (`T2_NovW3_M514a.html` — Part 1 layout enforcing registered user entry and routing unregistered/guest access back to `index.html` registration).</section>
-  </div>
+  
