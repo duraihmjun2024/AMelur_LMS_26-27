@@ -181,7 +181,7 @@
           <span class="text-xs font-semibold text-slate-400">PUPS Anjalam Melur • Tamil Nadu</span>
         </div>
         <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight mt-0.5">
-          Homepage — Term-2 GameCodes, Reports & Trial Tracker
+          Homepage — Registration, Gameplay Entry, Term-2 GameCodes & Reports
         </h1>
       </div>
 
@@ -189,6 +189,11 @@
         <span id="todayDateBadge" class="text-xs font-mono bg-slate-800 text-amber-300 border border-slate-700 px-2.5 py-1 rounded-lg">
           --/--/----
         </span>
+        <button
+          type="button"
+          onclick="toggleRegistrationPanel()"
+          class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-3 py-1 rounded-lg text-xs cursor-pointer"
+        >+ New User Registration</button>
         <button
           type="button"
           onclick="togglePageFullscreen()"
@@ -204,19 +209,19 @@
       </div>
     </header>
 
-    <!-- Student / Member Lookup & Quick Launch Strip -->
+    <!-- Registered User Entry & Quick Gameplay Launch Strip -->
     <section class="eye-card rounded-2xl p-3 sm:p-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
         <div class="lg:col-span-4">
           <label for="idLookupInput" class="block text-xs font-bold text-slate-300 mb-1">
-            Stu_ID / Mem_ID (15 chars/digits)
+            Registered Stu_ID / Mem_ID (up to 15 chars)
           </label>
           <input
             id="idLookupInput"
             type="text"
             maxlength="15"
-            placeholder="e.g. STU262701001001"
-            onkeydown="if(event.key==='Enter') handleIdLookup()"
+            placeholder="Enter registered Stu_ID or Mem_ID"
+            onkeydown="if(event.key==='Enter') enterRegisteredUser()"
             class="eye-input w-full rounded-xl px-3 py-2 text-sm font-mono font-bold"
           />
         </div>
@@ -252,10 +257,10 @@
         <div class="lg:col-span-3 flex gap-2">
           <button
             type="button"
-            onclick="handleIdLookup()"
+            onclick="enterRegisteredUser()"
             class="flex-1 bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold py-2 px-3 rounded-xl text-sm cursor-pointer"
           >
-            Open ID
+            Enter ID
           </button>
           <button
             type="button"
@@ -268,8 +273,66 @@
       </div>
 
       <div id="statusBanner" class="mt-2.5 text-xs text-slate-300 font-medium">
-        Select a Standard tab or click any Stu_ID / Mem_ID to inspect 24 trials (L1-T1 to L8-T3) with Score and Used Time (00:00:37) rows.
+        Live sheet mode: enter a registered Stu_ID / Mem_ID to open gameplay & 24 trials, or register a new user.
       </div>
+    </section>
+
+    <!-- New User Registration Card -->
+    <section id="registrationSection" class="eye-card rounded-2xl p-3 sm:p-4 hidden">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-amber-300">
+            New User Registration (Student / Member)
+          </h2>
+          <p class="text-xs text-slate-400">
+            Registers a new Stu_ID or Mem_ID into the roster & logs initial entry, then starts gameplay at Level 1 - Trial 1.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="toggleRegistrationPanel(false)"
+          class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 px-3 py-1 rounded-lg text-xs font-bold cursor-pointer"
+        >✕ Hide</button>
+      </div>
+
+      <form id="newUserForm" onsubmit="submitNewUserRegistration(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+        <div>
+          <label for="regIdInput" class="block text-xs font-bold text-slate-300 mb-1">Stu_ID / Mem_ID *</label>
+          <input id="regIdInput" type="text" maxlength="15" required placeholder="e.g. STU262701001099" class="eye-input w-full rounded-xl px-3 py-2 text-xs font-mono font-bold" />
+        </div>
+        <div>
+          <label for="regNameInput" class="block text-xs font-bold text-slate-300 mb-1">Full Name *</label>
+          <input id="regNameInput" type="text" required placeholder="Student / Member Name" class="eye-input w-full rounded-xl px-3 py-2 text-xs font-bold" />
+        </div>
+        <div>
+          <label for="regStdInput" class="block text-xs font-bold text-slate-300 mb-1">Standard / Group *</label>
+          <select id="regStdInput" class="eye-input w-full rounded-xl px-3 py-2 text-xs font-bold">
+            <option value="Std 1">Std 1</option>
+            <option value="Std 2">Std 2</option>
+            <option value="Std 3">Std 3</option>
+            <option value="Std 4">Std 4</option>
+            <option value="Std 5">Std 5</option>
+            <option value="Members">Members</option>
+          </select>
+        </div>
+        <div>
+          <label for="regGenderInput" class="block text-xs font-bold text-slate-300 mb-1">Gender *</label>
+          <select id="regGenderInput" class="eye-input w-full rounded-xl px-3 py-2 text-xs font-bold">
+            <option value="M">M</option>
+            <option value="F">F</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="regWhatsappInput" class="block text-xs font-bold text-slate-300 mb-1">WhatsApp / Contact</label>
+          <input id="regWhatsappInput" type="text" placeholder="Optional" class="eye-input w-full rounded-xl px-3 py-2 text-xs font-bold" />
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" class="flex-1 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold py-2 px-3 rounded-xl text-xs cursor-pointer">
+            Register & Play →
+          </button>
+        </div>
+      </form>
     </section>
 
     <!-- Table-1: Term-2 GameCodes Grid (October, November, Dec • Std-1 to Std-5) -->
@@ -351,7 +414,7 @@
             </tr>
           </thead>
           <tbody id="rosterTableBody">
-            <tr><td colspan="8" class="text-slate-400 py-6">Loading records...</td></tr>
+            <tr><td colspan="8" class="text-slate-400 py-6">No sheet records loaded yet.</td></tr>
           </tbody>
         </table>
       </div>
@@ -393,13 +456,13 @@
           <tbody id="trialMatrixBody"></tbody>
         </table>
       </div>
-    </section>
-  </div>
 
-
-
-<script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyLN03d3gIBr5Ix9P5G5KwyPfmUzns_mqfhbmVcSRYLTD0HI1simRoFYlDfYY6GCVQ2Pw/exec";
+    
+    
+    
+    
+    <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzg84FfscaRRhsdzyHL6I8vYtoo7razrV9LTxoAQcmsehx9heH-ZxmVHS8z5xRIJLrd-A/exec";
 
     // Display M514 on screen, but map to T2_NovW3_M514a in code, URLs, and filename
     const DISPLAY_TO_INTERNAL = {
@@ -462,17 +525,9 @@
       "L8-T1","L8-T2","L8-T3"
     ];
 
-    const DEMO_ROSTER = [
-      { id: "STU262701001001", name: "Ananya R", std: "Std 1", gender: "F", completedToday: ["L1-T1"], trialScores: { "L1-T1": "4/4-100%" }, trialTimes: { "L1-T1": "00:00:37" } },
-      { id: "STU262701001002", name: "Karthikeyan S", std: "Std 1", gender: "M", completedToday: [], trialScores: {}, trialTimes: {} },
-      { id: "STU262702001001", name: "Divya M", std: "Std 2", gender: "F", completedToday: ["L1-T1","L1-T2"], trialScores: { "L1-T1": "4/4-100%", "L1-T2": "4/4-100%" }, trialTimes: { "L1-T1": "00:00:38", "L1-T2": "00:00:45" } },
-      { id: "STU262703001001", name: "Surya P", std: "Std 3", gender: "M", completedToday: ["L2-T1"], trialScores: { "L2-T1": "4/4-100%" }, trialTimes: { "L2-T1": "00:00:55" } },
-      { id: "STU262704001001", name: "Meenakshi K", std: "Std 4", gender: "F", completedToday: [], trialScores: {}, trialTimes: {} },
-      { id: "STU262705001001", name: "Vigneshwaran T", std: "Std 5", gender: "M", completedToday: ["L3-T1"], trialScores: { "L3-T1": "6/6-100%" }, trialTimes: { "L3-T1": "00:01:12" } },
-      { id: "MEM262700001001", name: "Durairaju R", std: "Members", gender: "M", completedToday: ["L1-T1"], trialScores: { "L1-T1": "4/4-100%" }, trialTimes: { "L1-T1": "00:00:25" } }
-    ];
+    const REGISTERED_CACHE_KEY = "amelur_t2_registered_users_v1";
 
-    let allRecords = [...DEMO_ROSTER];
+    let allRecords = [];
     let activeStandard = "Std 1";
     let selectedRecordId = null;
 
@@ -551,6 +606,97 @@
       }
     }
 
+    function toggleRegistrationPanel(forceState = null) {
+      const sec = document.getElementById("registrationSection");
+      if (!sec) return;
+      const shouldShow = forceState !== null ? Boolean(forceState) : sec.classList.contains("hidden");
+      sec.classList.toggle("hidden", !shouldShow);
+      if (shouldShow) {
+        document.getElementById("regIdInput")?.focus();
+      }
+    }
+
+    function getLocallyRegisteredUsers() {
+      try {
+        const raw = localStorage.getItem(REGISTERED_CACHE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocallyRegisteredUser(userObj) {
+      const list = getLocallyRegisteredUsers();
+      const idx = list.findIndex(u => u.id === userObj.id);
+      if (idx >= 0) list[idx] = { ...list[idx], ...userObj };
+      else list.push(userObj);
+      try {
+        localStorage.setItem(REGISTERED_CACHE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    async function submitNewUserRegistration(event) {
+      event.preventDefault();
+      const rawId = (document.getElementById("regIdInput")?.value || "").trim().toUpperCase();
+      const name = (document.getElementById("regNameInput")?.value || "").trim();
+      const std = (document.getElementById("regStdInput")?.value || "Std 1").trim();
+      const gender = (document.getElementById("regGenderInput")?.value || "M").trim();
+      const whatsapp = (document.getElementById("regWhatsappInput")?.value || "").trim();
+
+      if (!rawId || rawId.length > 15 || !name) {
+        document.getElementById("statusBanner").textContent = "Please enter a valid Name and Stu_ID / Mem_ID (max 15 characters).";
+        return;
+      }
+
+      const target = getSelectedGameTarget();
+      const newUser = {
+        id: rawId,
+        name,
+        std,
+        gender,
+        whatsapp,
+        completedToday: [],
+        trialScores: {},
+        trialTimes: {}
+      };
+
+      saveLocallyRegisteredUser(newUser);
+      mergeRecords([newUser]);
+      selectStandard(std);
+      document.getElementById("idLookupInput").value = rawId;
+      document.getElementById("statusBanner").textContent = `Registered ${rawId} (${name}). Launching gameplay at Level 1 - Trial 1...`;
+
+      const body = new URLSearchParams({
+        action: "register",
+        gameCode: target.gameCode,
+        displayCode: target.displayCode,
+        studentId: rawId,
+        name,
+        school: "PUPS Anjalam Melur",
+        standard: std,
+        gender,
+        whatsapp,
+        level: "Level 1",
+        trialId: "L1-T1",
+        trialNumber: "1",
+        usedTime: "00:00:00",
+        levelScore: "REGISTERED",
+        totalUsedTime: "00:00:00"
+      });
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: body.toString()
+        });
+      } catch (e) {}
+
+      launchTrialWithCode(target.displayCode, rawId, 1, 1, newUser);
+    }
+
     function parseSumSeconds(timesMap) {
       let totalSec = 0;
       Object.values(timesMap || {}).forEach(tStr => {
@@ -579,7 +725,7 @@
       const rowDate = String(row.date || row.dayKey || "").slice(0, 10);
       if (TRIAL_KEYS.includes(trialKey)) {
         const scVal = String(row.levelScore || row.score || "").trim();
-        if (scVal) trialScores[trialKey] = scVal;
+        if (scVal && scVal !== "REGISTERED") trialScores[trialKey] = scVal;
         const tmRaw = row.usedTime || row.levelTime;
         if (tmRaw !== undefined && tmRaw !== null && String(tmRaw).trim() !== "") {
           trialTimes[trialKey] = formatDurationHHMMSS(tmRaw);
@@ -594,6 +740,7 @@
         name: String(row.name || row.Name || "Student").trim(),
         std,
         gender: String(row.gender || row.Gender || "-").trim(),
+        whatsapp: String(row.whatsapp || row.WhatsApp || "").trim(),
         completedToday: Array.from(completedSet),
         trialScores,
         trialTimes
@@ -602,12 +749,11 @@
 
     function mergeRecords(incomingList) {
       const map = new Map();
-      DEMO_ROSTER.forEach(r => map.set(r.id, {
-        ...r,
-        completedToday: [...r.completedToday],
-        trialScores: { ...r.trialScores },
-        trialTimes: { ...r.trialTimes }
-      }));
+
+      getLocallyRegisteredUsers().forEach(r => {
+        const norm = normalizeRemoteRow(r);
+        if (norm) map.set(norm.id, norm);
+      });
 
       (incomingList || []).forEach(raw => {
         const norm = normalizeRemoteRow(raw);
@@ -619,6 +765,7 @@
           existing.name = norm.name || existing.name;
           existing.std = norm.std || existing.std;
           existing.gender = norm.gender || existing.gender;
+          existing.whatsapp = norm.whatsapp || existing.whatsapp;
           const mergedDone = new Set([...existing.completedToday, ...norm.completedToday]);
           existing.completedToday = Array.from(mergedDone);
           existing.trialScores = { ...existing.trialScores, ...norm.trialScores };
@@ -632,7 +779,7 @@
     async function loadLmsData(showToast = false) {
       const target = getSelectedGameTarget();
       const banner = document.getElementById("statusBanner");
-      if (showToast) banner.textContent = `Syncing ${target.displayCode} (${target.gameCode}) records...`;
+      if (showToast) banner.textContent = `Syncing ${target.displayCode} (${target.gameCode}) sheet records...`;
 
       try {
         const url = `${GOOGLE_SCRIPT_URL}?action=getDashboard&gameCode=${encodeURIComponent(target.gameCode)}&date=${encodeURIComponent(getTodayKey())}`;
@@ -640,11 +787,12 @@
         if (res.ok) {
           const data = await res.json();
           const rows = Array.isArray(data) ? data : (data.records || data.rows || data.students || []);
-          if (rows.length > 0) mergeRecords(rows);
-          if (showToast) banner.textContent = `Synced ${target.displayCode} (${target.gameCode}) for ${getTodayKey()}.`;
+          mergeRecords(rows);
+          if (showToast) banner.textContent = `Synced ${allRecords.length} record(s) for ${target.displayCode} (${getTodayKey()}).`;
         }
       } catch (err) {
-        if (showToast) banner.textContent = `Showing cached/local ${target.displayCode} (${target.gameCode}) data.`;
+        mergeRecords([]);
+        if (showToast) banner.textContent = `Could not reach sheet; showing locally registered users only.`;
       }
 
       renderRosterTable();
@@ -702,10 +850,21 @@
         sel.value = displayCode;
       }
       const rawId = (document.getElementById("idLookupInput").value || "").trim().toUpperCase();
-      const lvl = parseInt(document.getElementById("levelSelectInput").value || "1", 10);
+      if (!rawId) {
+        document.getElementById("statusBanner").textContent = `Enter a registered Stu_ID / Mem_ID first or click "+ New User Registration".`;
+        toggleRegistrationPanel(true);
+        return;
+      }
       const rec = allRecords.find(r => r.id === rawId);
-      const nextTrial = rec ? ([1, 2, 3].find(t => !rec.completedToday.includes(`L${lvl}-T${t}`)) || 1) : 1;
-      launchTrialWithCode(displayCode, rawId || "GUEST", lvl, nextTrial);
+      if (!rec) {
+        document.getElementById("statusBanner").textContent = `ID "${rawId}" is not registered yet. Complete registration to start Level 1 - Trial 1.`;
+        document.getElementById("regIdInput").value = rawId;
+        toggleRegistrationPanel(true);
+        return;
+      }
+      const lvl = parseInt(document.getElementById("levelSelectInput").value || "1", 10);
+      const nextTrial = [1, 2, 3].find(t => !rec.completedToday.includes(`L${lvl}-T${t}`)) || 1;
+      launchTrialWithCode(displayCode, rawId, lvl, nextTrial, rec);
     }
 
     function selectStandard(stdName) {
@@ -727,7 +886,7 @@
       badge.textContent = `${filtered.length} ${filtered.length === 1 ? "record" : "records"}`;
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="text-slate-400 py-5">No records found under ${activeStandard}.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="text-slate-400 py-5">No registered records under ${activeStandard}.</td></tr>`;
         return;
       }
 
@@ -743,9 +902,12 @@
             <td>${rec.gender}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-extrabold ${doneCount > 0 ? "trial-pill-done" : "trial-pill-open"}">${doneCount}/24 Today</span></td>
             <td class="font-mono text-amber-300">${totalTime}</td>
-            <td>
+            <td class="flex items-center justify-center gap-1.5">
               <button type="button" onclick="openStudentMatrix('${rec.id}')" class="bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-600 px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">
                 24 Trials
+              </button>
+              <button type="button" onclick="enterAndPlayUser('${rec.id}')" class="bg-emerald-600 hover:bg-emerald-500 text-slate-950 px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">
+                Play
               </button>
             </td>
           </tr>
@@ -757,7 +919,9 @@
       const cleanId = String(id || "").trim().toUpperCase();
       const record = allRecords.find(r => r.id === cleanId);
       if (!record) {
-        document.getElementById("statusBanner").textContent = `ID "${cleanId}" not found in current roster.`;
+        document.getElementById("statusBanner").textContent = `ID "${cleanId}" not found in registered records. Opening registration...`;
+        document.getElementById("regIdInput").value = cleanId;
+        toggleRegistrationPanel(true);
         return;
       }
       selectedRecordId = record.id;
@@ -832,18 +996,39 @@
       `;
     }
 
-    function handleIdLookup() {
+    function enterRegisteredUser() {
       const val = (document.getElementById("idLookupInput").value || "").trim().toUpperCase();
       if (!val) {
-        document.getElementById("statusBanner").textContent = "Enter a 15-character Stu_ID or Mem_ID first.";
+        document.getElementById("statusBanner").textContent = "Enter a registered Stu_ID or Mem_ID first.";
         return;
       }
       openStudentMatrix(val);
     }
 
-    function launchTrialWithCode(displayCode, id, levelNum, trialNum) {
-      const rec = allRecords.find(r => r.id === id);
-      if (rec && rec.completedToday.includes(`L${levelNum}-T${trialNum}`)) {
+    function enterAndPlayUser(id) {
+      const cleanId = String(id || "").trim().toUpperCase();
+      const rec = allRecords.find(r => r.id === cleanId);
+      if (!rec) {
+        document.getElementById("regIdInput").value = cleanId;
+        toggleRegistrationPanel(true);
+        return;
+      }
+      document.getElementById("idLookupInput").value = rec.id;
+      const lvl = parseInt(document.getElementById("levelSelectInput").value || "1", 10);
+      const nextTrial = [1, 2, 3].find(t => !rec.completedToday.includes(`L${lvl}-T${t}`)) || 1;
+      const chosen = document.getElementById("gameSelectInput")?.value || "M514";
+      launchTrialWithCode(chosen, rec.id, lvl, nextTrial, rec);
+    }
+
+    function launchTrialWithCode(displayCode, id, levelNum, trialNum, knownRecord = null) {
+      const rec = knownRecord || allRecords.find(r => r.id === id);
+      if (!rec) {
+        document.getElementById("statusBanner").textContent = `User "${id}" is not registered yet. Register to begin Level 1 - Trial 1.`;
+        document.getElementById("regIdInput").value = id;
+        toggleRegistrationPanel(true);
+        return;
+      }
+      if (rec.completedToday.includes(`L${levelNum}-T${trialNum}`)) {
         document.getElementById("statusBanner").textContent = `Trial L${levelNum}-T${trialNum} is already completed today for ${id}.`;
         return;
       }
@@ -851,10 +1036,11 @@
       const params = new URLSearchParams({
         gameCode: target.gameCode,
         displayCode: target.displayCode,
-        studentId: id,
-        name: rec ? rec.name : "Student",
-        std: rec ? rec.std : activeStandard,
-        gender: rec ? rec.gender : "",
+        studentId: rec.id,
+        name: rec.name,
+        std: rec.std || activeStandard,
+        gender: rec.gender || "",
+        whatsapp: rec.whatsapp || "",
         level: String(levelNum),
         trialId: String(trialNum),
         singleTrial: "1"
@@ -869,10 +1055,21 @@
 
     function launchSelectedGame() {
       const rawId = (document.getElementById("idLookupInput").value || "").trim().toUpperCase();
-      const lvl = parseInt(document.getElementById("levelSelectInput").value || "1", 10);
+      if (!rawId) {
+        document.getElementById("statusBanner").textContent = "Enter a registered Stu_ID or Mem_ID to play, or register a new user.";
+        toggleRegistrationPanel(true);
+        return;
+      }
       const rec = allRecords.find(r => r.id === rawId);
-      const nextTrial = rec ? ([1, 2, 3].find(t => !rec.completedToday.includes(`L${lvl}-T${t}`)) || 1) : 1;
-      launchTrial(rawId || "GUEST", lvl, nextTrial);
+      if (!rec) {
+        document.getElementById("statusBanner").textContent = `ID "${rawId}" is not registered yet. Complete registration to start Level 1 - Trial 1.`;
+        document.getElementById("regIdInput").value = rawId;
+        toggleRegistrationPanel(true);
+        return;
+      }
+      const lvl = parseInt(document.getElementById("levelSelectInput").value || "1", 10);
+      const nextTrial = [1, 2, 3].find(t => !rec.completedToday.includes(`L${lvl}-T${t}`)) || 1;
+      launchTrial(rec.id, lvl, nextTrial);
     }
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -891,5 +1088,5 @@
 </body>
 </html>
 
-
-  
+Say **"next"** for **Part 3 of 4** (`T2_NovW3_M514a.html` — Part 1 layout enforcing registered user entry and routing unregistered/guest access back to `index.html` registration).</section>
+  </div>
