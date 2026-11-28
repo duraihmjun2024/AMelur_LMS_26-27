@@ -278,9 +278,7 @@
                 <th>Term-2 Exam</th>
               </tr>
             </thead>
-            <tbody id="term2TableBody">
-              <!-- Populated dynamically in Part 2 -->
-            </tbody>
+            <tbody id="term2TableBody"></tbody>
           </table>
         </div>
       </div>
@@ -314,9 +312,7 @@
               <span class="text-xs font-extrabold text-sky-400">👦 Boys Short Codes (01 to 15)</span>
               <span class="text-[11px] text-slate-400 font-semibold">Format: Std + B + Serial (e.g., <span id="sampleBoyCode" class="text-sky-300 font-mono">5B15</span>)</span>
             </div>
-            <div id="boysCodeGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5">
-              <!-- 15 Boy Buttons -->
-            </div>
+            <div id="boysCodeGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5"></div>
           </div>
 
           <!-- 15 Girls Column -->
@@ -325,9 +321,7 @@
               <span class="text-xs font-extrabold text-pink-400">👧 Girls Short Codes (01 to 15)</span>
               <span class="text-[11px] text-slate-400 font-semibold">Format: Std + G + Serial (e.g., <span id="sampleGirlCode" class="text-pink-300 font-mono">5G15</span>)</span>
             </div>
-            <div id="girlsCodeGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5">
-              <!-- 15 Girl Buttons -->
-            </div>
+            <div id="girlsCodeGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5"></div>
           </div>
         </div>
       </div>
@@ -394,7 +388,6 @@
       </div>
 
       <form id="studentLoginForm" onsubmit="handleStudentLoginSubmit(event)" class="space-y-3">
-        <!-- Pre-filled Short Code Identifiers -->
         <div class="grid grid-cols-3 gap-2">
           <div>
             <label class="block text-[11px] font-bold text-slate-400 mb-1">Std (1 digit)</label>
@@ -410,7 +403,6 @@
           </div>
         </div>
 
-        <!-- Student & Father Name -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Student Name *</label>
@@ -422,7 +414,6 @@
           </div>
         </div>
 
-        <!-- Birth Date, Birth Month & EMIS ID -->
         <div class="grid grid-cols-3 gap-2">
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Birth Date (DD) *</label>
@@ -438,7 +429,6 @@
           </div>
         </div>
 
-        <!-- Cell & WhatsApp with Country Code -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Cell Number *</label>
@@ -450,7 +440,6 @@
           </div>
         </div>
 
-        <!-- Institution, Place & PIN Code -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Institution *</label>
@@ -466,7 +455,6 @@
           </div>
         </div>
 
-        <!-- Hidden 15-Character Database ID Status (Never shown in tables/reports/leaderboards) -->
         <input type="hidden" id="hiddenLongStuId" />
         <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <span class="text-slate-400 font-semibold">
@@ -493,10 +481,8 @@
     </div>
   </div>
 
-
-
-<script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxhPn9DO3OYGKJqyTzKNH--Gs_K5L2fQ-atShJLssH-sy7NyniAmRPelRT59fbeg8Sg/exec";
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxeymChyMbwbGfmyi54ETorVPnXMRr-1488aGYIb1WtctxI-SkvFEYtlCXz6EVODvabuA/exec";
 
     /* =====================================================================
        1. TERM-2 ONLY GAMECODES DATA (STD-1 TO STD-5 • OCT, NOV, DEC)
@@ -715,8 +701,6 @@
 
     /* =====================================================================
        3. 15-CHAR HIDDEN STU_ID BUILDER (DATABASE ONLY; 4-CHAR DISPLAY ONLY)
-       Format: Std(1) + Gender(1) + Serial(2) + Name1st(1) + Father1st(1) +
-               BirthDate(2) + BirthMonth(2) + Last5Emis(5) = 15 chars
        ===================================================================== */
     function populateDateMonthDropdowns() {
       const ddSel = document.getElementById('inpBirthDate');
@@ -892,10 +876,7 @@
       window.location.href = `./${targetPage}?${query.toString()}`;
     }
 
-
-
-
-  /* =====================================================================
+    /* =====================================================================
        4. SHORT CODE EXTRACTION (SHOW ONLY 4-CHAR CODE IN UI/REPORTS/LEADERBOARD)
        ===================================================================== */
     function extractShortCodeFromRecord(rec) {
@@ -1123,6 +1104,3 @@
   </script>
 </body>
 </html>
-
-
-  
