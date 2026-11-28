@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AMelur-LMS-26-27T2 • Term-2 Learning Portal</title>
-  <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f172a" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -222,11 +221,11 @@
     <div class="flex items-center gap-1.5 sm:gap-2">
       <button type="button" onclick="switchMainTab('portal')" id="tabPortalBtn"
         class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-sky-600 text-white shadow cursor-pointer">
-        1. Term-2 Games & Login
+        1. Term-2 Games &amp; Login
       </button>
       <button type="button" onclick="switchMainTab('reports')" id="tabReportsBtn"
         class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 cursor-pointer">
-        2. Game Reports & Leaderboard
+        2. Game Reports &amp; Leaderboard
       </button>
       <button type="button" onclick="toggleFullScreen()" title="Toggle Fullscreen"
         class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-700 cursor-pointer">
@@ -253,7 +252,7 @@
             </h2>
           </div>
           <div id="selectedGameBanner" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-amber-300">
-            Selected Game: <span id="selectedGameLabel">M514a (Std-5 Maths • Term-2)</span>
+            Selected Game: <span id="selectedGameLabel">M514 (Std-5 Maths • Nov W2)</span>
           </div>
         </div>
 
@@ -388,7 +387,7 @@
           <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">Step 2 &amp; 3 • Student Practice &amp; Game Login</span>
           <h3 class="text-base sm:text-lg font-black text-white">
             Short Code: <span id="modalShortCodeBadge" class="text-amber-300 font-mono px-2 py-0.5 bg-slate-800 rounded-lg border border-amber-400/40">5B15</span>
-            <span class="text-xs font-bold text-slate-400 ml-2">→ Game: <strong id="modalTargetGame" class="text-sky-300">M514a</strong></span>
+            <span class="text-xs font-bold text-slate-400 ml-2">→ Game: <strong id="modalTargetGame" class="text-sky-300">M514</strong></span>
           </h3>
         </div>
         <button type="button" onclick="closeStudentModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-600 text-white font-black cursor-pointer">✕</button>
@@ -496,7 +495,6 @@
 
 
 
-
 <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxhPn9DO3OYGKJqyTzKNH--Gs_K5L2fQ-atShJLssH-sy7NyniAmRPelRT59fbeg8Sg/exec";
 
@@ -566,16 +564,15 @@
       }
     ];
 
-    // Map ready game codes to their target page URLs (fallback to M05_3.html for demo/practice)
     const GAME_PAGE_ROUTES = {
-      'M514a': 'M05_3.html',
-      'M514':  'M05_3.html',
-      'M05':   'M05_3.html',
-      'M513':  'M05_3.html',
-      'M515':  'M05_3.html',
-      'M510':  'M05_3.html',
-      'M511':  'M05_3.html',
-      'M512':  'M05_3.html'
+      'M514':  'T2_NovW3_M514a.html',
+      'M514a': 'T2_NovW3_M514a.html',
+      'M05':   'T2_NovW3_M514a.html',
+      'M513':  'T2_NovW3_M514a.html',
+      'M515':  'T2_NovW3_M514a.html',
+      'M510':  'T2_NovW3_M514a.html',
+      'M511':  'T2_NovW3_M514a.html',
+      'M512':  'T2_NovW3_M514a.html'
     };
 
     function isGameCodeReady(code) {
@@ -584,8 +581,8 @@
       return upper.startsWith('M514') || upper === 'M05' || Boolean(GAME_PAGE_ROUTES[code.trim()]);
     }
 
-    let selectedGameCode = 'M514a';
-    let selectedGameMeta = { code: 'M514a', stdLabel: 'Std-5', subject: 'Maths', slot: 'Nov W3' };
+    let selectedGameCode = 'M514';
+    let selectedGameMeta = { code: 'M514', stdLabel: 'Std-5', subject: 'Maths', slot: 'Nov W2' };
     let activeStandard = 5;
     let selectedShortCode = '5B15';
     let sheetRecords = [];
@@ -647,9 +644,8 @@
         selectedGameCode = code;
         selectedGameMeta = { code, stdLabel, subject, slot };
       } else if (selectedGameCode === code) {
-        // Keep a valid available game selected by default or clear until ticked
-        selectedGameCode = 'M514a';
-        selectedGameMeta = { code: 'M514a', stdLabel: 'Std-5', subject: 'Maths', slot: 'Nov W3' };
+        selectedGameCode = 'M514';
+        selectedGameMeta = { code: 'M514', stdLabel: 'Std-5', subject: 'Maths', slot: 'Nov W2' };
       }
       renderTerm2GameCodesTable();
     }
@@ -783,7 +779,6 @@
       document.getElementById('inpGender').value = genderChar;
       document.getElementById('inpSerial').value = serialStr;
 
-      // Load saved student profile if previously entered for this 4-char code
       const savedProfiles = JSON.parse(localStorage.getItem('amelur_t2_profiles') || '{}');
       const prof = savedProfiles[shortCode] || {};
 
@@ -843,7 +838,6 @@
       );
       document.getElementById('hiddenLongStuId').value = hiddenLongStuId;
 
-      // Save profile locally keyed by 4-char short code
       const savedProfiles = JSON.parse(localStorage.getItem('amelur_t2_profiles') || '{}');
       savedProfiles[shortCode] = {
         shortCode, std: stdVal, gender: genVal, serial: serVal,
@@ -854,7 +848,6 @@
       localStorage.setItem('amelur_t2_profiles', JSON.stringify(savedProfiles));
       localStorage.setItem('amelur_t2_active_short_code', shortCode);
 
-      // Sync registration/login with hidden 15-char Stu_ID to Google Sheet
       const regPayload = {
         action: 'registerStudent',
         term: 'Term-2',
@@ -884,8 +877,7 @@
         body: new URLSearchParams(regPayload).toString()
       }).catch(() => {});
 
-      // Launch selected game passing ONLY 4-char shortCode as display studentId, plus hidden longId param for DB sync
-      const targetPage = GAME_PAGE_ROUTES[selectedGameMeta.code] || 'M05_3.html';
+      const targetPage = GAME_PAGE_ROUTES[selectedGameMeta.code] || 'T2_NovW3_M514a.html';
       const query = new URLSearchParams({
         gameCode: selectedGameMeta.code,
         shortCode: shortCode,
@@ -897,10 +889,8 @@
         trialId: '1'
       });
 
-      window.location.href = `${targetPage}?${query.toString()}`;
+      window.location.href = `./${targetPage}?${query.toString()}`;
     }
-
-
 
 
 
@@ -945,7 +935,6 @@
           return idVal.length >= 4 && !/^(Std-|GameCodes|Timestamp)$/i.test(idVal);
         });
       } catch (err) {
-        // Fallback to locally stored Term-2 profiles/submissions when offline or CORS-restricted
         const savedProfiles = JSON.parse(localStorage.getItem('amelur_t2_profiles') || '{}');
         sheetRecords = Object.keys(savedProfiles).map((sc) => ({
           shortCode: sc,
@@ -972,7 +961,6 @@
         return;
       }
 
-      // Group by 4-character short code so only short codes appear in reports & leaderboards
       const groupedMap = new Map();
       sheetRecords.forEach((rec) => {
         const sc = extractShortCodeFromRecord(rec);
@@ -1040,7 +1028,6 @@
         `;
         tbody.appendChild(tr);
 
-        // Expandable 24-Trial Matrix Row (L1-T1..L8-T3) showing ONLY 4-char short code
         const detailTr = document.createElement('tr');
         detailTr.id = `trial-row-${item.shortCode}`;
         detailTr.className = 'hidden bg-slate-950/90';
@@ -1059,8 +1046,8 @@
             if (matched) {
               trialCells.push(`<td class="text-emerald-300 font-mono font-bold">${matched.levelScore || matched.score || '✓'}</td>`);
             } else {
-              const targetPage = GAME_PAGE_ROUTES[item.gameCode] || 'M05_3.html';
-              const linkUrl = `${targetPage}?gameCode=${encodeURIComponent(item.gameCode)}&shortCode=${encodeURIComponent(item.shortCode)}&studentId=${encodeURIComponent(item.shortCode)}&level=${lvl}&trialId=${t}`;
+              const targetPage = GAME_PAGE_ROUTES[item.gameCode] || 'T2_NovW3_M514a.html';
+              const linkUrl = `./${targetPage}?gameCode=${encodeURIComponent(item.gameCode)}&shortCode=${encodeURIComponent(item.shortCode)}&studentId=${encodeURIComponent(item.shortCode)}&level=${lvl}&trialId=${t}`;
               trialCells.push(`<td><a href="${linkUrl}" class="text-amber-400 hover:underline font-mono font-bold">Play</a></td>`);
             }
           }
