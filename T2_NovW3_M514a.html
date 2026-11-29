@@ -76,7 +76,7 @@
     .badge-l7 { background: #fef08a; color: #0f172a; border: 2.5px solid #0f172a; box-shadow: 2px 2px 0px #0f172a; border-radius: 999px; font-weight: 800; }
     .badge-l8 { background: #fef08a; color: #0f172a; border: 2.5px solid #0f172a; box-shadow: 2px 2px 0px #0f172a; border-radius: 999px; font-weight: 800; }
 
-    /* Yellow Scrolling How-to-Play Marquee in Level Title Bar */
+    /* Yellow Scrolling How-to-Play Marquee in Level Title Bar (+1 Font Size) */
     .how-to-play-marquee {
       flex: 1 1 260px;
       min-width: 190px;
@@ -95,7 +95,7 @@
       display: inline-block;
       padding-left: 100%;
       animation: howToPlayScroll 18s linear infinite;
-      font-size: 0.74rem;
+      font-size: 0.85rem;
       font-weight: 800;
     }
     .how-to-play-marquee:hover .how-to-play-track {
@@ -106,20 +106,21 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* Top Audio Control Table (TTS, STT, Separate Rec Button) */
+    /* Compact Top Audio Control Table (TTS, STT, Red Rec Button — No Icons) */
     .audio-ctrl-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
+      line-height: 1.1;
       background: #ffffff;
-      border-radius: 10px;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1.5px solid #cbd5e1;
+      border: 1px solid #cbd5e1;
     }
     .audio-ctrl-table th,
     .audio-ctrl-table td {
       border: 1px solid #cbd5e1;
-      padding: 3px 6px;
+      padding: 1px 5px;
       text-align: center;
       vertical-align: middle;
     }
@@ -127,16 +128,18 @@
       background: #0f172a;
       color: #fef08a;
       font-weight: 800;
-      font-size: 0.7rem;
+      font-size: 0.66rem;
+      padding: 2px 5px;
     }
     .tts-btn {
       background: #0284c7;
       color: #ffffff;
       border: none;
-      border-radius: 6px;
-      padding: 2px 7px;
-      font-size: 0.7rem;
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-size: 0.66rem;
       font-weight: 800;
+      line-height: 1.15;
       cursor: pointer;
     }
     .tts-btn:hover { background: #0369a1; }
@@ -145,10 +148,11 @@
       background: #7c3aed;
       color: #ffffff;
       border: none;
-      border-radius: 6px;
-      padding: 2px 7px;
-      font-size: 0.7rem;
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-size: 0.66rem;
       font-weight: 800;
+      line-height: 1.15;
       cursor: pointer;
     }
     .stt-btn:hover { background: #6d28d9; }
@@ -158,27 +162,28 @@
     }
 
     .rec-tts-btn {
-      background: #10b981;
-      color: #06281e;
-      border: 1.5px solid #047857;
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 0.7rem;
+      background: #dc2626;
+      color: #ffffff;
+      border: 1px solid #991b1b;
+      border-radius: 5px;
+      padding: 1px 8px;
+      font-size: 0.66rem;
       font-weight: 900;
+      line-height: 1.15;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .rec-tts-btn:hover { background: #34d399; }
+    .rec-tts-btn:hover { background: #b91c1c; }
     .rec-tts-btn.recording {
-      background: #ef4444;
-      color: #ffffff;
-      border-color: #991b1b;
+      background: #991b1b;
+      color: #fef08a;
+      border-color: #7f1d1d;
       animation: pulseRec 1s infinite;
     }
     .rec-tts-btn.saved {
-      background: #fef08a;
-      color: #0f172a;
-      border-color: #ca8a04;
+      background: #b91c1c;
+      color: #fef08a;
+      border-color: #7f1d1d;
     }
     @keyframes pulseRec {
       0%, 100% { transform: scale(1); }
@@ -945,16 +950,16 @@
           </span>
         </div>
 
-        <!-- Top Table: TTS, STT & Separate Record Button per Item -->
-        <div class="px-2.5 pt-1.5 pb-1 bg-slate-50 border-b border-slate-200">
+        <!-- Compact Top Table: TTS, STT & Red Record Button per Item (No Icons in Buttons) -->
+        <div class="px-2 py-0.5 bg-slate-50 border-b border-slate-200">
           <div class="overflow-x-auto">
             <table class="audio-ctrl-table">
               <thead>
                 <tr>
                   <th class="text-left w-36">Item</th>
-                  <th class="w-16">Listen</th>
-                  <th class="w-16">Speak (STT)</th>
-                  <th class="w-20">Record</th>
+                  <th class="w-14">Listen</th>
+                  <th class="w-14">Speak</th>
+                  <th class="w-16">Record</th>
                   <th class="text-left">Voice / STT Status</th>
                 </tr>
               </thead>
@@ -1030,8 +1035,7 @@
 
 
 
-
-  <!-- Skip Level Password Modal -->
+<!-- Skip Level Password Modal -->
   <div id="skipLevelModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl border-2 border-indigo-300 animate-pop">
       <div class="w-14 h-14 mx-auto bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center mb-3 shadow-inner">
@@ -1103,7 +1107,7 @@
     /* =====================================================================
        0. GOOGLE APPS SCRIPT & AUDIO DRIVE INTEGRATION CONFIG
        ===================================================================== */
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzlvOKIOY8YCMhueOvTRA8hr7-Dbf_Z75Zg99NixPiM36U1HX8eV7zIISoQszTecYfl8A/exec";
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwo0wnLfG8Ri2Gce8yyUhjeNuiZ2SFVFp6xq6IWIH3T1FAlykaaLNT_MNbifaWKvKI89w/exec";
     const AUDIO_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -1295,7 +1299,7 @@
     }
 
     /* =====================================================================
-       0D. TOP TABLE: TTS, STT, AND SEPARATE DRIVE VOICE RECORDING
+       0D. TOP TABLE: TTS, STT, AND SEPARATE RED DRIVE VOICE RECORDING
        ===================================================================== */
     let activePromptRecorder = null;
     let activePromptKey = null;
@@ -1315,12 +1319,12 @@
       btn.classList.remove("recording", "saved");
       if (state === "recording") {
         btn.classList.add("recording");
-        btn.innerHTML = "■ Stop";
+        btn.textContent = "Stop";
       } else if (state === "saved") {
         btn.classList.add("saved");
-        btn.innerHTML = "✓ Saved";
+        btn.textContent = "Saved";
       } else {
-        btn.innerHTML = "● Rec";
+        btn.textContent = "Rec";
       }
     }
 
@@ -1410,7 +1414,7 @@
 
         activePromptRecorder.start();
         setRecBtnVisual(cleanKey, "recording");
-        updateAudioStatusCell(cleanKey, "Recording... tap ■ Stop");
+        updateAudioStatusCell(cleanKey, "Recording... tap Stop");
       } catch (err) {
         updateAudioStatusCell(cleanKey, "Mic permission denied");
       }
@@ -1455,7 +1459,7 @@
           body: JSON.stringify(payload)
         })
         .then(() => {
-          updateAudioStatusCell(promptKey, `✓ Saved: ${fileName}`);
+          updateAudioStatusCell(promptKey, `Saved: ${fileName}`);
         })
         .catch(() => {
           updateAudioStatusCell(promptKey, "Upload queued");
@@ -1528,20 +1532,20 @@
         const sttInfo = sttTranscriptMap[cleanKey];
         const statusText = sttInfo
           ? `Heard: "${sttInfo}"`
-          : (savedInfo ? `✓ Saved: ${savedInfo.fileName}` : "Ready");
+          : (savedInfo ? `Saved: ${savedInfo.fileName}` : "Ready");
 
         return `
           <tr>
             <td class="font-bold text-slate-800 text-left">${it.label}</td>
             <td>
-              <button type="button" onclick="speakText('${escapedSpeak}')" class="tts-btn">🔊 TTS</button>
+              <button type="button" onclick="speakText('${escapedSpeak}')" class="tts-btn">TTS</button>
             </td>
             <td>
-              <button type="button" id="stt-btn-${cleanKey}" onclick="runSttForPrompt('${cleanKey}')" class="stt-btn">🎤 STT</button>
+              <button type="button" id="stt-btn-${cleanKey}" onclick="runSttForPrompt('${cleanKey}')" class="stt-btn">STT</button>
             </td>
             <td>
               <button type="button" id="rec-btn-${cleanKey}" onclick="togglePromptRecording('${cleanKey}', '${escapedSpeak}')" class="rec-tts-btn ${savedInfo ? 'saved' : ''}">
-                ${savedInfo ? "✓ Saved" : "● Rec"}
+                ${savedInfo ? "Saved" : "Rec"}
               </button>
             </td>
             <td id="audio-status-${cleanKey}" class="text-slate-600 font-semibold text-left truncate max-w-[220px]">${statusText}</td>
