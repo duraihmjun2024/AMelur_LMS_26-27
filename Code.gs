@@ -1,323 +1,206 @@
-const AUDIO_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
-const ADMIN_EMAILS = ["duraihmjun2024@gmail.com"];
-const RECALL_PASSWORDS = ["DURAI"];
-const CANONICAL_GAME_CODE = "514";
+const DRIVE_FOLDER_ID = '1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp';
+const SHEET_NAME = 'VoiceQA_Audio_Records';
+const ADMIN_USERS = ['admin', 'durai', 'pups_admin']; // Add admin IDs or emails in lowercase
 
 function doGet(e) {
-  const params = (e && e.parameter) ? e.parameter : {};
-  const action = String(params.action || "").trim();
-
-  if (action === "getDashboard") {
-    return jsonResponse(getStudentDashboardData(params));
-  }
-
-  if (action === "getRecallAudio") {
-    return jsonResponse(getAuthorizedRecallAudio(params));
-  }
-
-  const page = String(params.page || "").trim().toLowerCase();
-  const templateFile = (page === "514" || page === "m514" || page === "m514a")
-    ? "T2_NovW3_M514a"
-    : "index";
-
-  const tpl = HtmlService.createTemplateFromFile(templateFile);
-  tpl.initialGameCode = CANONICAL_GAME_CODE;
-  return tpl.evaluate()
-    .setTitle("514 - Measurements | AMelur-LMS-26-27T2")
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'ok', service: 'VoiceQA-Standalone Audio Bridge' }))
+    .setMimeType(ContentService.MimeType.JSON);
 }
 
 function doPost(e) {
   try {
-    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
-    const data = JSON.parse(raw);
-    const action = String(data.action || "").trim();
+    const payload = JSON.parse(e.postData.contents || '{}');
+    const action = payload.action || 'uploadAudio';
 
-    if (action === "saveVoiceRecording") {
-      return jsonResponse(saveSeparateVoiceRecording(data));
+    if (action === 'uploadAudio') {
+      return handleUploadAudio(payload);
+    }
+    if (action === 'recallAudio') {
+      return handleRecallAudio(payload);
     }
 
-    if (action === "saveGameRecord") {
-      return jsonResponse(saveGameRecord(data));
-    }
-
-    if (action === "getRecallAudio") {
-      return jsonResponse(getAuthorizedRecallAudio(data));
-    }
-
-    return jsonResponse({ ok: false, error: "Unknown action: " + action });
+    return jsonResponse({ success: false, error: 'Unsupported action: ' + action });
   } catch (err) {
-    return jsonResponse({ ok: false, error: String(err) });
+    return jsonResponse({ success: false, error: err.message || String(err) });
   }
 }
 
-function normalizeGameCode(rawCode) {
-  const clean = String(rawCode || "").trim().toUpperCase();
-  if (!clean || clean === "514" || clean === "M514" || clean === "M514A") {
-    return CANONICAL_GAME_CODE;
+function handleUploadAudio(payload) {
+  const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
+  const userId = String(payload.userId || '').trim();
+  const userEmail = String(payload.userEmail || '').trim().toLowerCase();
+  const level = Number(payload.level || 1);
+  const trial = Number(payload.trial || 1);
+  const questionIndex = Number(payload.questionIndex || 0);
+  const mode = String(payload.mode || 'STT').toUpperCase(); // 'TTS' or 'STT'
+  const mimeType = String(payload.mimeType || 'audio/webm');
+  const base64Data = String(payload.base64Data || '');
+
+  if (!userId) {
+    return jsonResponse({ success: false, error: 'User ID is required before saving audio.' });
   }
-  return clean;
-}
-
-function getOrCreateSheet(ss, sheetName, headers) {
-  let sheet = ss.getSheetByName(sheetName);
-  if (!sheet) {
-    sheet = ss.insertSheet(sheetName);
-    if (headers && headers.length) {
-      sheet.appendRow(headers);
-      sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold");
-    }
-  }
-  return sheet;
-}
-
-/**
- * Saves each TTS/STT recorded audio clip as a separate file inside
- * Drive folder 1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp and logs metadata to VoiceAudioLog.
- */
-function saveSeparateVoiceRecording(data) {
-  const gameCode = normalizeGameCode(data.gameCode);
-  const folderId = String(data.folderId || AUDIO_DRIVE_FOLDER_ID).trim();
-  const folder = DriveApp.getFolderById(folderId);
-
-  const shortCode = String(data.shortCode || data.studentId || "GUEST").trim().toUpperCase();
-  const dbStuId = String(data.dbStuId || shortCode).trim().toUpperCase();
-  const studentName = String(data.studentName || "Student").trim();
-  const level = Number(data.level || 1);
-  const trial = Number(data.trial || 1);
-  const promptKey = String(data.promptKey || "Prompt").trim();
-  const promptText = String(data.promptText || "").trim();
-  const mimeType = String(data.mimeType || "audio/webm").trim();
-  const base64Data = String(data.audioBase64 || "").trim();
-
   if (!base64Data) {
-    return { ok: false, error: "Missing audioBase64 payload" };
+    return jsonResponse({ success: false, error: 'No audio recording data received.' });
   }
 
-  const safePrompt = promptKey.replace(/[^a-zA-Z0-9_-]/g, "_");
-  const fileName = String(
-    data.fileName ||
-    `${gameCode}_L${level}_T${trial}_${shortCode}_${safePrompt}_${Date.now()}.webm`
-  ).trim();
+  const safeUser = userId.replace(/[^a-zA-Z0-9_-]/g, '_');
+  const timestamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone() || 'Asia/Kolkata', 'yyyyMMdd_HHmmss');
+  const ext = mimeType.includes('mp4') ? 'm4a' : 'webm';
+  const fileName = `VoiceQA_L${level}_T${trial}_Q${questionIndex + 1}_${mode}_${safeUser}_${timestamp}.${ext}`;
 
-  const bytes = Utilities.base64Decode(base64Data);
-  const blob = Utilities.newBlob(bytes, mimeType, fileName);
+  const decoded = Utilities.base64Decode(base64Data);
+  const blob = Utilities.newBlob(decoded, mimeType, fileName);
   const file = folder.createFile(blob);
-  const fileId = file.getId();
-  const fileUrl = file.getUrl();
 
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const audioSheet = getOrCreateSheet(ss, "VoiceAudioLog", [
-    "Timestamp",
-    "GameCode",
-    "Level",
-    "Trial",
-    "PromptKey",
-    "PromptText",
-    "ShortCode",
-    "DbStuId",
-    "StudentName",
-    "FileName",
-    "FileId",
-    "FileUrl",
-    "FolderId"
-  ]);
-
-  audioSheet.appendRow([
-    new Date(),
-    gameCode,
-    level,
-    trial,
-    promptKey,
-    promptText,
-    shortCode,
-    dbStuId,
-    studentName,
-    fileName,
-    fileId,
-    fileUrl,
-    folderId
-  ]);
-
-  return {
-    ok: true,
-    gameCode: gameCode,
-    promptKey: promptKey,
-    fileName: fileName,
-    fileId: fileId,
-    fileUrl: fileUrl
-  };
-}
-
-/**
- * Logs level/trial progress, saves a screenshot PNG to Drive on every trial submission,
- * and links any separately recorded prompt audio clips.
- */
-function saveGameRecord(data) {
-  const gameCode = normalizeGameCode(data.gameCode);
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const logSheet = getOrCreateSheet(ss, "GameRecords", [
-    "Timestamp",
-    "GameCode",
-    "LevelTag",
-    "Level",
-    "Trial",
-    "Score",
-    "MaxScore",
-    "ElapsedSeconds",
-    "ShortCode",
-    "DbStuId",
-    "StudentName",
-    "School",
-    "SessionId",
-    "RecordedClipsJson",
-    "ScreenshotFileName",
-    "ScreenshotUrl"
-  ]);
-
-  const shortCode = String(data.shortCode || data.studentId || "GUEST").trim().toUpperCase();
-  const dbStuId = String(data.dbStuId || shortCode).trim().toUpperCase();
-  const studentName = String(data.studentName || "Student").trim();
-  const school = String(data.school || "PUPS Anjalam Melur").trim();
-  const levelTag = String(data.levelTag || ("Level" + (data.level || 1) + "-" + gameCode)).trim();
-  const level = Number(data.level || 1);
-  const trial = Number(data.trial || 1);
-  const score = Number(data.score || 0);
-  const maxScore = Number(data.maxScore || 4);
-  const elapsedSeconds = Number(data.elapsedSeconds || 0);
-  const sessionId = String(data.sessionId || "").trim();
-  const clipsJson = JSON.stringify(data.recordedAudioClips || {});
-
-  let screenshotFileName = "";
-  let screenshotUrl = "";
-  const screenshotBase64 = String(data.screenshotBase64 || "").trim();
-  if (screenshotBase64) {
-    const folderId = String(data.folderId || AUDIO_DRIVE_FOLDER_ID).trim();
-    const folder = DriveApp.getFolderById(folderId);
-    screenshotFileName = String(
-      data.screenshotFileName ||
-      `${gameCode}_L${level}_T${trial}_${shortCode}_${Date.now()}.png`
-    ).trim();
-    const imgBytes = Utilities.base64Decode(screenshotBase64);
-    const imgBlob = Utilities.newBlob(imgBytes, "image/png", screenshotFileName);
-    const imgFile = folder.createFile(imgBlob);
-    screenshotUrl = imgFile.getUrl();
-  }
-
-  logSheet.appendRow([
-    new Date(),
-    gameCode,
-    levelTag,
-    level,
-    trial,
-    score,
-    maxScore,
-    elapsedSeconds,
-    shortCode,
-    dbStuId,
-    studentName,
-    school,
-    sessionId,
-    clipsJson,
-    screenshotFileName,
-    screenshotUrl
-  ]);
-
-  return {
-    ok: true,
-    gameCode: gameCode,
-    levelTag: levelTag,
+  // Keep file private to Drive owner/shared folder; serve controlled base64 to authorized user/admin
+  file.setDescription(JSON.stringify({
+    ownerUserId: userId,
+    ownerEmail: userEmail,
+    level: level,
     trial: trial,
-    score: score,
-    screenshotFileName: screenshotFileName,
-    screenshotUrl: screenshotUrl
-  };
+    questionIndex: questionIndex,
+    mode: mode,
+    createdAt: new Date().toISOString()
+  }));
+
+  const sheet = getOrCreateSheet();
+  sheet.appendRow([
+    new Date(),
+    userId,
+    userEmail,
+    level,
+    trial,
+    questionIndex + 1,
+    mode,
+    file.getId(),
+    fileName,
+    file.getUrl()
+  ]);
+
+  return jsonResponse({
+    success: true,
+    fileId: file.getId(),
+    fileName: fileName,
+    fileUrl: file.getUrl(),
+    ownerUserId: userId,
+    mode: mode,
+    questionIndex: questionIndex
+  });
 }
 
-/**
- * Restricted Recall: checks recall password ("durai") or Admin access and returns saved prompt audio files.
- */
-function getAuthorizedRecallAudio(params) {
-  const recallPwd = String(params.recallPassword || "").trim().toUpperCase();
-  const reqEmail = String(Session.getActiveUser().getEmail() || params.email || "").trim().toLowerCase();
-  const isAdmin = ADMIN_EMAILS.indexOf(reqEmail) !== -1 || String(params.role || "").toUpperCase() === "ADMIN";
-  const hasRecallPwd = RECALL_PASSWORDS.indexOf(recallPwd) !== -1;
+function handleRecallAudio(payload) {
+  const requesterId = String(payload.requesterId || '').trim();
+  const requesterEmail = String(payload.requesterEmail || '').trim().toLowerCase();
+  const fileId = String(payload.fileId || '').trim();
+  const level = Number(payload.level || 1);
+  const trial = Number(payload.trial || 1);
+  const questionIndex = Number(payload.questionIndex || 0);
+  const mode = String(payload.mode || 'STT').toUpperCase();
 
-  if (!hasRecallPwd && !isAdmin) {
-    return { ok: false, error: "Invalid file recall password", items: [] };
+  if (!requesterId && !requesterEmail) {
+    return jsonResponse({ success: false, error: 'Sign in with User ID or Email to recall audio.' });
   }
 
-  const gameCode = normalizeGameCode(params.gameCode);
-  const reqShortCode = String(params.shortCode || params.studentId || "").trim().toUpperCase();
-
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const audioSheet = ss.getSheetByName("VoiceAudioLog");
-  if (!audioSheet) {
-    return { ok: true, items: [] };
+  const record = findAudioRecord(fileId, level, trial, questionIndex, mode);
+  if (!record) {
+    return jsonResponse({ success: false, error: 'No saved recording found for this item yet.' });
   }
 
-  const rows = audioSheet.getDataRange().getValues();
-  const items = [];
-  for (let i = 1; i < rows.length; i++) {
-    const r = rows[i];
-    const rowGame = normalizeGameCode(r[1]);
-    const rowShortCode = String(r[6] || "").trim().toUpperCase();
-    if (rowGame !== gameCode) continue;
-    if (!isAdmin && !hasRecallPwd && (!reqShortCode || rowShortCode !== reqShortCode)) continue;
+  const isAdmin = isAdminUser(requesterId, requesterEmail);
+  const isOwner =
+    (requesterId && record.ownerUserId && requesterId.toLowerCase() === record.ownerUserId.toLowerCase()) ||
+    (requesterEmail && record.ownerEmail && requesterEmail === record.ownerEmail.toLowerCase());
 
-    items.push({
-      timestamp: r[0],
-      gameCode: rowGame,
-      level: r[2],
-      trial: r[3],
-      promptKey: r[4],
-      promptText: r[5],
-      shortCode: rowShortCode,
-      studentName: r[8],
-      fileName: r[9],
-      fileId: r[10],
-      fileUrl: r[11]
+  if (!isAdmin && !isOwner) {
+    return jsonResponse({
+      success: false,
+      error: 'Access denied: Only the submitting user or an Admin can recall this audio.'
     });
   }
 
-  return { ok: true, items: items };
+  const file = DriveApp.getFileById(record.fileId);
+  const blob = file.getBlob();
+  const base64Audio = Utilities.base64Encode(blob.getBytes());
+
+  return jsonResponse({
+    success: true,
+    fileId: record.fileId,
+    fileName: record.fileName,
+    mimeType: blob.getContentType() || 'audio/webm',
+    base64Audio: base64Audio,
+    ownerUserId: record.ownerUserId,
+    mode: record.mode
+  });
 }
 
-function getStudentDashboardData(params) {
-  const gameCode = normalizeGameCode(params.gameCode);
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const logSheet = ss.getSheetByName("GameRecords");
-  if (!logSheet) {
-    return { ok: true, gameCode: gameCode, records: [] };
-  }
-  const rows = logSheet.getDataRange().getValues();
-  const records = [];
-  for (let i = 1; i < rows.length; i++) {
-    const r = rows[i];
-    if (normalizeGameCode(r[1]) === gameCode) {
-      records.push({
-        timestamp: r[0],
-        gameCode: CANONICAL_GAME_CODE,
-        levelTag: r[2],
-        level: r[3],
-        trial: r[4],
-        score: r[5],
-        maxScore: r[6],
-        elapsedSeconds: r[7],
-        shortCode: r[8],
-        studentName: r[10]
-      });
+function findAudioRecord(fileId, level, trial, questionIndex, mode) {
+  const sheet = getOrCreateSheet();
+  const values = sheet.getDataRange().getValues();
+  for (let i = values.length - 1; i >= 1; i--) {
+    const row = values[i];
+    const rowFileId = String(row[7] || '');
+    const rowLevel = Number(row[3] || 0);
+    const rowTrial = Number(row[4] || 0);
+    const rowQNum = Number(row[5] || 0);
+    const rowMode = String(row[6] || '').toUpperCase();
+
+    if (fileId && rowFileId === fileId) {
+      return {
+        ownerUserId: String(row[1] || ''),
+        ownerEmail: String(row[2] || ''),
+        fileId: rowFileId,
+        fileName: String(row[8] || ''),
+        mode: rowMode
+      };
+    }
+    if (!fileId && rowLevel === level && rowTrial === trial && rowQNum === (questionIndex + 1) && rowMode === mode) {
+      return {
+        ownerUserId: String(row[1] || ''),
+        ownerEmail: String(row[2] || ''),
+        fileId: rowFileId,
+        fileName: String(row[8] || ''),
+        mode: rowMode
+      };
     }
   }
-  return { ok: true, gameCode: gameCode, records: records };
+  return null;
 }
 
-function testDriveAudioFolder() {
-  const folder = DriveApp.getFolderById(AUDIO_DRIVE_FOLDER_ID);
-  const testFile = folder.createFile(
-    Utilities.newBlob("test-audio-check", "audio/webm", "514_test_check.webm")
-  );
-  Logger.log("Created file ID: " + testFile.getId() + " | URL: " + testFile.getUrl());
+function isAdminUser(userId, userEmail) {
+  const idLower = (userId || '').toLowerCase();
+  const emailLower = (userEmail || '').toLowerCase();
+  return ADMIN_USERS.some(admin => {
+    const a = admin.toLowerCase();
+    return (idLower && idLower === a) || (emailLower && emailLower === a);
+  });
+}
+
+function getOrCreateSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (ss) {
+    let sheet = ss.getSheetByName(SHEET_NAME);
+    if (!sheet) {
+      sheet = ss.insertSheet(SHEET_NAME);
+      sheet.appendRow([
+        'Timestamp', 'OwnerUserId', 'OwnerEmail', 'Level', 'Trial',
+        'QuestionNumber', 'Mode', 'FileId', 'FileName', 'FileUrl'
+      ]);
+    }
+    return sheet;
+  }
+  const files = DriveApp.getFilesByName('VoiceQA_Standalone_Log');
+  if (files.hasNext()) {
+    return SpreadsheetApp.open(files.next()).getSheets()[0];
+  }
+  const created = SpreadsheetApp.create('VoiceQA_Standalone_Log');
+  const firstSheet = created.getSheets()[0];
+  firstSheet.setName(SHEET_NAME);
+  firstSheet.appendRow([
+    'Timestamp', 'OwnerUserId', 'OwnerEmail', 'Level', 'Trial',
+    'QuestionNumber', 'Mode', 'FileId', 'FileName', 'FileUrl'
+  ]);
+  return firstSheet;
 }
 
 function jsonResponse(obj) {
