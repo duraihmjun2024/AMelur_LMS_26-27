@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AMelur-LMS-26-27T2 • Term-2 Learning Portal</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0b1120" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap');
@@ -40,11 +40,10 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    /* Term-2 GameCodes Table */
     .term2-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
     .term2-table th,
     .term2-table td {
@@ -61,24 +60,6 @@
       top: 0;
       z-index: 10;
     }
-    .std-group-header {
-      background: #0f172a;
-      color: #facc15;
-      font-weight: 900;
-      font-size: 0.82rem;
-      cursor: pointer;
-      user-select: none;
-      transition: background 0.15s ease;
-    }
-    .std-group-header:hover {
-      background: #172554;
-    }
-    .std-cell {
-      background: #0f172a;
-      color: #facc15;
-      font-weight: 900;
-      font-size: 0.85rem;
-    }
     .subj-cell {
       background: #172033;
       color: #e2e8f0;
@@ -87,7 +68,6 @@
       padding-left: 8px !important;
     }
 
-    /* Available vs Upcoming Game Code Chips */
     .code-cell-ready {
       background: rgba(16, 185, 129, 0.14);
       border-color: rgba(16, 185, 129, 0.45) !important;
@@ -106,14 +86,13 @@
       color: #64748b;
     }
     .game-chk {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       accent-color: #10b981;
       cursor: pointer;
       vertical-align: middle;
     }
 
-    /* 4-Char Short Student Code Buttons */
     .stu-btn {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-weight: 800;
@@ -151,7 +130,6 @@
       color: #6ee7b7;
     }
 
-    /* Compact Form Inputs */
     .lms-input,
     .lms-select {
       width: 100%;
@@ -177,7 +155,6 @@
       cursor: not-allowed;
     }
 
-    /* Trial Matrix Table inside Student Expandable / Report View */
     .trial-table {
       width: 100%;
       border-collapse: collapse;
@@ -210,12 +187,10 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Landscape Recommendation Banner on Portrait Screens -->
   <div id="portraitHint" class="bg-amber-500/20 border-b border-amber-400/40 text-amber-200 text-xs font-bold px-3 py-1.5 items-center justify-center gap-2 text-center">
     <span>📱 Rotate to Landscape mode for full-screen classroom view</span>
   </div>
 
-  <!-- Compact Top Navigation Bar -->
   <header class="bg-slate-900/95 border-b border-slate-800 px-3 py-2 sm:px-5 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30">
     <div class="flex items-center gap-2.5">
       <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-600 flex items-center justify-center font-black text-white text-sm shadow">
@@ -234,11 +209,11 @@
     <div class="flex items-center gap-1.5 sm:gap-2">
       <button type="button" onclick="switchMainTab('portal')" id="tabPortalBtn"
         class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-sky-600 text-white shadow cursor-pointer">
-        1. Term-2 Games & Login
+        1. Term-2 Games &amp; Login
       </button>
       <button type="button" onclick="switchMainTab('reports')" id="tabReportsBtn"
         class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 cursor-pointer">
-        2. Game Reports & Leaderboard
+        2. Game Reports &amp; Leaderboard
       </button>
       <button type="button" onclick="toggleFullScreen()" title="Toggle Fullscreen"
         class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-700 cursor-pointer">
@@ -247,59 +222,83 @@
     </div>
   </header>
 
-  <!-- Main Workspace -->
   <main class="flex-1 p-2.5 sm:p-4 max-w-[1600px] w-full mx-auto space-y-3">
 
-    <!-- ==================== TAB 1: TERM-2 GAMECODES + 4-CHAR STUDENT GRID ==================== -->
+    <!-- ==================== TAB 1: STEP 1 (STANDARD TABS + 2-COLUMN GAMECODES) & STEP 2 (4-CHAR SHORT CODES) ==================== -->
     <section id="portalView" class="space-y-3">
 
-      <!-- Step 1: Term-2 GameCodes Table Only -->
+      <!-- Step 1: Same Standard-Tab & Two-Column Setup as Step 2 -->
       <div class="panel-box p-2.5 sm:p-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-black">
               STEP 1
             </span>
             <h2 class="text-xs sm:text-sm font-extrabold text-white">
-              Term-2 GameCodes Table — Click a Standard to expand/collapse &amp; tick (✓) an available game code:
+              Select a Standard tab &amp; tick (✓) a Term-2 Game Code:
             </h2>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="setAllStandardsExpanded(true)"
-                class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold text-sky-300 cursor-pointer">
-                Expand All
-              </button>
-              <button type="button" onclick="setAllStandardsExpanded(false)"
-                class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold text-slate-300 cursor-pointer">
-                Std-5 Only
-              </button>
-            </div>
           </div>
-          <div id="selectedGameBanner" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-amber-300">
-            Selected Game: <span id="selectedGameLabel">M514a (Std-5 Maths • Nov W3)</span>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="selectedGameBanner" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-amber-300">
+              Selected Game: <span id="selectedGameLabel">M514a (Std-5 Maths • Nov W3)</span>
+            </div>
+
+            <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-700" id="step1StdBar">
+              <button type="button" onclick="selectStandardTab(1)" data-s1-std="1" class="s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-1</button>
+              <button type="button" onclick="selectStandardTab(2)" data-s1-std="2" class="s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-2</button>
+              <button type="button" onclick="selectStandardTab(3)" data-s1-std="3" class="s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-3</button>
+              <button type="button" onclick="selectStandardTab(4)" data-s1-std="4" class="s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-4</button>
+              <button type="button" onclick="selectStandardTab(5)" data-s1-std="5" class="s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer bg-emerald-600 text-white">Std-5</button>
+            </div>
           </div>
         </div>
 
-        <div class="overflow-x-auto rounded-xl border border-slate-700 max-h-[360px]">
-          <table class="term2-table" id="term2GamesTable">
-            <thead>
-              <tr>
-                <th class="w-16">Std</th>
-                <th class="w-24">Subject</th>
-                <th class="bg-sky-950/80 text-sky-300">Oct W1</th>
-                <th class="bg-sky-950/80 text-sky-300">Oct W2</th>
-                <th class="bg-sky-950/80 text-sky-300">Oct W3</th>
-                <th class="bg-sky-950/80 text-sky-300">Oct Monthly</th>
-                <th class="bg-emerald-950/80 text-emerald-300">Nov W1</th>
-                <th class="bg-emerald-950/80 text-emerald-300">Nov W2</th>
-                <th class="bg-emerald-950/80 text-emerald-300">Nov W3</th>
-                <th class="bg-emerald-950/80 text-emerald-300">Nov Monthly</th>
-                <th class="bg-amber-950/80 text-amber-300">Dec Term-2</th>
-              </tr>
-            </thead>
-            <tbody id="term2TableBody">
-              <!-- Populated dynamically in Part 2 -->
-            </tbody>
-          </table>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <!-- Left Column: Weekly Games -->
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-sky-400">📘 Weekly Games (Oct W1–W3 &amp; Nov W1–W3)</span>
+              <span id="step1LeftStdTag" class="text-[11px] font-mono font-bold text-amber-300">Std-5</span>
+            </div>
+            <div class="overflow-x-auto rounded-lg border border-slate-700">
+              <table class="term2-table">
+                <thead>
+                  <tr>
+                    <th class="text-left">Subject</th>
+                    <th>Oct W1</th>
+                    <th>Oct W2</th>
+                    <th>Oct W3</th>
+                    <th>Nov W1</th>
+                    <th>Nov W2</th>
+                    <th>Nov W3</th>
+                  </tr>
+                </thead>
+                <tbody id="step1WeeklyBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right Column: Monthly & Term-2 Tests -->
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-emerald-400">📗 Monthly &amp; Term-2 Tests (Oct, Nov, Dec)</span>
+              <span id="step1RightStdTag" class="text-[11px] font-mono font-bold text-amber-300">Std-5</span>
+            </div>
+            <div class="overflow-x-auto rounded-lg border border-slate-700">
+              <table class="term2-table">
+                <thead>
+                  <tr>
+                    <th class="text-left">Subject</th>
+                    <th>Oct Monthly</th>
+                    <th>Nov Monthly</th>
+                    <th>Dec Term-2</th>
+                  </tr>
+                </thead>
+                <tbody id="step1MonthlyTerm2Body"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -315,7 +314,6 @@
             </h2>
           </div>
 
-          <!-- Standard Filter Tabs -->
           <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-700" id="stdFilterBar">
             <button type="button" onclick="selectStandardTab(1)" data-std="1" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-1</button>
             <button type="button" onclick="selectStandardTab(2)" data-std="2" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-2</button>
@@ -326,26 +324,20 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <!-- 15 Boys Column -->
           <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-extrabold text-sky-400">👦 Boys Short Codes (01 to 15)</span>
               <span class="text-[11px] text-slate-400 font-semibold">Format: Std + B + Serial (e.g., <span id="sampleBoyCode" class="text-sky-300 font-mono">5B15</span>)</span>
             </div>
-            <div id="boysCodeGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5">
-              <!-- 15 Boy Buttons -->
-            </div>
+            <div id="boysCodeGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5"></div>
           </div>
 
-          <!-- 15 Girls Column -->
           <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-extrabold text-pink-400">👧 Girls Short Codes (01 to 15)</span>
               <span class="text-[11px] text-slate-400 font-semibold">Format: Std + G + Serial (e.g., <span id="sampleGirlCode" class="text-pink-300 font-mono">5G15</span>)</span>
             </div>
-            <div id="girlsCodeGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5">
-              <!-- 15 Girl Buttons -->
-            </div>
+            <div id="girlsCodeGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5"></div>
           </div>
         </div>
       </div>
@@ -354,9 +346,7 @@
 
 
 
-
-
-    <!-- ==================== TAB 2: REPORTS & LEADERBOARD (4-CHAR SHORT CODES ONLY) ==================== -->
+<!-- ==================== TAB 2: REPORTS & LEADERBOARD (4-CHAR SHORT CODES ONLY) ==================== -->
     <section id="reportsView" class="hidden space-y-3">
       <div class="panel-box p-3 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -416,7 +406,6 @@
       </div>
 
       <form id="studentLoginForm" onsubmit="handleStudentLoginSubmit(event)" class="space-y-3">
-        <!-- Pre-filled Short Code Identifiers -->
         <div class="grid grid-cols-3 gap-2">
           <div>
             <label class="block text-[11px] font-bold text-slate-400 mb-1">Std (1 digit)</label>
@@ -432,7 +421,6 @@
           </div>
         </div>
 
-        <!-- Student & Father Name -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Student Name *</label>
@@ -444,7 +432,6 @@
           </div>
         </div>
 
-        <!-- Birth Date, Birth Month & EMIS ID -->
         <div class="grid grid-cols-3 gap-2">
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Birth Date (DD) *</label>
@@ -460,7 +447,6 @@
           </div>
         </div>
 
-        <!-- Cell & WhatsApp with Country Code -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Cell Number *</label>
@@ -472,7 +458,6 @@
           </div>
         </div>
 
-        <!-- Institution, Place & PIN Code -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Institution *</label>
@@ -488,7 +473,6 @@
           </div>
         </div>
 
-        <!-- Hidden 15-Character Database ID Status (Never shown in tables/reports/leaderboards) -->
         <input type="hidden" id="hiddenLongStuId" />
         <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <span class="text-slate-400 font-semibold">
@@ -518,9 +502,6 @@
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxhPn9DO3OYGKJqyTzKNH--Gs_K5L2fQ-atShJLssH-sy7NyniAmRPelRT59fbeg8Sg/exec";
 
-    /* =====================================================================
-       1. TERM-2 ONLY GAMECODES DATA (STD-1 TO STD-5 • OCT, NOV, DEC)
-       ===================================================================== */
     const TERM2_STANDARDS = [
       {
         std: 1,
@@ -606,85 +587,81 @@
     let activeStandard = 5;
     let selectedShortCode = '5B15';
     let sheetRecords = [];
-    const expandedStandards = new Set([5]);
 
-    function toggleStandardGroup(stdNum) {
-      if (expandedStandards.has(stdNum)) {
-        expandedStandards.delete(stdNum);
-      } else {
-        expandedStandards.add(stdNum);
-      }
-      renderTerm2GameCodesTable();
+
+
+
+
+    
+
+    /* =====================================================================
+       1. STEP 1: TWO-COLUMN GAMECODES TABLE RENDER (SYNCED WITH ACTIVE STD)
+       ===================================================================== */
+    function buildCodeCellHTML(code, stdLabel, subjName, slotLabel) {
+      const ready = isGameCodeReady(code);
+      const isChecked = selectedGameCode === code;
+      const cellClass = ready
+        ? `code-cell-ready ${isChecked ? 'code-cell-selected' : ''}`
+        : 'code-cell-locked';
+
+      return `
+        <td class="${cellClass}" title="${stdLabel} • ${subjName} • ${slotLabel} (${code})">
+          <div class="inline-flex items-center justify-center gap-1.5">
+            <span class="font-mono font-extrabold ${ready ? 'text-white' : 'text-slate-500'}">${code}</span>
+            <input
+              type="checkbox"
+              class="game-chk"
+              ${isChecked ? 'checked' : ''}
+              ${ready ? '' : 'disabled'}
+              onchange="handleGameCheckboxChange('${code}', '${stdLabel}', '${subjName}', '${slotLabel}', this.checked)"
+              aria-label="Select game ${code}"
+            />
+          </div>
+        </td>
+      `;
     }
 
-    function setAllStandardsExpanded(expand) {
-      expandedStandards.clear();
-      if (expand) {
-        TERM2_STANDARDS.forEach((s) => expandedStandards.add(s.std));
-      } else {
-        expandedStandards.add(5);
-      }
-      renderTerm2GameCodesTable();
-    }
+    function renderStep1TwoColumnTables() {
+      const weeklyBody = document.getElementById('step1WeeklyBody');
+      const monthlyTerm2Body = document.getElementById('step1MonthlyTerm2Body');
+      if (!weeklyBody || !monthlyTerm2Body) return;
 
-    function renderTerm2GameCodesTable() {
-      const tbody = document.getElementById('term2TableBody');
-      if (!tbody) return;
-      tbody.innerHTML = '';
+      const stdBlock = TERM2_STANDARDS.find((s) => s.std === activeStandard) || TERM2_STANDARDS[4];
+      const leftTag = document.getElementById('step1LeftStdTag');
+      const rightTag = document.getElementById('step1RightStdTag');
+      if (leftTag) leftTag.textContent = stdBlock.stdLabel;
+      if (rightTag) rightTag.textContent = stdBlock.stdLabel;
 
-      TERM2_STANDARDS.forEach((stdBlock) => {
-        const isExpanded = expandedStandards.has(stdBlock.std);
+      weeklyBody.innerHTML = '';
+      monthlyTerm2Body.innerHTML = '';
 
-        const headerTr = document.createElement('tr');
-        headerTr.innerHTML = `
-          <td colspan="11" onclick="toggleStandardGroup(${stdBlock.std})" class="std-group-header text-left px-3 py-2">
-            <div class="flex items-center justify-between">
-              <span>${isExpanded ? '▾' : '▸'} ${stdBlock.stdLabel} — Click to ${isExpanded ? 'collapse' : 'expand'} subjects &amp; Term-2 game codes</span>
-              <span class="text-[11px] font-bold text-emerald-300">${isExpanded ? 'Expanded' : 'Collapsed'}</span>
-            </div>
-          </td>
-        `;
-        tbody.appendChild(headerTr);
+      stdBlock.subjects.forEach((subj) => {
+        // Left Column Row: Weekly Games (Oct W1–W3 & Nov W1–W3)
+        const weeklyTr = document.createElement('tr');
+        const octWeekly = subj.oct.slice(0, 3).map((c, i) => ({ code: c, slot: `Oct W${i + 1}` }));
+        const novWeekly = subj.nov.slice(0, 3).map((c, i) => ({ code: c, slot: `Nov W${i + 1}` }));
 
-        if (!isExpanded) return;
-
-        stdBlock.subjects.forEach((subj) => {
-          const tr = document.createElement('tr');
-          const allCodes = [
-            ...subj.oct.map((c, i) => ({ code: c, slot: `Oct ${i < 3 ? 'W' + (i + 1) : 'Monthly'}` })),
-            ...subj.nov.map((c, i) => ({ code: c, slot: `Nov ${i < 3 ? 'W' + (i + 1) : 'Monthly'}` })),
-            ...subj.dec.map((c) => ({ code: c, slot: 'Dec Term-2' }))
-          ];
-
-          let cellsHTML = `<td class="std-cell">${stdBlock.stdLabel}</td><td class="subj-cell">${subj.name}</td>`;
-
-          allCodes.forEach((item) => {
-            const ready = isGameCodeReady(item.code);
-            const isChecked = selectedGameCode === item.code;
-            const cellClass = ready
-              ? `code-cell-ready ${isChecked ? 'code-cell-selected' : ''}`
-              : 'code-cell-locked';
-
-            cellsHTML += `
-              <td class="${cellClass}" title="${stdBlock.stdLabel} • ${subj.name} • ${item.slot} (${item.code})">
-                <div class="inline-flex items-center justify-center gap-1.5">
-                  <span class="font-mono font-extrabold ${ready ? 'text-white' : 'text-slate-500'}">${item.code}</span>
-                  <input
-                    type="checkbox"
-                    class="game-chk"
-                    ${isChecked ? 'checked' : ''}
-                    ${ready ? '' : 'disabled'}
-                    onchange="handleGameCheckboxChange('${item.code}', '${stdBlock.stdLabel}', '${subj.name}', '${item.slot}', this.checked)"
-                    aria-label="Select game ${item.code}"
-                  />
-                </div>
-              </td>
-            `;
-          });
-
-          tr.innerHTML = cellsHTML;
-          tbody.appendChild(tr);
+        let weeklyHTML = `<td class="subj-cell">${subj.name}</td>`;
+        [...octWeekly, ...novWeekly].forEach((item) => {
+          weeklyHTML += buildCodeCellHTML(item.code, stdBlock.stdLabel, subj.name, item.slot);
         });
+        weeklyTr.innerHTML = weeklyHTML;
+        weeklyBody.appendChild(weeklyTr);
+
+        // Right Column Row: Monthly & Term-2 Tests (Oct Monthly, Nov Monthly, Dec Term-2)
+        const monthlyTr = document.createElement('tr');
+        const rightItems = [
+          { code: subj.oct[3], slot: 'Oct Monthly' },
+          { code: subj.nov[3], slot: 'Nov Monthly' },
+          { code: subj.dec[0], slot: 'Dec Term-2' }
+        ];
+
+        let monthlyHTML = `<td class="subj-cell">${subj.name}</td>`;
+        rightItems.forEach((item) => {
+          monthlyHTML += buildCodeCellHTML(item.code, stdBlock.stdLabel, subj.name, item.slot);
+        });
+        monthlyTr.innerHTML = monthlyHTML;
+        monthlyTerm2Body.appendChild(monthlyTr);
       });
 
       updateSelectedGameBanner();
@@ -698,7 +675,7 @@
         selectedGameCode = 'M514a';
         selectedGameMeta = { code: 'M514a', stdLabel: 'Std-5', subject: 'Maths', slot: 'Nov W3' };
       }
-      renderTerm2GameCodesTable();
+      renderStep1TwoColumnTables();
     }
 
     function updateSelectedGameBanner() {
@@ -710,10 +687,22 @@
     }
 
     /* =====================================================================
-       2. STANDARDWISE & GENDERWISE 15-STUDENT SHORT CODE GRID (4 CHARS)
+       2. SYNCED STANDARD TABS (STEP 1 & STEP 2) + 4-CHAR STUDENT CODE GRID
        ===================================================================== */
     function selectStandardTab(stdNum) {
       activeStandard = stdNum;
+
+      // Sync Step 1 Standard Tabs
+      document.querySelectorAll('.s1-std-btn').forEach((btn) => {
+        const bStd = parseInt(btn.getAttribute('data-s1-std'), 10);
+        if (bStd === stdNum) {
+          btn.className = 's1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer bg-emerald-600 text-white';
+        } else {
+          btn.className = 's1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:bg-slate-800';
+        }
+      });
+
+      // Sync Step 2 Standard Tabs
       document.querySelectorAll('.std-tab-btn').forEach((btn) => {
         const bStd = parseInt(btn.getAttribute('data-std'), 10);
         if (bStd === stdNum) {
@@ -722,8 +711,13 @@
           btn.className = 'std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:bg-slate-800';
         }
       });
-      document.getElementById('sampleBoyCode').textContent = `${stdNum}B15`;
-      document.getElementById('sampleGirlCode').textContent = `${stdNum}G15`;
+
+      const sampleBoy = document.getElementById('sampleBoyCode');
+      const sampleGirl = document.getElementById('sampleGirlCode');
+      if (sampleBoy) sampleBoy.textContent = `${stdNum}B15`;
+      if (sampleGirl) sampleGirl.textContent = `${stdNum}G15`;
+
+      renderStep1TwoColumnTables();
       renderShortCodeGrids();
     }
 
@@ -1162,7 +1156,6 @@
       activeStandard = (stdFromCode >= 1 && stdFromCode <= 5) ? stdFromCode : 5;
 
       populateDateMonthDropdowns();
-      renderTerm2GameCodesTable();
       selectStandardTab(activeStandard);
       loadLiveSheetRecords();
     });
