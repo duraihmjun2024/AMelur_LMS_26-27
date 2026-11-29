@@ -2,152 +2,254 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>T2_NovW3_M514a - Measurements (4.1 - 4.8) | AMelur-LMS-26-27T2</title>
-  <!-- Tailwind CSS -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Measurements (4.1 to 4.8) — T2_NovW3_M514a</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans Tamil -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Tone.js for gentle interactive sound feedback -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-  <!-- html2canvas for Full-Screen Screenshot capture on Trial submission -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
   <style>
-    html, body {
-      height: 100%;
-      margin: 0;
-      padding: 0;
-    }
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap');
+
     body {
-      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fef9c3 100%);
       min-height: 100vh;
-      user-select: none;
-      -webkit-user-select: none;
+      overflow-x: hidden;
     }
 
-    /* Fullscreen viewport fit when active */
-    :fullscreen #fullGameCaptureRoot,
-    :-webkit-full-screen #fullGameCaptureRoot {
-      width: 100vw !important;
-      max-width: 100vw !important;
-      min-height: 100vh !important;
-      height: 100vh !important;
-      border-radius: 0 !important;
-      display: flex;
-      flex-direction: column;
-      overflow-y: auto;
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
     }
-    :fullscreen #gameMain,
-    :-webkit-full-screen #gameMain {
-      flex: 1 1 auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+
+    /* Fullscreen & Zoom Stage */
+    #fullGameCaptureRoot {
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #fef9c3 100%);
     }
-    .game-zoom-stage {
+
+    #gameZoomStage {
       transform-origin: top center;
       transition: transform 0.15s ease;
     }
 
-    /* Scrolling Yellow How-To-Play Ticker inside Level Title Bar */
-    .how-to-scroll-box {
-      flex: 1 1 260px;
-      min-width: 220px;
-      max-width: 560px;
-      background: #fef08a;
-      border: 2px solid #eab308;
-      border-radius: 9999px;
-      padding: 3px 10px;
-      overflow: hidden;
-      position: relative;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+    /* Level-specific Textbook Header Themes */
+    .textbook-header-l1 {
+      background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
+      border-bottom: 4px solid #0369a1;
     }
-    .how-to-scroll-track {
-      display: inline-block;
-      white-space: nowrap;
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: #713f12;
-      padding-left: 100%;
-      animation: marqueeScroll 18s linear infinite;
+    .textbook-header-l2 {
+      background: linear-gradient(90deg, #0d9488 0%, #14b8a6 55%, #2dd4bf 100%);
+      border-bottom: 4px solid #0f766e;
     }
-    @media (min-width: 640px) {
-      .how-to-scroll-track {
-        font-size: 1.02rem;
-      }
+    .textbook-header-l3 {
+      background: linear-gradient(90deg, #7c3aed 0%, #8b5cf6 55%, #a78bfa 100%);
+      border-bottom: 4px solid #5b21b6;
     }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-200%); }
+    .textbook-header-l4 {
+      background: linear-gradient(90deg, #d97706 0%, #f59e0b 55%, #fbbf24 100%);
+      border-bottom: 4px solid #b45309;
+    }
+    .textbook-header-l5 {
+      background: linear-gradient(90deg, #db2777 0%, #ec4899 55%, #f472b6 100%);
+      border-bottom: 4px solid #9d174d;
+    }
+    .textbook-header-l6 {
+      background: linear-gradient(90deg, #059669 0%, #10b981 55%, #34d399 100%);
+      border-bottom: 4px solid #047857;
+    }
+    .textbook-header-l7 {
+      background: linear-gradient(90deg, #ea580c 0%, #f97316 55%, #fb923c 100%);
+      border-bottom: 4px solid #c2410c;
+    }
+    .textbook-header-l8 {
+      background: linear-gradient(90deg, #4f46e5 0%, #6366f1 55%, #818cf8 100%);
+      border-bottom: 4px solid #3730a3;
     }
 
-    /* Horizontal Scrollable Virtual Ruler with Slider & Pointer (Top of Length Levels 4.1 - 4.4) */
+    .badge-4-1, .badge-l1 { background: #fef08a; color: #0f172a; border: 2.5px solid #0f172a; box-shadow: 2px 2px 0px #0f172a; border-radius: 999px; font-weight: 800; }
+    .badge-l2 { background: #fef08a; color: #0f172a; border: 2.5px solid #0f172a; box-shadow: 2px 2px 0px #0f172a; border-radius: 999px; font-weight: 800; }
+    .badge-l3 { background: #fef08a; color: #0f172a; border: 2.5px solid #0f172a; box-shadow: 2px 2px 0px #0f172a; border-radius: 999px; font-weight: 800; }
+    .badge-l4 { background: #fef08a; color: #0f172a; border: 2.5px solid #0f172a; box-shadow: 2px 2px 0px #0f172a; border-radius: 999px; font-weight: 800; }
+    .badge-l5 { background: #fef08a; color: #0f172a; border: 2.5px solid #0f172a; box-shadow: 2px 2px 0px #0f172a; border-radius: 999px; font-weight: 800; }
+    .badge-l6 { background: #fef08a; color: #0f172a; border: 2.5px solid #0f172a; box-shadow: 2px 2px 0px #0f172a; border-radius: 999px; font-weight: 800; }
+    .badge-l7 { background: #fef08a; color: #0f172a; border: 2.5px solid #0f172a; box-shadow: 2px 2px 0px #0f172a; border-radius: 999px; font-weight: 800; }
+    .badge-l8 { background: #fef08a; color: #0f172a; border: 2.5px solid #0f172a; box-shadow: 2px 2px 0px #0f172a; border-radius: 999px; font-weight: 800; }
+
+    /* Yellow Scrolling How-to-Play Marquee in Level Title Bar */
+    .how-to-play-marquee {
+      flex: 1 1 260px;
+      min-width: 190px;
+      max-width: 560px;
+      background: #fef08a;
+      color: #0f172a;
+      border: 2px solid #0f172a;
+      border-radius: 999px;
+      padding: 2px 10px;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+    }
+    .how-to-play-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: howToPlayScroll 18s linear infinite;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .how-to-play-marquee:hover .how-to-play-track {
+      animation-play-state: paused;
+    }
+    @keyframes howToPlayScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Top Audio Control Table (TTS, STT, Separate Rec Button) */
+    .audio-ctrl-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid #cbd5e1;
+    }
+    .audio-ctrl-table th,
+    .audio-ctrl-table td {
+      border: 1px solid #cbd5e1;
+      padding: 3px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .audio-ctrl-table thead th {
+      background: #0f172a;
+      color: #fef08a;
+      font-weight: 800;
+      font-size: 0.7rem;
+    }
+    .tts-btn {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tts-btn:hover { background: #0369a1; }
+
+    .stt-btn {
+      background: #7c3aed;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .stt-btn:hover { background: #6d28d9; }
+    .stt-btn.listening {
+      background: #e11d48;
+      animation: pulseRec 1s infinite;
+    }
+
+    .rec-tts-btn {
+      background: #10b981;
+      color: #06281e;
+      border: 1.5px solid #047857;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .rec-tts-btn:hover { background: #34d399; }
+    .rec-tts-btn.recording {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #991b1b;
+      animation: pulseRec 1s infinite;
+    }
+    .rec-tts-btn.saved {
+      background: #fef08a;
+      color: #0f172a;
+      border-color: #ca8a04;
+    }
+    @keyframes pulseRec {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Virtual Horizontal Scrollable Ruler (Collapsed by default & auto-collapses on 100%) */
     .virtual-ruler-panel {
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-      border: 2px solid #94a3b8;
+      background: #fffbeb;
+      border: 2px solid #d97706;
       border-radius: 12px;
-      padding: 6px 10px;
-      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.06);
+      padding: 5px 8px;
+      margin-bottom: 6px;
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.12);
     }
     .ruler-scroll-viewport {
+      width: 100%;
       overflow-x: auto;
-      background: #fffbeb;
-      border: 1.5px solid #334155;
-      border-radius: 6px;
-      scrollbar-width: thin;
+      overflow-y: hidden;
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      border: 2px solid #92400e;
+      border-radius: 8px;
       position: relative;
+      height: 52px;
+      user-select: none;
     }
     .ruler-strip {
       position: relative;
-      height: 58px;
-      min-width: 1260px;
-      background: linear-gradient(180deg, #fefce8 0%, #ffffff 45%, #fef9c3 100%);
-      color: #0f172a;
-      font-family: 'Inter', sans-serif;
+      height: 100%;
+      min-width: 100%;
     }
-    .ruler-minor-tick {
+    .ruler-major-tick {
       position: absolute;
       top: 0;
-      width: 1px;
-      height: 9px;
-      background: #64748b;
+      width: 2px;
+      height: 16px;
+      background: #1e293b;
     }
     .ruler-mid-tick {
       position: absolute;
       top: 0;
       width: 1.5px;
-      height: 16px;
-      background: #1e293b;
+      height: 11px;
+      background: #475569;
     }
-    .ruler-major-tick {
+    .ruler-minor-tick {
       position: absolute;
       top: 0;
-      width: 2.5px;
-      height: 24px;
-      background: #0f172a;
+      width: 1px;
+      height: 7px;
+      background: #64748b;
     }
     .ruler-major-label {
       position: absolute;
-      top: 26px;
+      top: 16px;
       transform: translateX(-50%);
-      font-size: 11.5px;
+      font-size: 10px;
       font-weight: 800;
       color: #0f172a;
-      line-height: 1;
-      white-space: nowrap;
+      font-family: ui-monospace, monospace;
     }
     .ruler-frac-label {
       position: absolute;
-      top: 41px;
+      bottom: 2px;
       transform: translateX(-50%);
-      font-size: 10px;
-      font-weight: 700;
-      color: #0369a1;
-      line-height: 1;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #991b1b;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 0 3px;
+      border-radius: 3px;
       white-space: nowrap;
     }
     .ruler-pointer-line {
@@ -156,461 +258,780 @@
       bottom: 0;
       width: 2.5px;
       background: #dc2626;
-      z-index: 15;
+      z-index: 6;
       pointer-events: none;
-      box-shadow: 0 0 6px rgba(220, 38, 38, 0.55);
-      transition: left 0.05s linear;
+      transition: left 0.08s ease-out;
     }
     .ruler-pointer-head {
       position: absolute;
-      top: 0;
+      top: -1px;
       left: 50%;
       transform: translateX(-50%);
       width: 0;
       height: 0;
-      border-left: 7px solid transparent;
-      border-right: 7px solid transparent;
-      border-top: 10px solid #dc2626;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid #dc2626;
     }
     .ruler-slider-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 5px;
+      gap: 8px;
+      margin-top: 4px;
     }
     .ruler-slider {
       flex: 1;
       accent-color: #dc2626;
       cursor: pointer;
+      height: 6px;
     }
 
-    /* Level Header Banners */
-    .textbook-header-l1 {
-      background: linear-gradient(180deg, #b8e8fc 0%, #cceeff 65%, #e2f5fe 100%);
-      border-bottom: 3px dashed #ffffff;
-      box-shadow: 0 2px 6px rgba(14, 116, 144, 0.12);
-    }
-    .textbook-header-l2 {
-      background: linear-gradient(180deg, #fef08a 0%, #fef9c3 65%, #fefce8 100%);
-      border-bottom: 3px dashed #ffffff;
-      box-shadow: 0 2px 6px rgba(202, 138, 4, 0.14);
-    }
-    .textbook-header-l3 {
-      background: linear-gradient(180deg, #bbf7d0 0%, #dcfce7 65%, #f0fdf4 100%);
-      border-bottom: 3px dashed #ffffff;
-      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.14);
-    }
-    .textbook-header-l4 {
-      background: linear-gradient(180deg, #fbcfe8 0%, #fce7f3 65%, #fdf2f8 100%);
-      border-bottom: 3px dashed #ffffff;
-      box-shadow: 0 2px 6px rgba(190, 24, 93, 0.14);
-    }
-    .textbook-header-l5 {
-      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 65%, #f0f9ff 100%);
-      border-bottom: 3px dashed #ffffff;
-      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.14);
-    }
-    .textbook-header-l6 {
-      background: linear-gradient(180deg, #fed7aa 0%, #ffedd5 65%, #fff7ed 100%);
-      border-bottom: 3px dashed #ffffff;
-      box-shadow: 0 2px 6px rgba(194, 65, 12, 0.14);
-    }
-    .textbook-header-l7 {
-      background: linear-gradient(180deg, #c7d2fe 0%, #e0e7ff 65%, #eef2ff 100%);
-      border-bottom: 3px dashed #ffffff;
-      box-shadow: 0 2px 6px rgba(67, 56, 202, 0.14);
-    }
-    .textbook-header-l8 {
-      background: linear-gradient(180deg, #fbcfe8 0%, #fae8ff 65%, #fdf4ff 100%);
-      border-bottom: 3px dashed #ffffff;
-      box-shadow: 0 2px 6px rgba(162, 28, 175, 0.14);
-    }
-
-    /* Badges */
-    .badge-l1 { background: #ffffff; border: 2px solid #0284c7; border-radius: 10px 10px 10px 2px; color: #0369a1; font-family: 'Inter', sans-serif; font-weight: 800; box-shadow: 0 2px 4px rgba(2, 132, 199, 0.15); }
-    .badge-l2 { background: #ffffff; border: 2px solid #f59e0b; border-radius: 10px 10px 10px 2px; color: #d97706; font-family: 'Inter', sans-serif; font-weight: 800; box-shadow: 0 2px 4px rgba(245, 158, 11, 0.15); }
-    .badge-l3 { background: #ffffff; border: 2px solid #16a34a; border-radius: 10px 10px 10px 2px; color: #15803d; font-family: 'Inter', sans-serif; font-weight: 800; box-shadow: 0 2px 4px rgba(22, 163, 74, 0.15); }
-    .badge-l4 { background: #ffffff; border: 2px solid #db2777; border-radius: 10px 10px 10px 2px; color: #be185d; font-family: 'Inter', sans-serif; font-weight: 800; box-shadow: 0 2px 4px rgba(219, 39, 119, 0.16); }
-    .badge-l5 { background: #ffffff; border: 2px solid #0284c7; border-radius: 10px 10px 10px 2px; color: #0369a1; font-family: 'Inter', sans-serif; font-weight: 800; box-shadow: 0 2px 4px rgba(2, 132, 199, 0.16); }
-    .badge-l6 { background: #ffffff; border: 2px solid #ea580c; border-radius: 10px 10px 10px 2px; color: #c2410c; font-family: 'Inter', sans-serif; font-weight: 800; box-shadow: 0 2px 4px rgba(234, 88, 12, 0.16); }
-    .badge-l7 { background: #ffffff; border: 2px solid #4f46e5; border-radius: 10px 10px 10px 2px; color: #3730a3; font-family: 'Inter', sans-serif; font-weight: 800; box-shadow: 0 2px 4px rgba(79, 70, 229, 0.16); }
-    .badge-l8 { background: #ffffff; border: 2px solid #c026d3; border-radius: 10px 10px 10px 2px; color: #a21caf; font-family: 'Inter', sans-serif; font-weight: 800; box-shadow: 0 2px 4px rgba(192, 38, 211, 0.16); }
-
-    /* Teal/Emerald 3D-bevel ribbon for Level 1 */
+    /* Level 4.1 Ribbon & Answer Slots */
     .ribbon-bar {
-      background: linear-gradient(180deg, #22997a 0%, #2cb591 30%, #249e7e 80%, #187a60 100%);
-      border: 2px solid #156b54;
-      border-radius: 6px;
-      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.35), 0 3px 6px rgba(0, 0, 0, 0.14);
+      background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 60%, #3b82f6 100%);
+      border-radius: 999px;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.35), 0 2px 5px rgba(29,78,216,0.25);
       position: relative;
-      overflow: visible;
-      width: fit-content;
-      max-width: 100%;
-    }
-    .ribbon-bar::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 35%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 100%);
-      pointer-events: none;
-      border-radius: 4px 4px 0 0;
+      height: 30px;
+      transition: width 0.25s ease;
     }
     .ribbon-label {
       color: #ffffff;
       font-weight: 800;
-      text-shadow: -1.5px -1.5px 0 #114b3c, 1.5px -1.5px 0 #114b3c, -1.5px 1.5px 0 #114b3c, 1.5px 1.5px 0 #114b3c, 0px 2px 3px rgba(0,0,0,0.45);
+      text-shadow: 0 1px 2px rgba(15, 23, 42, 0.65);
       letter-spacing: 0.02em;
       white-space: nowrap;
     }
 
-    /* Pink rounded answer drop zone (Level 1) */
     .answer-slot {
-      background-color: #ffffff;
-      border: 2.5px solid #f472b6;
-      border-radius: 10px;
-      box-shadow: inset 0 2px 4px rgba(244, 114, 182, 0.12);
-      transition: all 0.2s ease;
-    }
-    .answer-slot.drag-over,
-    .answer-slot.ready-target {
-      border-color: #ec4899;
+      border: 2.5px dashed #f472b6;
       background-color: #fdf2f8;
-      transform: scale(1.04);
-      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.2);
+      border-radius: 12px;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+    .answer-slot.drag-over {
+      border-color: #db2777;
+      background-color: #fce7f3;
+      transform: scale(1.03);
     }
     .answer-slot.locked-filled {
-      border-color: #db2777;
-      background-color: #fffafd;
+      border: 2px solid #ec4899;
+      background-color: #fff1f2;
     }
     .answer-slot.correct {
-      border-color: #16a34a;
-      background-color: #f0fdf4;
-      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+      border: 2.5px solid #16a34a !important;
+      background-color: #dcfce7 !important;
     }
     .answer-slot.incorrect {
-      border-color: #dc2626;
-      background-color: #fef2f2;
-      animation: shake 0.38s ease-in-out;
+      border: 2.5px solid #dc2626 !important;
+      background-color: #fee2e2 !important;
     }
-    .dropped-card-chip {
-      background: #eff6ff;
-      border: 1.5px solid #3b82f6;
-      border-radius: 7px;
-      padding: 2px 7px;
+
+    .fraction-tile {
+      background: #ffffff;
+      border: 2.5px solid #38bdf8;
+      border-radius: 12px;
+      box-shadow: 0 3px 0 #0284c7;
       cursor: grab;
-      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.15);
+      user-select: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      touch-action: none;
+    }
+    .fraction-tile.distractor-tile {
+      border-color: #94a3b8;
+      box-shadow: 0 3px 0 #64748b;
+    }
+    .fraction-tile:active {
+      cursor: grabbing;
+      transform: scale(1.05);
+    }
+    .fraction-tile.selected {
+      border-color: #ec4899;
+      background: #fdf2f8;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.35);
+    }
+    .fraction-tile.used {
+      opacity: 0.28;
+      pointer-events: none;
+      filter: grayscale(0.6);
     }
 
-    /* Level 2 Place Cards & Pills */
-    .place-box { background: linear-gradient(180deg, #ffffff 0%, #fdf8ff 100%); border-width: 2.5px; border-style: solid; border-radius: 8px; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06); font-family: 'Inter', 'Noto Sans Tamil', sans-serif; font-weight: 700; color: #1e293b; }
-    .dist-pill-top { background: #ffffff; border: 2px solid #3b82f6; border-radius: 14px; box-shadow: 0 2px 4px rgba(59, 130, 246, 0.12); }
-    .dist-pill-bottom { background: #ffffff; border: 2.5px solid #3b82f6; border-radius: 14px; box-shadow: inset 0 2px 4px rgba(59, 130, 246, 0.1); transition: all 0.2s ease; }
-    .dist-pill-bottom.correct { border-color: #16a34a; background-color: #f0fdf4; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2); }
-    .dist-pill-bottom.incorrect { border-color: #dc2626; background-color: #fef2f2; animation: shake 0.38s ease-in-out; }
+    .dropped-card-chip {
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease;
+    }
+    .dropped-card-chip:hover {
+      transform: scale(1.05);
+    }
 
-    /* Level 3 Joined Torchlight */
-    .torch-item { filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.12)); transition: transform 0.18s ease, filter 0.2s ease; }
-    .torch-handle-box { position: relative; flex: 1; min-width: 0; height: 44px; background: #ffffff; border: 2.5px solid #1e293b; border-right: none; border-radius: 22px 0 0 22px; display: flex; align-items: center; justify-content: center; padding-left: 16px; padding-right: 6px; z-index: 2; }
-    .torch-switch-dot { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 6px; height: 14px; border-radius: 9999px; background: #64748b; border: 1.5px solid #1e293b; }
-    .torch-body-label { font-family: 'Inter', sans-serif; font-weight: 700; color: #1e293b; letter-spacing: 0.01em; white-space: nowrap; }
-    .torch-head-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 158px; height: 76px; flex-shrink: 0; margin-left: -1px; z-index: 3; transition: transform 0.2s ease; }
-    @media (min-width: 640px) { .torch-head-wrap { width: 170px; height: 80px; } }
-    .torch-head-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
-    .torch-head-fill { fill: #ffffff; transition: fill 0.2s ease; }
-    .torch-head-rim { transition: stroke 0.2s ease; }
-    .torch-head-content { position: relative; z-index: 10; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding-left: 12px; padding-right: 4px; }
-    .torch-head-wrap.correct .torch-head-fill { fill: #f0fdf4; }
-    .torch-head-wrap.correct .torch-head-rim { stroke: #16a34a !important; }
-    .torch-head-wrap.incorrect .torch-head-fill { fill: #fef2f2; }
-    .torch-head-wrap.incorrect .torch-head-rim { stroke: #dc2626 !important; }
-    .torch-head-wrap.incorrect { animation: shake 0.38s ease-in-out; }
+    /* Stacked Fraction Display & Input */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 2px;
+    }
+    .frac-num {
+      border-bottom: 2px solid currentColor;
+      padding: 0 3px 1px 3px;
+      font-weight: 800;
+    }
+    .frac-den {
+      padding: 1px 3px 0 3px;
+      font-weight: 800;
+    }
 
-    /* Unit dropdown styling */
-    .unit-select { font-family: 'Inter', 'Noto Sans Tamil', sans-serif; font-weight: 800; text-align: center; border: 2px solid #cbd5e1; border-radius: 7px; background-color: #fff1f2; color: #db2777; outline: none; cursor: pointer; }
-    .unit-select:focus { border-color: #ec4899; background-color: #ffffff; box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18); }
+    .frac-input {
+      width: 44px;
+      text-align: center;
+      font-weight: 800;
+      border: 2px solid #94a3b8;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #0f172a;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+    .frac-input::-webkit-outer-spin-button,
+    .frac-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .frac-input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25);
+    }
 
-    /* Level 4 Table & Story Box */
-    .l4-story-box { background: linear-gradient(180deg, #fffdfd 0%, #fdf2f8 100%); border: 2px solid #f472b6; border-radius: 14px; box-shadow: 0 3px 8px rgba(219, 39, 119, 0.08); font-family: 'Inter', 'Noto Sans Tamil', sans-serif; font-weight: 600; color: #1e293b; line-height: 1.6; }
-    .l4-table { width: 100%; border-collapse: separate; border-spacing: 0; background: #ffffff; border: 2px solid #94a3b8; border-radius: 12px; overflow: hidden; }
-    .l4-table th { background: #f8fafc; color: #0f172a; font-family: 'Inter', sans-serif; font-weight: 800; border-bottom: 2px solid #94a3b8; border-right: 1.5px solid #cbd5e1; padding: 7px 10px; text-align: center; }
-    .l4-table th:last-child { border-right: none; }
-    .l4-table td { border-bottom: 1.5px solid #cbd5e1; border-right: 1.5px solid #cbd5e1; padding: 7px 10px; text-align: center; vertical-align: middle; }
-    .l4-table td:last-child { border-right: none; }
-    .l4-table tr:last-child td { border-bottom: none; }
-    .l4-cell-status.correct { background-color: #f0fdf4 !important; box-shadow: inset 0 0 0 2px #16a34a; }
-    .l4-cell-status.incorrect { background-color: #fef2f2 !important; box-shadow: inset 0 0 0 2px #dc2626; animation: shake 0.38s ease-in-out; }
+    .unit-select {
+      border: 2px solid #0284c7;
+      border-radius: 8px;
+      background: #f0f9ff;
+      color: #0f172a;
+      font-weight: 800;
+      outline: none;
+      cursor: pointer;
+    }
 
-    /* Level 5 Matching nodes */
-    .l5-node { background: #ffffff; border: 2.5px solid #cbd5e1; border-radius: 14px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06); cursor: pointer; transition: all 0.16s ease; }
-    .l5-node.selected { border-color: #ec4899 !important; background-color: #fdf2f8; box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.22); transform: scale(1.03); }
-    .l5-node.matched-left { border-color: #ec4899; background-color: #fffafd; }
-    .l5-node.matched-mid { border-color: #0284c7; background-color: #f0f9ff; }
-    .l5-node.matched-right { border-color: #10b981; background-color: #f0fdf4; }
-    .l5-node.correct { border-color: #16a34a !important; background-color: #f0fdf4 !important; }
-    .l5-node.incorrect { border-color: #dc2626 !important; background-color: #fef2f2 !important; animation: shake 0.38s ease-in-out; }
-    .l5-veg-pill { background: #ffffff; border: 2px solid #2dd4bf; border-radius: 9px; }
-    .l5-gram-pill { background: #ffffff; border: 2px solid #f43f5e; border-radius: 9px; }
-    .l5-weight-box { border: 2px solid #34d399; border-radius: 12px; background: #ffffff; }
+    /* Level 4.2 Map Route Styles */
+    .place-box {
+      background: #ffffff;
+      border: 2.5px solid #6366f1;
+      border-radius: 10px;
+      font-weight: 800;
+      color: #1e1b4b;
+      box-shadow: 0 2px 0 rgba(99, 102, 241, 0.25);
+    }
+    .dist-pill-top {
+      background: #e0f2fe;
+      border: 2px solid #0284c7;
+      border-radius: 999px;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+    .dist-pill-bottom {
+      background: #fef9c3;
+      border: 2px solid #eab308;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+    .dist-pill-bottom.correct {
+      background: #dcfce7 !important;
+      border-color: #16a34a !important;
+    }
+    .dist-pill-bottom.incorrect {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+    }
+    .km-m-input {
+      width: 56px;
+      text-align: center;
+      font-weight: 800;
+      border: 2px solid #64748b;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #0f172a;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+    .km-m-input::-webkit-outer-spin-button,
+    .km-m-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .km-m-input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25);
+    }
 
-    /* Level 6 Compact Basket & Weight Checkbox Table */
-    .l6-table { width: 100%; border-collapse: separate; border-spacing: 0; background: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; overflow: hidden; }
-    .l6-table td { border-bottom: 1.5px solid #cbd5e1; border-right: 1.5px solid #cbd5e1; padding: 5px 8px; text-align: center; vertical-align: middle; }
-    .l6-table td:last-child { border-right: none; }
-    .l6-table tr:last-child td { border-bottom: none; }
-    .l6-weight-checkbox { width: 22px; height: 22px; border: 2px solid #0284c7; border-radius: 5px; background-color: #ffffff; color: #16a34a; font-weight: 900; font-size: 14px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-    .l6-weight-checkbox.checked { border-color: #16a34a; background-color: #f0fdf4; }
-    .l6-answer-pill { background: #ffffff; border: 2px solid #f472b6; border-radius: 10px; padding: 4px 8px; display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
-    .l6-answer-pill.correct { border-color: #16a34a; background-color: #f0fdf4; }
-    .l6-answer-pill.incorrect { border-color: #dc2626; background-color: #fef2f2; animation: shake 0.38s ease-in-out; }
+    /* Level 4.3 Torch-Light Styles */
+    .torch-item {
+      position: relative;
+      min-height: 62px;
+      padding-right: 4px;
+    }
+    .torch-handle-box {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      border: 2.5px solid #1e293b;
+      border-right: none;
+      border-radius: 12px 0 0 12px;
+      padding: 6px 10px 6px 14px;
+      min-width: 128px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.85), 0 3px 6px rgba(15,23,42,0.14);
+    }
+    .torch-switch-dot {
+      width: 8px;
+      height: 14px;
+      border-radius: 4px;
+      background: #ef4444;
+      border: 1.5px solid #7f1d1d;
+      flex-shrink: 0;
+    }
+    .torch-body-label {
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+    .torch-head-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 170px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .torch-head-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .torch-head-fill {
+      fill: #fef08a;
+      transition: fill 0.2s ease;
+    }
+    .torch-head-rim {
+      fill: none;
+      stroke: #eab308;
+      stroke-width: 3;
+      opacity: 0.85;
+      transition: stroke 0.2s ease;
+    }
+    .torch-head-wrap.correct .torch-head-fill {
+      fill: #bbf7d0;
+    }
+    .torch-head-wrap.correct .torch-head-rim {
+      stroke: #16a34a;
+    }
+    .torch-head-wrap.incorrect .torch-head-fill {
+      fill: #fecaca;
+    }
+    .torch-head-wrap.incorrect .torch-head-rim {
+      stroke: #dc2626;
+    }
+    .torch-head-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding-left: 14px;
+    }
 
-    /* Level 7 Vegetable Fractional Form Table */
-    .l7-table { width: 100%; border-collapse: separate; border-spacing: 0; background: #ffffff; border: 2px solid #f472b6; border-radius: 10px; overflow: hidden; }
-    .l7-table th { background: #f9a8d4; color: #0f172a; font-weight: 800; font-size: 0.85rem; border-bottom: 2px solid #ec4899; border-right: 1.5px solid #f472b6; padding: 6px 8px; text-align: center; }
-    .l7-table th:last-child { border-right: none; }
-    .l7-table td { border-bottom: 1.5px solid #cbd5e1; border-right: 1.5px solid #cbd5e1; padding: 6px 8px; text-align: center; vertical-align: middle; }
-    .l7-table td:last-child { border-right: none; }
-    .l7-table tr:last-child td { border-bottom: none; }
-    .l7-ans-cell.correct { background-color: #f0fdf4 !important; box-shadow: inset 0 0 0 2px #16a34a; }
-    .l7-ans-cell.incorrect { background-color: #fef2f2 !important; box-shadow: inset 0 0 0 2px #dc2626; animation: shake 0.38s ease-in-out; }
+    /* Level 4.4 Table Styles */
+    .l4-story-box {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      color: #451a03;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .l4-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .l4-table th {
+      background: #fef3c7;
+      color: #78350f;
+      font-weight: 800;
+      border-bottom: 2px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .l4-table td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 6px 8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .l4-table tr:last-child td {
+      border-bottom: none;
+    }
+    .l4-cell-status.correct {
+      background-color: #dcfce7 !important;
+    }
+    .l4-cell-status.incorrect {
+      background-color: #fee2e2 !important;
+    }
 
-    /* Level 8 Choose the Correct Answer Cards */
-    .l8-q-card { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; }
-    .l8-q-card.correct { border-color: #16a34a; background-color: #f0fdf4; }
-    .l8-q-card.incorrect { border-color: #dc2626; background-color: #fef2f2; animation: shake 0.38s ease-in-out; }
-    .l8-opt-btn { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; padding: 6px 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; }
-    .l8-opt-btn.selected { border-color: #c026d3; background: #fae8ff; box-shadow: 0 0 0 3px rgba(192, 38, 211, 0.22); }
-    .l8-opt-btn.correct { border-color: #16a34a !important; background: #dcfce7 !important; }
-    .l8-opt-btn.incorrect { border-color: #dc2626 !important; background: #fee2e2 !important; }
+    /* Level 4.5 Match the Following Styles */
+    .l5-node {
+      border: 2.5px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 12px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .l5-node:hover {
+      border-color: #38bdf8;
+      transform: translateY(-1px);
+    }
+    .l5-node.selected {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+    .l5-node.matched-left {
+      border-color: #ec4899;
+      background: #fdf2f8;
+    }
+    .l5-node.matched-mid {
+      border-color: #0ea5e9;
+      background: #f0f9ff;
+    }
+    .l5-node.matched-right {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+    .l5-node.correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+    }
+    .l5-node.incorrect {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+    }
+    .l5-veg-pill {
+      background: #fef9c3;
+      border: 2px solid #eab308;
+      border-radius: 999px;
+    }
+    .l5-gram-pill {
+      background: #fce7f3;
+      border: 2px solid #f472b6;
+      border-radius: 999px;
+    }
+    .l5-weight-box {
+      background: #f8fafc;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+    }
 
-    /* Numeric inputs */
-    .frac-input, .km-m-input { font-family: 'Inter', sans-serif; font-weight: 800; text-align: center; border: 2px solid #cbd5e1; border-radius: 6px; background-color: #f8fafc; color: #ec4899; outline: none; user-select: text; -webkit-user-select: text; }
-    .frac-input:focus, .km-m-input:focus { border-color: #ec4899; background-color: #ffffff; box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18); }
+    /* Level 4.6 Basket & Standard Weights Styles */
+    .l6-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .l6-table td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 6px 8px;
+      vertical-align: middle;
+      text-align: center;
+    }
+    .l6-table tr:last-child td {
+      border-bottom: none;
+    }
+    .l6-weight-checkbox {
+      width: 20px;
+      height: 20px;
+      accent-color: #16a34a;
+      cursor: pointer;
+      border-radius: 4px;
+      border: 2px solid #475569;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      font-weight: 900;
+      font-size: 13px;
+      color: #ffffff;
+    }
+    .l6-weight-checkbox.checked {
+      background: #16a34a;
+      border-color: #15803d;
+    }
+    .l6-answer-pill {
+      background: #f0fdf4;
+      border: 2px solid #22c55e;
+      border-radius: 12px;
+      padding: 4px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+    .l6-answer-pill.correct {
+      background: #dcfce7 !important;
+      border-color: #16a34a !important;
+    }
+    .l6-answer-pill.incorrect {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+    }
 
-    /* Option bank & tiles */
-    .option-bank { background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%); border: 2px solid #fb923c; border-radius: 14px; box-shadow: inset 0 2px 8px rgba(251, 146, 60, 0.18); }
-    .fraction-tile { background: #ffffff; border: 2px solid #60a5fa; border-radius: 10px; box-shadow: 0 3px 6px rgba(37, 99, 235, 0.12); cursor: grab; transition: transform 0.15s ease, border-color 0.15s ease; }
-    .fraction-tile.distractor-tile { border-color: #f59e0b; background: #fffbeb; }
-    .fraction-tile.selected { border-color: #2563eb; background-color: #eff6ff; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3); transform: scale(1.04); }
-    .fraction-tile.used { opacity: 0.35; border-style: dashed; }
+    /* Level 4.7 Fractional Vegetable Weights Styles */
+    .l7-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .l7-table th {
+      background: #ffedd5;
+      color: #9a3412;
+      font-weight: 800;
+      border-bottom: 2px solid #fdba74;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .l7-table td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 6px 8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .l7-table tr:last-child td {
+      border-bottom: none;
+    }
+    .l7-ans-cell.correct {
+      background-color: #dcfce7 !important;
+    }
+    .l7-ans-cell.incorrect {
+      background-color: #fee2e2 !important;
+    }
 
-    /* Stacked fraction formatting */
-    .frac { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; font-family: 'Inter', sans-serif; font-weight: 700; }
-    .frac-num { padding: 0 4px 2px 4px; border-bottom: 2px solid #1e293b; }
-    .frac-den { padding: 2px 4px 0 4px; }
+    /* Level 4.8 MCQ Styles */
+    .l8-q-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 10px;
+      transition: all 0.15s ease;
+    }
+    .l8-q-card.correct {
+      border-color: #16a34a !important;
+      background: #f0fdf4 !important;
+    }
+    .l8-q-card.incorrect {
+      border-color: #dc2626 !important;
+      background: #fef2f2 !important;
+    }
+    .l8-opt-btn {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 9px;
+      padding: 5px 8px;
+      text-align: left;
+      transition: all 0.14s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .l8-opt-btn:hover {
+      border-color: #6366f1;
+      background: #eef2ff;
+    }
+    .l8-opt-btn.selected {
+      border-color: #4f46e5;
+      background: #e0e7ff;
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.25);
+    }
 
-    /* Top Audio Control Table */
-    .audio-ctrl-table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; overflow: hidden; font-size: 11px; }
-    .audio-ctrl-table th, .audio-ctrl-table td { border: 1px solid #e2e8f0; padding: 3px 6px; text-align: center; white-space: nowrap; }
-    .audio-ctrl-table th { background: #f1f5f9; color: #0f172a; font-weight: 800; }
-    .tts-btn, .stt-btn, .rec-tts-btn { display: inline-flex; align-items: center; justify-content: center; gap: 3px; border-radius: 6px; padding: 2px 7px; font-size: 11px; font-weight: 800; cursor: pointer; }
-    .tts-btn { background: #e0f2fe; color: #0369a1; border: 1px solid #38bdf8; }
-    .stt-btn { background: #eef2ff; color: #3730a3; border: 1px solid #818cf8; }
-    .stt-btn.listening { background: #4f46e5; color: #ffffff; }
-    .rec-tts-btn { background: #fff1f2; color: #be123c; border: 1px solid #fb7185; }
-    .rec-tts-btn.recording { background: #e11d48; color: #ffffff; animation: pulseRec 1s infinite; }
-    .rec-tts-btn.saved { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+    /* Pre-Game Trial Status Modal Table */
+    .pre-trial-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.7rem;
+    }
+    .pre-trial-table th,
+    .pre-trial-table td {
+      border: 1px solid #cbd5e1;
+      padding: 3px 5px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .pre-trial-table th {
+      background: #0f172a;
+      color: #f8fafc;
+      font-weight: 800;
+    }
+    .pre-trial-label-col {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 800;
+      text-align: left !important;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+    }
 
-    /* Pre-game Trial Status Table */
-    .pre-trial-table { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
-    .pre-trial-table th, .pre-trial-table td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: center; white-space: nowrap; }
-    .pre-trial-table th { background: #e2e8f0; color: #0f172a; font-weight: 800; }
-    .pre-trial-label-col { background: #f1f5f9; color: #0f172a; font-weight: 800; text-align: left !important; position: sticky; left: 0; z-index: 5; }
-
-    @keyframes pulseRec { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
-    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
-    @keyframes popIn { 0% { transform: scale(0.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-    .animate-pop { animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
   </style>
 </head>
-<body class="flex flex-col items-center justify-center p-1.5 sm:p-2.5">
+<body class="p-1.5 sm:p-2.5">
+  <div id="fullGameCaptureRoot" class="rounded-2xl">
+    <div id="gameZoomStage">
 
-  <!-- Pre-Game Trial Status Modal (Shown Before Game Page Load) -->
-  <div id="preGameTrialStatusModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-3 z-50">
-    <div class="bg-white rounded-2xl max-w-5xl w-full p-4 sm:p-5 shadow-2xl border-2 border-sky-400 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-sky-700">Trial Status Before Game Load (DDMMMYY • HH:MM:SS • hh:mm:ss)</span>
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">
-            Student Code: <span id="preModalShortCode" class="font-mono text-indigo-700">5B15</span> • Game: <span id="preModalGameCode" class="font-mono text-emerald-700">T2_NovW3_M514a</span>
-          </h2>
+      <!-- Pre-Game Trial Status Modal (Shown Before Game Page Load) -->
+      <div id="preGameTrialStatusModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-5xl w-full p-4 sm:p-5 shadow-2xl border-2 border-sky-500 animate-pop max-h-[92vh] flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5 mb-3">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-xs font-extrabold">PRE-GAME TRIAL STATUS</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">
+                Student Code: <span id="preModalShortCode" class="font-mono text-indigo-700">5B15</span> • Game: <span id="preModalGameCode" class="font-mono text-emerald-700">T2_NovW3_M514a</span>
+              </h2>
+            </div>
+            <button
+              type="button"
+              onclick="dismissPreGameTrialStatus()"
+              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow cursor-pointer"
+            >
+              Start Game &amp; Fullscreen ▶
+            </button>
+          </div>
+
+          <p class="text-xs text-slate-600 font-semibold mb-2">
+            Trial submission history from <span class="font-mono font-bold">L1-T1</span> to <span class="font-mono font-bold">L8-T3</span> and <span class="font-mono font-bold">upto L8-T3</span> (Date in <span class="font-mono">DDMMMYY</span>, Time in <span class="font-mono">HH:MM:SS</span>, Used Time in <span class="font-mono">hh:mm:ss</span>):
+          </p>
+
+          <div class="overflow-auto flex-1 rounded-xl border border-slate-300 mb-3">
+            <table class="pre-trial-table">
+              <thead id="preGameStatusModalHead"></thead>
+              <tbody id="preGameStatusModalBody"></tbody>
+            </table>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <a href="index.html" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs sm:text-sm">
+              ← Back to Home
+            </a>
+            <button
+              type="button"
+              onclick="dismissPreGameTrialStatus()"
+              class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow cursor-pointer"
+            >
+              Continue to Game ▶
+            </button>
+          </div>
         </div>
-        <div class="flex items-center gap-2">
-          <a href="index.html" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-extrabold">
+      </div>
+
+      <!-- Top Compact Navigation & Trial Bar -->
+      <div class="max-w-6xl mx-auto mb-1.5 flex flex-wrap items-center justify-between gap-1.5 bg-slate-900 text-white px-2.5 py-1.5 rounded-xl shadow">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <a href="index.html" class="text-xs bg-slate-800 hover:bg-slate-700 px-2 py-0.5 rounded-lg font-bold text-sky-300 transition">
             ← Home
           </a>
-          <button type="button" onclick="dismissPreGameTrialStatus()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow cursor-pointer">
-            Start Game ▶
+          <button
+            type="button"
+            onclick="openPreGameTrialStatus()"
+            class="text-xs bg-amber-400 hover:bg-amber-300 text-slate-950 px-2 py-0.5 rounded-lg font-extrabold transition cursor-pointer"
+          >
+            📋 Trial Status
           </button>
-        </div>
-      </div>
+          <span id="studentInfoBadge" class="text-xs font-bold text-amber-300 bg-slate-800 px-2 py-0.5 rounded-lg"></span>
+          <span id="levelDisplay" class="text-xs font-extrabold text-emerald-300 bg-slate-800 px-2 py-0.5 rounded-lg">Level1-M05-4.1</span>
+          <span id="trialBadge" class="text-xs font-extrabold text-sky-300 bg-slate-800 px-2 py-0.5 rounded-lg">Trial 1/3</span>
 
-      <div class="overflow-x-auto max-h-[60vh] rounded-lg border border-slate-300">
-        <table class="pre-trial-table">
-          <thead id="preGameStatusModalHead"></thead>
-          <tbody id="preGameStatusModalBody">
-            <tr><td class="p-4 text-slate-500 font-bold">Loading Trial Status...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+          <div class="inline-flex rounded-lg overflow-hidden border border-slate-600 text-[11px] font-extrabold">
+            <button type="button" id="langEnBtn" onclick="setMedium('EN')" class="bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer">EN</button>
+            <button type="button" id="langTaBtn" onclick="setMedium('TA')" class="bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer">தமிழ்</button>
+          </div>
 
-  <!-- Main LMS Game Container (Captured in Full-Screen Screenshot on Trial Submission) -->
-  <div id="fullGameCaptureRoot" class="w-full max-w-5xl bg-white rounded-2xl shadow-xl border border-sky-200 overflow-hidden">
-
-    <!-- Top LMS Meta Bar (Includes Fullscreen Toggle & Zoom Buttons) -->
-    <div class="bg-slate-800 text-white px-2.5 py-1 flex flex-wrap items-center justify-between gap-1.5 text-xs">
-      <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-        <a href="index.html" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-2 py-0.5 rounded-md border border-slate-500 transition">
-          ← Home
-        </a>
-        <span class="bg-sky-500 text-white font-bold px-2 py-0.5 rounded-md tracking-wide" id="gameCodeBadge">T2_NovW3_M514a</span>
-        <span class="text-slate-300 font-semibold truncate" id="studentInfoBadge">5B15 • Student</span>
-      </div>
-      <div class="flex flex-wrap items-center justify-end gap-1 sm:gap-1.5">
-        <button type="button" onclick="openPreGameTrialStatus()" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-2 py-0.5 rounded-md cursor-pointer">
-          Trial Status
-        </button>
-        <!-- Zoom Controls -->
-        <div class="inline-flex items-center rounded-md overflow-hidden border border-slate-500 bg-slate-700 font-extrabold">
-          <button type="button" onclick="adjustGameZoom(-0.1)" title="Zoom Out" class="px-1.5 py-0.5 hover:bg-slate-600 text-amber-200 cursor-pointer">A-</button>
-          <button type="button" onclick="resetGameZoom()" id="zoomLevelLabel" title="Reset Zoom" class="px-1.5 py-0.5 hover:bg-slate-600 text-white font-mono cursor-pointer">100%</button>
-          <button type="button" onclick="adjustGameZoom(0.1)" title="Zoom In" class="px-1.5 py-0.5 hover:bg-slate-600 text-amber-200 cursor-pointer">A+</button>
-        </div>
-        <!-- Fullscreen Toggle Button -->
-        <button type="button" onclick="toggleGameFullscreen()" title="Toggle Full Screen" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-2 py-0.5 rounded-md cursor-pointer">
-          ⛶ Full
-        </button>
-        <div class="inline-flex rounded-md overflow-hidden border border-slate-500 font-extrabold">
-          <button type="button" id="langEnBtn" onclick="setMedium('EN')" class="bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer">EN</button>
-          <button type="button" id="langTaBtn" onclick="setMedium('TA')" class="bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer">தமிழ்</button>
-        </div>
-        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-sky-300 font-mono font-bold" id="timerDisplay">00:00:00</span>
-        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-amber-300 font-bold" id="levelDisplay">Level1-M05-4.1</span>
-        <span class="bg-indigo-700 px-2 py-0.5 rounded-md text-indigo-100 font-bold border border-indigo-500" id="trialBadge">Trial 1/3</span>
-        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-emerald-300 font-bold" id="scoreCounter">Score: 0/36</span>
-        <button
-          type="button"
-          id="adminSkipBtn"
-          onclick="openSkipLevelModal()"
-          aria-label="Advance"
-          class="opacity-45 hover:opacity-100 focus:opacity-100 bg-slate-700/80 text-slate-300 hover:text-white border border-slate-500/50 font-extrabold px-2 py-0.5 rounded transition cursor-pointer select-none"
-        >→</button>
-      </div>
-    </div>
-
-    <!-- Level Title Header Bar (Bigger Title on Left + Scrolling Yellow How-To-Play Box on Right; 1 Row Saved) -->
-    <header id="textbookHeader" class="textbook-header-l1 px-3 py-1.5 sm:px-4 sm:py-2 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <div class="badge-l1 px-2.5 py-0.5 text-sm sm:text-lg tracking-tight shrink-0" id="badgeActivityCode">
-          4.1
-        </div>
-        <h1 id="mainQuestionTitle" class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight truncate">
-          Write the length of the ribbon in metres.
-        </h1>
-      </div>
-
-      <div class="how-to-scroll-box" title="How to Play Instructions">
-        <div id="howToPlayScrollingText" class="how-to-scroll-track">
-          How to Play: Drag or tap an answer card (including distractors!) into the pink box, choose unit (m.), score 100% to submit!
-        </div>
-      </div>
-
-      <span id="conversionHintBadge" class="hidden xl:inline-block text-xs font-semibold text-sky-900 bg-white/80 px-2.5 py-0.5 rounded-full border border-sky-300 shrink-0">
-        100 c.m. = 1 m.
-      </span>
-    </header>
-
-    <!-- Simple Table Above Questions for TTS, STT, and Record Buttons -->
-    <div class="bg-slate-50 border-b border-slate-200 px-2.5 py-1.5">
-      <div class="overflow-x-auto">
-        <table class="audio-ctrl-table">
-          <thead>
-            <tr>
-              <th>Item</th>
-              <th>TTS (Listen)</th>
-              <th>STT (Speak Check)</th>
-              <th>Record (Save Audio)</th>
-              <th>Status / Spoken Text</th>
-            </tr>
-          </thead>
-          <tbody id="topAudioControlTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Game Workspace -->
-    <main id="gameMain" class="p-2 sm:p-3 bg-white">
-      <div id="gameZoomStage" class="game-zoom-stage">
-        <!-- Horizontal Virtual Ruler with Scroll Slider & Pointer (Top for Length levels 4.1 - 4.4) -->
-        <div id="virtualRulerContainer" class="mb-2"></div>
-
-        <div id="workspaceFrame" class="border-2 border-slate-200 rounded-xl p-2 sm:p-3 bg-slate-50/40 shadow-inner">
-          <div id="workspaceGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
-
-            <!-- Left & Center Section -->
-            <div id="rowsContainer" class="lg:col-span-8 flex flex-col justify-between gap-2 sm:gap-2.5"></div>
-
-            <!-- Right Section: Peach Option Bank with Distractors (Level 1) -->
-            <div id="optionBankWrapper" class="lg:col-span-4 flex flex-col">
-              <div class="option-bank p-2.5 flex-1 flex flex-col justify-center">
-                <div class="text-center text-xs font-bold text-orange-900/80 uppercase tracking-wider mb-1.5">
-                  Answer Cards (With Distractors)
-                </div>
-                <div id="optionsContainer" class="grid grid-cols-2 gap-2 place-items-center"></div>
-              </div>
-            </div>
-
+          <div class="inline-flex items-center gap-1 bg-slate-800 border border-slate-700 rounded-lg px-1.5 py-0.5 text-[11px] font-extrabold">
+            <button type="button" onclick="adjustGameZoom(-0.1)" title="Zoom Out" class="px-1.5 py-0.2 rounded bg-slate-700 hover:bg-slate-600 text-white cursor-pointer">A-</button>
+            <span id="zoomLevelLabel" class="font-mono text-amber-300 px-1">100%</span>
+            <button type="button" onclick="adjustGameZoom(0.1)" title="Zoom In" class="px-1.5 py-0.2 rounded bg-slate-700 hover:bg-slate-600 text-white cursor-pointer">A+</button>
+            <button type="button" onclick="resetGameZoom()" title="Reset Zoom" class="px-1 py-0.2 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 cursor-pointer">1:1</button>
+            <button type="button" onclick="toggleGameFullscreen()" title="Fullscreen" class="px-1.5 py-0.2 rounded bg-sky-700 hover:bg-sky-600 text-white cursor-pointer">⛶</button>
           </div>
         </div>
 
-        <!-- Feedback Banner -->
-        <div id="feedbackBanner" class="mt-2 hidden rounded-xl px-3 py-1.5 text-center font-bold text-xs sm:text-sm transition-all"></div>
-
-        <!-- Action Buttons Bar -->
-        <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
           <button
-            id="checkBtn"
-            onclick="checkAnswers()"
-            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-1.5 cursor-pointer"
-          >
-            <span>✓ Submit (Requires 100%)</span>
-          </button>
-
-          <button
-            id="clearBtn"
-            onclick="clearCurrentSlots()"
-            class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-1.5 cursor-pointer"
-          >
-            <span>✕ Clear</span>
-          </button>
-
-          <button
+            type="button"
             id="trial2Btn"
             onclick="startTrial(2, true)"
-            class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-md transition cursor-pointer"
+            class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
           >
-            <span>Trial 2</span>
+            Trial 2
           </button>
-
           <button
+            type="button"
             id="trial3Btn"
             onclick="startTrial(3, true)"
-            class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-md transition cursor-pointer"
+            class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-purple-500 hover:bg-purple-400 text-white disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
           >
-            <span>Trial 3</span>
+            Trial 3
+          </button>
+          <span id="timerDisplay" class="text-xs font-mono font-bold bg-slate-800 px-2 py-0.5 rounded-lg text-cyan-300">00:00:00</span>
+          <span id="scoreCounter" class="text-xs font-extrabold bg-emerald-600 text-white px-2.5 py-0.5 rounded-lg">Score: 0/36</span>
+          <button
+            type="button"
+            id="skipLevelLockBtn"
+            onclick="openSkipLevelModal()"
+            title="Skip Level (Password Required)"
+            aria-label="Skip Level"
+            class="w-6 h-6 rounded-md flex items-center justify-center text-slate-500 hover:text-slate-200 hover:bg-slate-800/70 opacity-35 hover:opacity-90 transition cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+            </svg>
           </button>
         </div>
       </div>
-    </main>
+
+      <!-- Main Activity Sheet Card -->
+      <div class="max-w-6xl mx-auto bg-white/95 rounded-2xl shadow-xl border-2 border-sky-200 overflow-hidden">
+        <!-- Level Title Header with Yellow Scrolling How-to-Play Box Beside Main Title -->
+        <div id="textbookHeader" class="textbook-header-l1 px-3 py-1.5 sm:px-4 sm:py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap flex-1 min-w-0">
+            <span id="badgeActivityCode" class="badge-4-1 px-2.5 py-0.5 text-sm sm:text-lg tracking-tight shrink-0">4.1</span>
+            <h1 id="mainQuestionTitle" class="text-sm sm:text-lg font-bold text-white drop-shadow-sm">
+              Write the length of the ribbon in metres.
+            </h1>
+            <div id="howToPlayMarquee" class="how-to-play-marquee" title="How to Play">
+              <div id="howToPlayScrollingText" class="how-to-play-track">
+                How to Play: Drag or tap an answer card into the pink box, choose unit (m.), and get 100% to auto-advance.
+              </div>
+            </div>
+          </div>
+          <span id="conversionHintBadge" class="text-[11px] sm:text-xs font-extrabold bg-white/90 text-slate-800 px-2.5 py-0.5 rounded-full shadow-sm shrink-0">
+            100 c.m. = 1 m. | 1000 m. = 1 k.m.
+          </span>
+        </div>
+
+        <!-- Top Table: TTS, STT & Separate Record Button per Item -->
+        <div class="px-2.5 pt-1.5 pb-1 bg-slate-50 border-b border-slate-200">
+          <div class="overflow-x-auto">
+            <table class="audio-ctrl-table">
+              <thead>
+                <tr>
+                  <th class="text-left w-36">Item</th>
+                  <th class="w-16">Listen</th>
+                  <th class="w-16">Speak (STT)</th>
+                  <th class="w-20">Record</th>
+                  <th class="text-left">Voice / STT Status</th>
+                </tr>
+              </thead>
+              <tbody id="topAudioControlTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Playable Area -->
+        <div class="p-2.5 sm:p-3.5">
+          <!-- Collapsible Virtual Horizontal Scrollable Ruler (Starts collapsed, toggleable, auto-collapses on 100%) -->
+          <div class="mb-1.5 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              id="toggleRulerBtn"
+              onclick="toggleVirtualRulerCollapse()"
+              class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 transition cursor-pointer"
+            >
+              📏 Show Ruler
+            </button>
+            <span id="rulerAutoCollapseNote" class="text-[11px] font-bold text-slate-500"></span>
+          </div>
+          <div id="virtualRulerContainer" class="hidden"></div>
+
+          <div id="playGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+            <!-- Left / Main Question Rows -->
+            <div id="rowsContainer" class="lg:col-span-8 flex flex-col justify-between gap-2"></div>
+
+            <!-- Right Option Bank (Used in Level 4.1) -->
+            <div id="optionBankWrapper" class="lg:col-span-4 bg-sky-50/90 border-2 border-sky-200 rounded-2xl p-2.5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-sky-800">
+                    Answer Cards (Options)
+                  </span>
+                  <span class="text-[11px] font-bold text-slate-500">Drag or Tap</span>
+                </div>
+                <div id="optionsContainer" class="grid grid-cols-2 gap-2"></div>
+              </div>
+              <div class="mt-2 pt-1.5 border-t border-sky-200 text-[11px] text-slate-600 font-semibold leading-snug">
+                Tip: Tap a card then tap a pink slot (or drag it), pick the unit, and score 100% to move to the next trial automatically.
+              </div>
+            </div>
+          </div>
+
+          <!-- Feedback Banner -->
+          <div id="feedbackBanner" class="hidden mt-2 rounded-xl px-3 py-1.5 text-center font-bold text-xs sm:text-sm"></div>
+
+          <!-- Action Buttons -->
+          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+            <button
+              type="button"
+              onclick="clearCurrentSlots()"
+              class="px-3.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+            >
+              ↺ Clear
+            </button>
+            <button
+              type="button"
+              id="checkBtn"
+              onclick="checkAnswers()"
+              class="px-6 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition cursor-pointer"
+            >
+              ✓ Check &amp; Auto-Advance
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
   </div>
 
 
 
-<!-- Skip Level Password Modal -->
+
+
+  <!-- Skip Level Password Modal -->
   <div id="skipLevelModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl border-2 border-indigo-300 animate-pop">
       <div class="w-14 h-14 mx-auto bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center mb-3 shadow-inner">
@@ -650,30 +1071,7 @@
     </div>
   </div>
 
-  <!-- Trial / Level Completion Modal -->
-  <div id="winModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border-4 border-emerald-400 animate-pop">
-      <div class="w-16 h-16 mx-auto bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-3 shadow-inner">
-        <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-        </svg>
-      </div>
-      <h2 id="modalTitle" class="text-2xl font-extrabold text-slate-900 mb-1">100% Trial Complete!</h2>
-      <p id="modalBodyText" class="text-slate-600 text-sm mb-3">
-        Great job! Your 100% trial score and full-screen screenshot have been saved to Google Drive.
-      </p>
-      <div id="modalStatsSummary" class="bg-slate-100 rounded-xl p-3 mb-4 text-xs sm:text-sm font-bold text-slate-800 space-y-1"></div>
-      <button
-        id="modalNextBtn"
-        onclick="handleModalNext()"
-        class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-lg transition cursor-pointer"
-      >
-        Start Trial 2
-      </button>
-    </div>
-  </div>
-
-  <!-- Game Completion Modal (All 8 Levels Done) -->
+  <!-- Final All-8-Levels Completion Banner (Only shown after L8-T3 completes with 100%) -->
   <div id="allCompleteModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 text-center shadow-2xl border-4 border-amber-400 animate-pop">
       <div class="w-16 h-16 mx-auto bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mb-3 shadow-inner text-3xl">
@@ -681,7 +1079,7 @@
       </div>
       <h2 class="text-2xl font-extrabold text-slate-900 mb-1">All 8 Levels Completed!</h2>
       <p class="text-slate-600 text-sm mb-3">
-        Congratulations! You completed Measurements 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, and 4.8 with 100% on every trial.
+        Congratulations! You completed Measurements 4.1 through 4.8 with 100% on every trial.
       </p>
       <div id="finalStatsBox" class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4 text-xs sm:text-sm font-bold text-slate-800 space-y-1"></div>
       <div class="flex flex-wrap gap-2 justify-center">
@@ -705,7 +1103,7 @@
     /* =====================================================================
        0. GOOGLE APPS SCRIPT & AUDIO DRIVE INTEGRATION CONFIG
        ===================================================================== */
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbztNIaU8GgTuxpmg29ZMHRZD_GgtNStDOiuk2V9-BmkGFhpUMM5Exup0buIVB7UxFsTIg/exec";
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwo0wnLfG8Ri2Gce8yyUhjeNuiZ2SFVFp6xq6IWIH3T1FAlykaaLNT_MNbifaWKvKI89w/exec";
     const AUDIO_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -757,7 +1155,7 @@
         if (req) req.call(root).catch(() => {});
       } else {
         const exit = document.exitFullscreen || document.webkitExitFullscreen;
-        if (exit) exit.call(document).catch(() => {});
+        if (exit) exit.call(root).catch(() => {});
       }
     }
 
@@ -767,20 +1165,31 @@
     const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
     function formatShortDateDDMMMYY(dateInput) {
+      if (typeof dateInput === "string") {
+        const clean = dateInput.replace(/^'/, "").trim();
+        if (/^\d{2}[A-Z]{3}\d{2}$/i.test(clean)) return clean.toUpperCase();
+      }
       const d = (dateInput instanceof Date && !isNaN(dateInput.getTime())) ? dateInput : new Date(dateInput);
-      if (isNaN(d.getTime())) return String(dateInput || "");
+      if (isNaN(d.getTime())) return String(dateInput || "").replace(/^'/, "").trim().toUpperCase();
       const dd = String(d.getDate()).padStart(2, "0");
       const mmm = MONTHS_SHORT[d.getMonth()] || "JAN";
       const yy = String(d.getFullYear()).slice(-2);
       return `${dd}${mmm}${yy}`;
     }
 
-    function normalizeDateToDDMMMYY(raw) {
+    function formatHMSOnly(raw) {
       if (!raw) return "";
-      const s = String(raw).trim();
-      if (/^\d{2}[A-Z]{3}\d{2}$/i.test(s)) return s.toUpperCase();
-      const parsed = new Date(s);
-      if (!isNaN(parsed.getTime())) return formatShortDateDDMMMYY(parsed);
+      if (raw instanceof Date && !isNaN(raw.getTime())) {
+        const hh = String(raw.getHours()).padStart(2, "0");
+        const mm = String(raw.getMinutes()).padStart(2, "0");
+        const ss = String(raw.getSeconds()).padStart(2, "0");
+        return `${hh}:${mm}:${ss}`;
+      }
+      const s = String(raw).replace(/^'/, "").trim();
+      const exact = s.match(/^(\d{1,2}):(\d{2}):(\d{2})$/);
+      if (exact) return `${exact[1].padStart(2, "0")}:${exact[2]}:${exact[3]}`;
+      const match = s.match(/(\d{2}:\d{2}:\d{2})/);
+      if (match) return match[1];
       return s;
     }
 
@@ -845,7 +1254,7 @@
             const hit = arr.find(x => x.subIndex === def.subIdx);
             if (hit && hit[def.field]) rawVal = hit[def.field];
           }
-          const displayVal = def.field === "date" ? normalizeDateToDDMMMYY(rawVal) : rawVal;
+          const displayVal = def.field === "date" ? formatShortDateDDMMMYY(rawVal) : formatHMSOnly(rawVal);
           return `<td class="font-mono ${isUpto ? 'font-bold text-indigo-700' : 'text-emerald-700'}">${displayVal}</td>`;
         }).join("");
         return `<tr><td class="pre-trial-label-col">${def.label}</td>${tds}</tr>`;
@@ -1168,39 +1577,39 @@
     const I18N = {
       EN: {
         q1: "Write the length of the ribbon in metres.",
-        how1: (t) => `How to Play (Trial ${t}/3): Drag or tap an answer card (watch out for distractors!) into the pink box, choose unit (m.), and get 100% to submit.`,
+        how1: (t) => `How to Play (Trial ${t}/3): Drag or tap an answer card into the pink box, choose unit (m.), and get 100% to auto-advance.`,
         q2: "Observe the map and write the distances between the places in kilometres and metres.",
-        how2: (t) => `How to Play (Trial ${t}/3): Read each route fraction above and fill k.m. and m. below. Score 100% to submit.`,
+        how2: (t) => `How to Play (Trial ${t}/3): Read each route fraction above and fill k.m. and m. below. Score 100% to auto-advance.`,
         q3: "Write in fractional form.",
-        how3: (t) => `How to Play (Trial ${t}/3): Fill whole, numerator, denominator, and unit (m. or k.m.). Score 100% to submit.`,
+        how3: (t) => `How to Play (Trial ${t}/3): Fill whole, numerator, denominator, and unit (m. or k.m.). Score 100% to auto-advance.`,
         q4: "Convert into metres and fill in the boxes.",
-        how4: (t) => `How to Play (Trial ${t}/3): Read the story, convert each distance to metres, pick unit (m.), and get 100% to submit.`,
+        how4: (t) => `How to Play (Trial ${t}/3): Read the story, convert each distance to metres, pick unit (m.), and get 100% to auto-advance.`,
         q5: "Match the following.",
-        how5: (t) => `How to Play (Trial ${t}/3): Tap vegetable → grams → weight stone in order. Score 100% to submit.`,
+        how5: (t) => `How to Play (Trial ${t}/3): Tap vegetable → grams → weight stone in order. Score 100% to auto-advance.`,
         q6: "Find the total weight in the basket and tick (✓) the equivalent standard weights.",
-        how6: (t) => `How to Play (Trial ${t}/3): Tick (✓) matching weight stones and fill k.g. & g. Score 100% to submit.`,
+        how6: (t) => `How to Play (Trial ${t}/3): Tick (✓) matching weight stones and fill k.g. & g. Score 100% to auto-advance.`,
         q7: "Write the weight of the vegetables in fractional form.",
-        how7: (t) => `How to Play (Trial ${t}/3): Enter whole, numerator, and denominator in k.g. Score 100% to submit.`,
+        how7: (t) => `How to Play (Trial ${t}/3): Enter whole, numerator, and denominator in k.g. Score 100% to auto-advance.`,
         q8: "Choose the correct answer.",
-        how8: (t) => `How to Play (Trial ${t}/3): Choose the best option (a, b, c, or d) for each question. Score 100% to submit.`
+        how8: (t) => `How to Play (Trial ${t}/3): Choose the best option (a, b, c, or d) for each question. Score 100% to auto-advance.`
       },
       TA: {
         q1: "நாடாவின் நீளத்தை மீட்டரில் எழுதுக.",
-        how1: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): விடை அட்டையை இழுத்து அல்லது தொட்டுப் பெட்டியில் வைத்து அலகு (மீ.) தேர்ந்தெடுக்கவும். 100% மதிப்பெண் அவசியம்.`,
+        how1: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): விடை அட்டையை இழுத்து அல்லது தொட்டுப் பெட்டியில் வைத்து அலகு (மீ.) தேர்ந்தெடுக்கவும். 100% மதிப்பெண்ணில் தானாக அடுத்த முயற்சிக்குச் செல்லும்.`,
         q2: "வரைபடத்தை உற்றுநோக்கி இடங்களுக்கு இடையேயுள்ள தொலைவை கிலோமீட்டர் மற்றும் மீட்டரில் எழுதுக.",
-        how2: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): வரைபடத் தொலைவைப் பார்த்து கி.மீ. மற்றும் மீ. நிரப்பவும். 100% மதிப்பெண் அவசியம்.`,
+        how2: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): வரைபடத் தொலைவைப் பார்த்து கி.மீ. மற்றும் மீ. நிரப்பவும். 100% மதிப்பெண்ணில் தானாக அடுத்த முயற்சிக்குச் செல்லும்.`,
         q3: "பின்ன வடிவில் எழுதுக.",
-        how3: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): முழு எண், தொகுதி, பகுதி, அலகு நிரப்பவும். 100% மதிப்பெண் அவசியம்.`,
+        how3: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): முழு எண், தொகுதி, பகுதி, அலகு நிரப்பவும். 100% மதிப்பெண்ணில் தானாக அடுத்த முயற்சிக்குச் செல்லும்.`,
         q4: "மீட்டராக மாற்றிப் பெட்டிகளில் நிரப்புக.",
-        how4: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): கதையைப் படித்து மீட்டரில் மாற்றி அலகு (மீ.) தேர்ந்தெடுக்கவும். 100% அவசியம்.`,
+        how4: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): கதையைப் படித்து மீட்டரில் மாற்றி அலகு (மீ.) தேர்ந்தெடுக்கவும். 100% மதிப்பெண்ணில் தானாக அடுத்த முயற்சிக்குச் செல்லும்.`,
         q5: "பொருத்துக.",
-        how5: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): காய்கறி → கிராம் → எடைக்கல் வரிசையில் தொடவும். 100% அவசியம்.`,
+        how5: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): காய்கறி → கிராம் → எடைக்கல் வரிசையில் தொடவும். 100% மதிப்பெண்ணில் தானாக அடுத்த முயற்சிக்குச் செல்லும்.`,
         q6: "கூடையில் உள்ள மொத்த எடையைக் கண்டறிந்து சமமான எடைக்கற்களைத் தேர்ந்தெடுக்கவும் (✓).",
-        how6: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): எடைக்கற்களை (✓) தேர்ந்தெடுத்து கி.கி. மற்றும் கி. நிரப்பவும். 100% அவசியம்.`,
+        how6: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): எடைக்கற்களை (✓) தேர்ந்தெடுத்து கி.கி. மற்றும் கி. நிரப்பவும். 100% மதிப்பெண்ணில் தானாக அடுத்த முயற்சிக்குச் செல்லும்.`,
         q7: "காய்கறிகளின் எடையைப் பின்ன வடிவில் எழுதுக.",
-        how7: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): பின்ன வடிவில் (கி.கி.) எடைகளை நிரப்பவும். 100% அவசியம்.`,
+        how7: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): பின்ன வடிவில் (கி.கி.) எடைகளை நிரப்பவும். 100% மதிப்பெண்ணில் தானாக அடுத்த முயற்சிக்குச் செல்லும்.`,
         q8: "சரியான விடையைத் தேர்ந்தெடுத்து எழுதுக.",
-        how8: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): ஒவ்வொரு வினாவிற்கும் சரியான விடையைத் தொடவும். 100% அவசியம்.`
+        how8: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): ஒவ்வொரு வினாவிற்கும் சரியான விடையைத் தொடவும். 100% மதிப்பெண்ணில் தானாக அடுத்த முயற்சிக்குச் செல்லும்.`
       }
     };
 
@@ -1229,17 +1638,46 @@
     }
 
     /* =====================================================================
-       2. HORIZONTAL SCROLLABLE VIRTUAL RULER (WITH SLIDER & POINTER)
+       2. COLLAPSIBLE VIRTUAL RULER (COLLAPSED BY DEFAULT & ON 100% SCORE)
        ===================================================================== */
-    function renderVirtualRuler(showRuler) {
+    let isVirtualRulerExpanded = false;
+
+    function syncRulerButtonAndContainer() {
       const container = document.getElementById("virtualRulerContainer");
-      if (!container) return;
-      if (!showRuler) {
-        container.innerHTML = "";
+      const btn = document.getElementById("toggleRulerBtn");
+      const note = document.getElementById("rulerAutoCollapseNote");
+      if (!container || !btn) return;
+
+      const availableForLevel = currentLevel <= 4;
+      btn.classList.toggle("hidden", !availableForLevel);
+      if (note) {
+        note.textContent = availableForLevel ? "Auto-collapses on 100%" : "";
+      }
+
+      if (!availableForLevel || !isVirtualRulerExpanded) {
         container.classList.add("hidden");
+        btn.textContent = "📏 Show Ruler";
         return;
       }
+
       container.classList.remove("hidden");
+      btn.textContent = "📏 Hide Ruler";
+      renderVirtualRulerStrip();
+    }
+
+    function toggleVirtualRulerCollapse() {
+      isVirtualRulerExpanded = !isVirtualRulerExpanded;
+      syncRulerButtonAndContainer();
+    }
+
+    function collapseVirtualRuler() {
+      isVirtualRulerExpanded = false;
+      syncRulerButtonAndContainer();
+    }
+
+    function renderVirtualRulerStrip() {
+      const container = document.getElementById("virtualRulerContainer");
+      if (!container) return;
 
       const maxCm = 100;
       const pxPerCm = 12;
@@ -1703,7 +2141,7 @@
 
       updateHeaderAndBadges();
       renderTopAudioControlTable();
-      renderVirtualRuler(currentLevel <= 4);
+      syncRulerButtonAndContainer();
 
       const rowsContainer = document.getElementById("rowsContainer");
       const optionWrapper = document.getElementById("optionBankWrapper");
@@ -2201,7 +2639,7 @@
     }
 
     /* =====================================================================
-       7. ANSWER EVALUATION (100% SCORE GATE), CLEAR & SCREENSHOT SAVE
+       7. ANSWER EVALUATION (100% GATE), RULER COLLAPSE & AUTO-ADVANCE
        ===================================================================== */
     function clearCurrentSlots() {
       if (currentLevel === 1) { l1Placements = {}; l1Units = {}; l1SelectedCardId = null; }
@@ -2346,6 +2784,35 @@
       return { score, maxScore };
     }
 
+    function advanceAutomaticallyWithoutPopup() {
+      if (currentTrial < TRIALS_PER_LEVEL) {
+        currentTrial++;
+        currentSetIndex = currentTrial - 1;
+        clearCurrentSlots();
+        startLevelTimer();
+      } else if (currentLevel < TOTAL_LEVELS) {
+        currentLevel++;
+        currentTrial = 1;
+        currentSetIndex = 0;
+        clearCurrentSlots();
+        startLevelTimer();
+      } else {
+        const finalBox = document.getElementById("finalStatsBox");
+        if (finalBox) {
+          finalBox.innerHTML = `
+            <div>Student Code: ${LMS_CONTEXT.shortCode}</div>
+            <div>Total Score: ${totalGameScore} / ${totalGameMaxScore} (100%)</div>
+            <div>Total Trials Submitted: ${trialRecords.length}</div>
+          `;
+        }
+        const allModal = document.getElementById("allCompleteModal");
+        if (allModal) {
+          allModal.classList.remove("hidden");
+          allModal.classList.add("flex");
+        }
+      }
+    }
+
     async function checkAnswers() {
       if (isTrialSubmitted) return;
 
@@ -2358,29 +2825,26 @@
         if (fb) {
           fb.classList.remove("hidden");
           fb.className = "mt-2 rounded-xl px-3 py-1.5 text-center font-bold text-xs sm:text-sm bg-rose-100 text-rose-900 border border-rose-300";
-          fb.textContent = `Score is ${score}/${maxScore} (${pct}%). 100% score is required before submitting Trial ${currentTrial}/${TRIALS_PER_LEVEL}! Fix the highlighted items and try again.`;
+          fb.textContent = `Score is ${score}/${maxScore} (${pct}%). 100% score is required to auto-advance from Trial ${currentTrial}/${TRIALS_PER_LEVEL}. Fix the red items and check again.`;
         }
         return;
       }
 
+      /* 100% score achieved: collapse ruler & auto-advance without pop-ups */
+      collapseVirtualRuler();
       isTrialSubmitted = true;
+
       const elapsedSec = getElapsedSeconds();
       const usedTimeStr = formatSecHMS(elapsedSec);
       const now = new Date();
       const submittedDate = formatShortDateDDMMMYY(now);
-      const submittedTime = now.toTimeString().slice(0, 8);
+      const submittedTime = formatHMSOnly(now);
 
       totalGameScore += score;
       totalGameMaxScore += maxScore;
       document.getElementById("scoreCounter").textContent = `Score: ${totalGameScore}/${Math.max(36, totalGameMaxScore)}`;
 
       playToneFeedback(true);
-
-      if (fb) {
-        fb.classList.remove("hidden");
-        fb.className = "mt-2 rounded-xl px-3 py-1.5 text-center font-bold text-xs sm:text-sm bg-emerald-100 text-emerald-900 border border-emerald-300";
-        fb.textContent = `100% achieved (${score}/${maxScore}) in ${usedTimeStr}! Capturing full-screen screenshot & saving to Google Drive...`;
-      }
 
       const screenshotBase64 = await captureFullScreenScreenshotBase64();
       const screenshotFileName = `${LMS_CONTEXT.gameCode}_L${currentLevel}_T${currentTrial}_${LMS_CONTEXT.shortCode}_${Date.now()}.png`;
@@ -2429,64 +2893,7 @@
         body: JSON.stringify(recordPayload)
       }).catch(() => {});
 
-      showTrialWinModal(score, maxScore, submittedDate, submittedTime, usedTimeStr, Boolean(screenshotBase64));
-    }
-
-    function showTrialWinModal(score, maxScore, submittedDate, submittedTime, usedTimeStr, hasScreenshot) {
-      const modal = document.getElementById("winModal");
-      const titleEl = document.getElementById("modalTitle");
-      const bodyEl = document.getElementById("modalBodyText");
-      const statsEl = document.getElementById("modalStatsSummary");
-      const nextBtn = document.getElementById("modalNextBtn");
-
-      titleEl.textContent = `100% Saved! L${currentLevel}-T${currentTrial}`;
-      bodyEl.textContent = hasScreenshot
-        ? "100% trial score, full-screen screenshot, and audio recordings saved to Google Drive."
-        : "100% trial score and audio recordings saved to Google Drive.";
-
-      statsEl.innerHTML = `
-        <div>Student Code: <span class="text-indigo-700 font-mono">${LMS_CONTEXT.shortCode}</span></div>
-        <div>Trial Score: <span class="text-emerald-700">${score} / ${maxScore} (100%)</span></div>
-        <div>Date / Time: <span class="text-slate-700 font-mono">${submittedDate} • ${submittedTime}</span></div>
-        <div>Used Time: <span class="text-sky-700 font-mono">${usedTimeStr}</span></div>
-      `;
-
-      if (currentTrial < TRIALS_PER_LEVEL) {
-        nextBtn.textContent = `Start Trial ${currentTrial + 1} ▶`;
-      } else if (currentLevel < TOTAL_LEVELS) {
-        nextBtn.textContent = `Proceed to Level ${currentLevel + 1} ▶`;
-      } else {
-        nextBtn.textContent = "Finish All Levels 🏆";
-      }
-
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function handleModalNext() {
-      const modal = document.getElementById("winModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-
-      if (currentTrial < TRIALS_PER_LEVEL) {
-        startTrial(currentTrial + 1, false);
-      } else if (currentLevel < TOTAL_LEVELS) {
-        currentLevel++;
-        currentTrial = 1;
-        currentSetIndex = 0;
-        clearCurrentSlots();
-        startLevelTimer();
-      } else {
-        const finalBox = document.getElementById("finalStatsBox");
-        finalBox.innerHTML = `
-          <div>Student Code: ${LMS_CONTEXT.shortCode}</div>
-          <div>Total Score: ${totalGameScore} / ${totalGameMaxScore} (100%)</div>
-          <div>Total Trials Submitted: ${trialRecords.length}</div>
-        `;
-        const allModal = document.getElementById("allCompleteModal");
-        allModal.classList.remove("hidden");
-        allModal.classList.add("flex");
-      }
+      advanceAutomaticallyWithoutPopup();
     }
 
     function startTrial(trialNum, fromToolbar) {
@@ -2499,8 +2906,10 @@
 
     function restartAllLevels() {
       const allModal = document.getElementById("allCompleteModal");
-      allModal.classList.add("hidden");
-      allModal.classList.remove("flex");
+      if (allModal) {
+        allModal.classList.add("hidden");
+        allModal.classList.remove("flex");
+      }
       currentLevel = 1;
       currentTrial = 1;
       currentSetIndex = 0;
@@ -2551,7 +2960,7 @@
         clearCurrentSlots();
         startLevelTimer();
       } else {
-        handleModalNext();
+        advanceAutomaticallyWithoutPopup();
       }
     }
 
