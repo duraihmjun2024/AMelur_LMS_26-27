@@ -579,6 +579,46 @@
       sessionId: urlParams.get("sessionId") || ("SES-" + Date.now())
     };
 
+
+
+
+
+  function requestGameFullscreen() {
+    const elem = document.documentElement;
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    if (elem.requestFullscreen) {
+      elem.requestFullscreen().catch(() => {});
+    } else if (elem.webkitRequestFullscreen) {
+      elem.webkitRequestFullscreen();
+    }
+  }
+
+  function enableAutoFullscreen() {
+    const startBtn = document.querySelector('#preGameTrialStatusModal button[onclick*="dismissPreGameTrialStatus"]');
+    if (startBtn && !startBtn.dataset.fsBound) {
+      startBtn.dataset.fsBound = "1";
+      startBtn.addEventListener("click", () => requestGameFullscreen());
+    }
+
+    const onFirstGesture = () => {
+      requestGameFullscreen();
+      document.removeEventListener("pointerdown", onFirstGesture);
+      document.removeEventListener("keydown", onFirstGesture);
+    };
+    document.addEventListener("pointerdown", onFirstGesture, { once: true });
+    document.addEventListener("keydown", onFirstGesture, { once: true });
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    requestGameFullscreen();
+    enableAutoFullscreen();
+  });
+
+
+
+
+  
+
     /* =====================================================================
        RANDOMIZED QUESTION & FRACTION POOLS (IMITATED FROM M05)
        ===================================================================== */
