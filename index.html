@@ -3,1284 +3,315 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMelur-LMS-26-27T2 - PUPS Anjalam Melur</title>
+  <title>AMelur-LMS-26-27T2 | PUPS Anjalam Melur</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f172a 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
       min-height: 100vh;
-      color: #0f172a;
-    }
-    .compact-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.78rem;
-    }
-    .compact-table th {
-      background: #1e293b;
       color: #f8fafc;
-      font-weight: 800;
-      padding: 6px 8px;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .trial-matrix-table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 11px;
+    }
+    .trial-matrix-table th,
+    .trial-matrix-table td {
       border: 1px solid #334155;
-      text-align: left;
+      padding: 4px 5px;
+      text-align: center;
       white-space: nowrap;
     }
-    .compact-table td {
-      padding: 5px 8px;
-      border: 1px solid #cbd5e1;
-      vertical-align: middle;
-    }
-    .compact-table tr:nth-child(even) td {
-      background: #f8fafc;
-    }
-    .compact-table tr:hover td {
-      background: #eff6ff;
-    }
-    .nav-tab {
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      border: 1px solid transparent;
-    }
-    .nav-tab.active {
-      background: #0284c7;
-      color: #ffffff;
-      border-color: #38bdf8;
-    }
-    .nav-tab.inactive {
+    .trial-matrix-table th {
       background: #1e293b;
-      color: #cbd5e1;
-      border-color: #334155;
-    }
-    .nav-tab.inactive:hover {
-      background: #334155;
-      color: #ffffff;
+      color: #e2e8f0;
+      font-weight: 800;
     }
   </style>
 </head>
 <body class="p-2 sm:p-4">
-  <div class="max-w-7xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-700 overflow-hidden">
-
-    <!-- Top School & LMS Banner -->
-    <header class="bg-slate-900 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-700">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-sky-500 flex items-center justify-center font-extrabold text-slate-950 text-lg shrink-0">
-          AL
+  <div class="max-w-7xl mx-auto space-y-3">
+    <!-- Top Header -->
+    <header class="glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-emerald-500 text-slate-950 text-xs font-black px-2.5 py-0.5 rounded-md">AMelur-LMS-26-27T2</span>
+          <span class="text-xs sm:text-sm font-bold text-sky-300">PUPS Anjalam Melur • 92 Students</span>
         </div>
-        <div>
-          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white">
-            AMelur-LMS-26-27T2
-          </h1>
-          <p class="text-xs text-sky-300 font-semibold">
-            PUPS, Anjalam Melur • Tamil Nadu • 92 Students (Std 1–5 + Members)
-          </p>
-        </div>
+        <h1 class="text-lg sm:text-2xl font-black text-white mt-0.5">
+          Game Dashboard &amp; Daily Trial Tracker
+        </h1>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 text-xs">
-        <span id="activeUserPill" class="bg-emerald-950 text-emerald-300 border border-emerald-500/50 px-3 py-1 rounded-full font-bold">
-          Not Signed In
-        </span>
-        <button onclick="openSignInModal()" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold px-3 py-1 rounded-lg cursor-pointer transition">
-          Switch / Sign In
-        </button>
-        <button onclick="refreshAllLmsData(true)" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1 rounded-lg border border-slate-500 cursor-pointer transition">
-          ↻ Sync Sheet
+      <div class="flex items-center gap-2 flex-wrap">
+        <a href="T2_NovW3_M514a.html" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm px-3 py-2 rounded-xl transition">
+          ▶ Launch T2_NovW3_M514a
+        </a>
+        <a href="https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link" target="_blank" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm px-3 py-2 rounded-xl transition">
+          🎙️ Voice Drive Folder
+        </a>
+        <button type="button" onclick="refreshDashboardData()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-500 cursor-pointer">
+          ↻ Refresh
         </button>
       </div>
     </header>
 
-    <!-- Navigation Tabs -->
-    <nav class="bg-slate-800 px-3 py-2 flex flex-wrap items-center gap-1.5 border-b border-slate-700">
-      <button id="tab-home" onclick="switchSection('home')" class="nav-tab active">Game &amp; Student Hub</button>
-      <button id="tab-gameTable" onclick="switchSection('gameTable')" class="nav-tab inactive">GameTable</button>
-      <button id="tab-gameAbstract" onclick="switchSection('gameAbstract')" class="nav-tab inactive">Gamewise Abstract</button>
-      <button id="tab-gameUserReport" onclick="switchSection('gameUserReport')" class="nav-tab inactive">Gamewise-Userwise Report</button>
-      <button id="tab-userAbstract" onclick="switchSection('userAbstract')" class="nav-tab inactive">Userwise Abstract</button>
-      <button id="tab-userGameReport" onclick="switchSection('userGameReport')" class="nav-tab inactive">Userwise-Gamewise Report</button>
-      <button id="tab-overallLb" onclick="switchSection('overallLb')" class="nav-tab inactive">Overall Leaderboard</button>
-      <button id="tab-classLb" onclick="switchSection('classLb')" class="nav-tab inactive">Classwise Leaderboard</button>
-      <button id="tab-members" onclick="switchSection('members')" class="nav-tab inactive">Members</button>
-    </nav>
+    <!-- Student / Member Selector & Quick Launch -->
+    <section class="glass-card rounded-2xl p-3 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+      <div class="md:col-span-3">
+        <label class="block text-xs font-extrabold text-slate-300 mb-1">Student / Member ID (15-char or Short)</label>
+        <input id="stuIdInput" type="text" value="5B15" placeholder="e.g. 5B15 or 15-char code" class="w-full bg-slate-900 border border-slate-600 focus:border-sky-400 rounded-xl px-3 py-2 text-sm font-bold text-white outline-none" />
+      </div>
+      <div class="md:col-span-3">
+        <label class="block text-xs font-extrabold text-slate-300 mb-1">Student / Member Name</label>
+        <input id="stuNameInput" type="text" value="Student" placeholder="Name" class="w-full bg-slate-900 border border-slate-600 focus:border-sky-400 rounded-xl px-3 py-2 text-sm font-bold text-white outline-none" />
+      </div>
+      <div class="md:col-span-3">
+        <label class="block text-xs font-extrabold text-slate-300 mb-1">Game Code</label>
+        <select id="gameCodeSelect" class="w-full bg-slate-900 border border-slate-600 focus:border-sky-400 rounded-xl px-3 py-2 text-sm font-bold text-white outline-none">
+          <option value="T2_NovW3_M514a">T2_NovW3_M514a (4.1 - 4.8)</option>
+        </select>
+      </div>
+      <div class="md:col-span-3 flex gap-2">
+        <button type="button" onclick="launchSelectedStudentGame()" class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm py-2 px-3 rounded-xl cursor-pointer">
+          Open Game
+        </button>
+        <button type="button" onclick="toggleStudentDetailRow(getActiveStudentKey())" class="bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm py-2 px-3 rounded-xl cursor-pointer">
+          24 Trials
+        </button>
+      </div>
+    </section>
 
-    <!-- Status Strip -->
-    <div id="syncStatusBar" class="bg-sky-50 border-b border-sky-200 px-4 py-1.5 text-xs font-semibold text-sky-900 flex flex-wrap items-center justify-between gap-2">
-      <span id="syncStatusText">Ready. Sign in with Student ID / EMIS ID or select a student/member below.</span>
-      <span id="lastSyncTime" class="text-slate-500"></span>
-    </div>
+    <!-- Dashboard Table -->
+    <section class="glass-card rounded-2xl p-3 sm:p-4 overflow-x-auto">
+      <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+        <h2 class="text-sm sm:text-base font-black text-emerald-300">
+          Game Dashboard — Click any Student / Member ID to expand/collapse 24 Trials (L1-T1 to L8-T3)
+        </h2>
+        <span id="dashboardStatusText" class="text-xs font-semibold text-slate-300">
+          1 submission per trial per day • Unfinished trials stay active
+        </span>
+      </div>
 
-    <!-- Main Workspace -->
-    <main class="p-3 sm:p-5 space-y-5">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-slate-800 text-sky-200 border-b border-slate-600">
+            <th class="py-2 px-3">GameCode</th>
+            <th class="py-2 px-3">Stu_ID / Mem_ID</th>
+            <th class="py-2 px-3">Name</th>
+            <th class="py-2 px-3">Today's Trials Done</th>
+            <th class="py-2 px-3">Best Score</th>
+            <th class="py-2 px-3">Total Time</th>
+            <th class="py-2 px-3">Action</th>
+          </tr>
+        </thead>
+        <tbody id="dashboardTableBody" class="divide-y divide-slate-800"></tbody>
+      </table>
+    </section>
+  </div>
 
-      <!-- SECTION 1: HOME (Student Login + Game Selection + Student Dashboard) -->
-      <section id="sec-home" class="space-y-5">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbymh2Ja6PiBSx_Loo1Tr9LyyxODUOW6es5Qzzo9nErQopOVmK9kb3O2m4aGY4lYmwwS-Q/exec";
+    const TRIAL_KEYS = [];
+    for (let l = 1; l <= 8; l++) {
+      for (let t = 1; t <= 3; t++) {
+        TRIAL_KEYS.push({ level: l, trial: t, code: `L${l}-T${t}` });
+      }
+    }
 
-          <!-- Left: Student / Member Sign-In Card -->
-          <div class="lg:col-span-5 bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h2 class="text-sm sm:text-base font-extrabold text-slate-900">
-                1. Student / Member Login
-              </h2>
-              <span class="text-[11px] font-bold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">
-                ID + EMIS
-              </span>
-            </div>
+    let expandedStudentKey = null;
+    let studentRecords = [];
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Student ID / Short Code</label>
-                <input
-                  id="loginStudentId"
-                  type="text"
-                  placeholder="e.g. A101 or 5B01"
-                  oninput="autoFillFromIdInput()"
-                  class="w-full px-3 py-2 text-sm font-bold border-2 border-slate-300 focus:border-sky-500 rounded-xl outline-none uppercase"
-                />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">EMIS ID</label>
-                <input
-                  id="loginEmisId"
-                  type="text"
-                  placeholder="e.g. 33100104501"
-                  class="w-full px-3 py-2 text-sm font-bold border-2 border-slate-300 focus:border-sky-500 rounded-xl outline-none"
-                />
-              </div>
-            </div>
+    function getTodayDateStr() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Select from Directory (92)</label>
-                <select
-                  id="directorySelect"
-                  onchange="selectFromDirectory(this.value)"
-                  class="w-full px-2.5 py-2 text-xs sm:text-sm font-bold border-2 border-slate-300 focus:border-sky-500 rounded-xl outline-none bg-white"
-                >
-                  <option value="">-- Choose Student / Member --</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Class / Group Filter</label>
-                <select
-                  id="classFilterSelect"
-                  onchange="filterDirectoryDropdown()"
-                  class="w-full px-2.5 py-2 text-xs sm:text-sm font-bold border-2 border-slate-300 focus:border-sky-500 rounded-xl outline-none bg-white"
-                >
-                  <option value="ALL">All (92)</option>
-                  <option value="Std 1">Std 1 (15B + 15G)</option>
-                  <option value="Std 2">Std 2 (15B + 15G)</option>
-                  <option value="Std 3">Std 3 (15B + 15G)</option>
-                  <option value="Std 4">Std 4 (15B + 15G)</option>
-                  <option value="Std 5">Std 5 (15B + 15G)</option>
-                  <option value="Members">Members</option>
-                </select>
-              </div>
-            </div>
+    function getDailyTrialStorageKey(gameCode, idCode, lvl, trialNum) {
+      return `amelur_t2_done_${getTodayDateStr()}_${gameCode}_${String(idCode || "GUEST").toUpperCase()}_L${lvl}_T${trialNum}`;
+    }
 
-            <div id="matchedProfilePreview" class="bg-white border border-sky-200 rounded-xl p-2.5 text-xs text-slate-700">
-              <span class="font-bold text-slate-500">Selected Profile:</span> None yet. Enter Student ID / EMIS ID or pick from the list.
-            </div>
+    function isTrialDoneToday(gameCode, idCode, lvl, trialNum) {
+      return localStorage.getItem(getDailyTrialStorageKey(gameCode, idCode, lvl, trialNum)) === "100";
+    }
 
-            <button
-              onclick="signInStudent()"
-              class="w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow transition cursor-pointer"
-            >
-              Sign In &amp; Load Student Dashboard →
-            </button>
+
+
+
+function getActiveStudentKey() {
+      const idVal = (document.getElementById("stuIdInput").value || "5B15").trim().toUpperCase();
+      const nameVal = (document.getElementById("stuNameInput").value || "Student").trim();
+      const gameCode = document.getElementById("gameCodeSelect").value || "T2_NovW3_M514a";
+      return `${gameCode}__${idVal}__${nameVal}`;
+    }
+
+    function launchSelectedStudentGame(overrideLevel = null, overrideTrial = null) {
+      const idVal = encodeURIComponent((document.getElementById("stuIdInput").value || "5B15").trim().toUpperCase());
+      const nameVal = encodeURIComponent((document.getElementById("stuNameInput").value || "Student").trim());
+      const gameCode = encodeURIComponent(document.getElementById("gameCodeSelect").value || "T2_NovW3_M514a");
+      let url = `T2_NovW3_M514a.html?gameCode=${gameCode}&studentId=${idVal}&shortCode=${idVal}&name=${nameVal}&school=PUPS%20Anjalam%20Melur`;
+      if (overrideLevel) url += `&startLevel=${overrideLevel}`;
+      if (overrideTrial) url += `&trialId=${overrideTrial}`;
+      window.location.href = url;
+    }
+
+    function buildSeedRecords() {
+      const gameCode = document.getElementById("gameCodeSelect").value || "T2_NovW3_M514a";
+      const customId = (document.getElementById("stuIdInput").value || "5B15").trim().toUpperCase();
+      const customName = (document.getElementById("stuNameInput").value || "Student").trim();
+
+      const roster = [
+        { id: customId, name: customName },
+        { id: "5G01", name: "Anitha" },
+        { id: "5B02", name: "Bharath" },
+        { id: "4G03", name: "Deepika" },
+        { id: "3B04", name: "Elango" }
+      ];
+
+      const seen = new Set();
+      return roster.filter(r => {
+        if (seen.has(r.id)) return false;
+        seen.add(r.id);
+        return true;
+      }).map(r => {
+        let doneCount = 0;
+        const trials = {};
+        TRIAL_KEYS.forEach(tk => {
+          const done = isTrialDoneToday(gameCode, r.id, tk.level, tk.trial);
+          if (done) doneCount++;
+          trials[tk.code] = {
+            score: done ? "100%" : "0%",
+            time: done ? "00:00:25" : "00:00:00",
+            done
+          };
+        });
+        return {
+          key: `${gameCode}__${r.id}__${r.name}`,
+          gameCode,
+          studentId: r.id,
+          name: r.name,
+          doneCount,
+          bestScore: `${Math.round((doneCount / 24) * 100)}%`,
+          totalTime: "00:00:00",
+          trials
+        };
+      });
+    }
+
+    function toggleStudentDetailRow(studentKey) {
+      expandedStudentKey = expandedStudentKey === studentKey ? null : studentKey;
+      renderDashboardTable();
+    }
+
+    function renderTrialMatrixHTML(rec) {
+      const headerCells = TRIAL_KEYS.map(tk => `<th>${tk.code}</th>`).join("");
+      const scoreCells = TRIAL_KEYS.map(tk => {
+        const t = rec.trials[tk.code];
+        const cls = t.done ? "bg-emerald-950 text-emerald-300 font-bold" : "bg-slate-900 text-slate-400";
+        return `<td class="${cls}">${t.score}</td>`;
+      }).join("");
+      const timeCells = TRIAL_KEYS.map(tk => {
+        const t = rec.trials[tk.code];
+        return `<td class="bg-slate-900 text-sky-200 font-mono">${t.time}</td>`;
+      }).join("");
+
+      const pendingLinks = TRIAL_KEYS.filter(tk => !rec.trials[tk.code].done).slice(0, 6).map(tk => {
+        const href = `T2_NovW3_M514a.html?gameCode=${encodeURIComponent(rec.gameCode)}&studentId=${encodeURIComponent(rec.studentId)}&shortCode=${encodeURIComponent(rec.studentId)}&name=${encodeURIComponent(rec.name)}&trialId=${tk.trial}`;
+        return `<a href="${href}" class="bg-sky-600 hover:bg-sky-500 text-white font-bold px-2 py-0.5 rounded text-[11px]">Play ${tk.code}</a>`;
+      }).join("");
+
+      return `
+        <div class="p-3 bg-slate-950/90 border-t border-slate-700 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-extrabold text-amber-300">
+              ${rec.studentId} (${rec.name}) — 24-Trial Matrix (100% required • 1 submission/trial/day)
+            </span>
+            <div class="flex items-center gap-1.5 flex-wrap">${pendingLinks || '<span class="text-xs font-bold text-emerald-400">All 24 trials completed today ✓</span>'}</div>
           </div>
-
-          <!-- Right: Game Selection Table -->
-          <div class="lg:col-span-7 bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h2 class="text-sm sm:text-base font-extrabold text-slate-900">
-                2. Game Selection Table
-              </h2>
-              <span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">
-                3 Trials / Level • Multi-Session Daily
-              </span>
-            </div>
-
-            <div class="overflow-x-auto rounded-xl border border-slate-300 bg-white">
-              <table class="compact-table">
-                <thead>
-                  <tr>
-                    <th>Game Code</th>
-                    <th>Subject &amp; Topic</th>
-                    <th>Levels</th>
-                    <th>Today Status</th>
-                    <th>Launch</th>
-                  </tr>
-                </thead>
-                <tbody id="gameSelectionTbody"></tbody>
-              </table>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Bottom: Signed-In Student Dashboard (Levels, 3 Trials/Level, Usage Time, Daily Limit) -->
-        <div id="studentDashboardCard" class="bg-white border-2 border-indigo-200 rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
-            <div>
-              <h2 class="text-base font-extrabold text-slate-900" id="dashTitle">
-                Student Dashboard
-              </h2>
-              <p class="text-xs text-slate-600 font-medium" id="dashSubtitle">
-                Sign in above to view level-by-level progress (3 trials per level), total usage time, and today's completion status.
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
-              <span id="dashTotalScoreBadge" class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
-                Score: 0
-              </span>
-              <span id="dashTotalTimeBadge" class="bg-sky-100 text-sky-800 px-3 py-1 rounded-full">
-                Time: 00:00:00
-              </span>
-              <span id="dashTodayCountBadge" class="bg-amber-100 text-amber-900 px-3 py-1 rounded-full">
-                Today Submissions: 0
-              </span>
-            </div>
-          </div>
-
-          <div id="dashBlockedBanner" class="hidden bg-rose-50 border-2 border-rose-300 text-rose-900 rounded-xl p-3 text-xs sm:text-sm font-bold"></div>
-
-          <div class="overflow-x-auto rounded-xl border border-slate-300">
-            <table class="compact-table">
+          <div class="overflow-x-auto">
+            <table class="trial-matrix-table">
               <thead>
                 <tr>
-                  <th>Game</th>
-                  <th>Level</th>
-                  <th>Trial 1</th>
-                  <th>Trial 2</th>
-                  <th>Trial 3</th>
-                  <th>Level Score</th>
-                  <th>Time Spent</th>
-                  <th>Today Status</th>
+                  <th>Metric</th>
+                  ${headerCells}
                 </tr>
               </thead>
-              <tbody id="studentDashboardTbody">
+              <tbody>
                 <tr>
-                  <td colspan="8" class="text-center text-slate-500 py-4 font-semibold">
-                    No student selected yet.
-                  </td>
+                  <td class="bg-slate-800 font-extrabold text-emerald-300">Score</td>
+                  ${scoreCells}
+                </tr>
+                <tr>
+                  <td class="bg-slate-800 font-extrabold text-sky-300">Time</td>
+                  ${timeCells}
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
-      </section>
-
-      <!-- SECTION 2: GAMETABLE -->
-      <section id="sec-gameTable" class="hidden space-y-2">
-        <h2 class="text-base font-extrabold text-slate-900">GameTable (Configured Games &amp; Levels)</h2>
-        <div class="overflow-x-auto rounded-xl border border-slate-300">
-          <table class="compact-table">
-            <thead>
-              <tr>
-                <th>Game Code</th>
-                <th>Display Code</th>
-                <th>Title</th>
-                <th>Standard</th>
-                <th>Levels</th>
-                <th>Trials / Level</th>
-                <th>Total Submissions</th>
-              </tr>
-            </thead>
-            <tbody id="rep-gameTable"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- SECTION 3: GAMEWISE ABSTRACT -->
-      <section id="sec-gameAbstract" class="hidden space-y-2">
-        <h2 class="text-base font-extrabold text-slate-900">Gamewise Abstract</h2>
-        <div class="overflow-x-auto rounded-xl border border-slate-300">
-          <table class="compact-table">
-            <thead>
-              <tr>
-                <th>Game Code</th>
-                <th>Game Name</th>
-                <th>Active Users</th>
-                <th>Total Trials Logged</th>
-                <th>Total Score</th>
-                <th>Avg Score</th>
-                <th>Total Time</th>
-              </tr>
-            </thead>
-            <tbody id="rep-gameAbstract"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- SECTION 4: GAMEWISE-USERWISE REPORT -->
-      <section id="sec-gameUserReport" class="hidden space-y-2">
-        <h2 class="text-base font-extrabold text-slate-900">Gamewise-Userwise Report</h2>
-        <div class="overflow-x-auto rounded-xl border border-slate-300">
-          <table class="compact-table">
-            <thead>
-              <tr>
-                <th>Game Code</th>
-                <th>Student ID</th>
-                <th>Name</th>
-                <th>Class</th>
-                <th>Levels Done</th>
-                <th>Total Score</th>
-                <th>Usage Time</th>
-                <th>Last Played</th>
-              </tr>
-            </thead>
-            <tbody id="rep-gameUserReport"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- SECTION 5: USERWISE ABSTRACT -->
-      <section id="sec-userAbstract" class="hidden space-y-2">
-        <h2 class="text-base font-extrabold text-slate-900">Userwise Abstract (All 92 Users)</h2>
-        <div class="overflow-x-auto rounded-xl border border-slate-300">
-          <table class="compact-table">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>EMIS ID</th>
-                <th>Name</th>
-                <th>Class</th>
-                <th>Gender</th>
-                <th>Games Played</th>
-                <th>Total Score</th>
-                <th>Total Time</th>
-                <th>Today Subs</th>
-              </tr>
-            </thead>
-            <tbody id="rep-userAbstract"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- SECTION 6: USERWISE-GAMEWISE REPORT -->
-      <section id="sec-userGameReport" class="hidden space-y-2">
-        <h2 class="text-base font-extrabold text-slate-900">Userwise-Gamewise Report</h2>
-        <div class="overflow-x-auto rounded-xl border border-slate-300">
-          <table class="compact-table">
-            <thead>
-              <tr>
-                <th>Student ID</th>
-                <th>Name</th>
-                <th>Class</th>
-                <th>Game Code</th>
-                <th>Trials Done</th>
-                <th>Score</th>
-                <th>Time Spent</th>
-                <th>Date</th>
-              </tr>
-            </thead>
-            <tbody id="rep-userGameReport"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- SECTION 7: OVERALL LEADERBOARD -->
-      <section id="sec-overallLb" class="hidden space-y-2">
-        <h2 class="text-base font-extrabold text-slate-900">Overall Leaderboard (School-Wide)</h2>
-        <div class="overflow-x-auto rounded-xl border border-slate-300">
-          <table class="compact-table">
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>Student ID</th>
-                <th>Name</th>
-                <th>Class</th>
-                <th>Total Score</th>
-                <th>Trials Completed</th>
-                <th>Usage Time</th>
-              </tr>
-            </thead>
-            <tbody id="rep-overallLb"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- SECTION 8: CLASSWISE LEADERBOARD -->
-      <section id="sec-classLb" class="hidden space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-extrabold text-slate-900">Classwise Leaderboard</h2>
-          <select id="classLbSelect" onchange="renderClasswiseLeaderboard()" class="px-3 py-1.5 text-xs font-bold border-2 border-slate-300 rounded-xl bg-white">
-            <option value="Std 1">Std 1</option>
-            <option value="Std 2">Std 2</option>
-            <option value="Std 3">Std 3</option>
-            <option value="Std 4">Std 4</option>
-            <option value="Std 5">Std 5</option>
-            <option value="Members">Members</option>
-          </select>
-        </div>
-        <div class="overflow-x-auto rounded-xl border border-slate-300">
-          <table class="compact-table">
-            <thead>
-              <tr>
-                <th>Class Rank</th>
-                <th>Student ID</th>
-                <th>Name</th>
-                <th>Gender</th>
-                <th>Total Score</th>
-                <th>Trials Completed</th>
-                <th>Usage Time</th>
-              </tr>
-            </thead>
-            <tbody id="rep-classLb"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- SECTION 9: MEMBERS CLASS -->
-      <section id="sec-members" class="hidden space-y-2">
-        <h2 class="text-base font-extrabold text-slate-900">Members Class</h2>
-        <div class="overflow-x-auto rounded-xl border border-slate-300">
-          <table class="compact-table">
-            <thead>
-              <tr>
-                <th>Member ID</th>
-                <th>EMIS / Staff ID</th>
-                <th>Name</th>
-                <th>Role / Group</th>
-                <th>Total Score</th>
-                <th>Trials Completed</th>
-                <th>Usage Time</th>
-              </tr>
-            </thead>
-            <tbody id="rep-members"></tbody>
-          </table>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <!-- Sign-In Modal -->
-  <div id="signInModal" class="hidden fixed inset-0 bg-slate-950/75 flex items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-sky-400 space-y-3">
-      <h3 class="text-lg font-extrabold text-slate-900">Student Sign In</h3>
-      <p class="text-xs text-slate-600">Enter your Student ID and EMIS ID to open your dashboard and games.</p>
-      <input id="modalStudentId" type="text" placeholder="Student ID (e.g. A101)" class="w-full px-3 py-2 text-sm font-bold border-2 border-slate-300 rounded-xl uppercase" />
-      <input id="modalEmisId" type="text" placeholder="EMIS ID" class="w-full px-3 py-2 text-sm font-bold border-2 border-slate-300 rounded-xl" />
-      <div id="modalLoginError" class="hidden text-xs font-bold text-rose-600"></div>
-      <div class="flex gap-2 pt-1">
-        <button onclick="closeSignInModal()" class="flex-1 py-2 rounded-xl bg-slate-200 font-bold text-sm cursor-pointer">Cancel</button>
-        <button onclick="submitModalSignIn()" class="flex-1 py-2 rounded-xl bg-sky-600 text-white font-extrabold text-sm cursor-pointer">Continue</button>
-      </div>
-    </div>
-  </div>
-
-
-
-
-
-
-  <!-- Restricted Audio Recall Auth Modal on Homepage (Student Owner or Admin Only) -->
-  <div id="homeRecallAuthModal" class="hidden fixed inset-0 bg-slate-950/75 flex items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-emerald-400 text-center space-y-3">
-      <div class="w-11 h-11 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-xl font-extrabold">
-        🔊
-      </div>
-      <h3 class="text-lg font-extrabold text-slate-900">Recall Saved Audio</h3>
-      <p id="homeRecallModalSub" class="text-xs text-slate-600 font-medium">
-        Audio playback from private Drive is restricted to the student owner or Admin. Enter Admin password to recall:
-      </p>
-      <input
-        id="homeRecallAdminInput"
-        type="password"
-        placeholder="Admin password"
-        onkeydown="if(event.key === 'Enter') submitHomeRecallAdmin()"
-        class="w-full px-3 py-2 text-center text-sm font-bold border-2 border-slate-300 focus:border-emerald-500 rounded-xl outline-none"
-      />
-      <div id="homeRecallAuthError" class="hidden text-xs font-bold text-rose-600"></div>
-      <div class="flex gap-2 pt-1">
-        <button type="button" onclick="closeHomeRecallModal()" class="flex-1 py-2 rounded-xl bg-slate-200 font-bold text-sm cursor-pointer">Cancel</button>
-        <button type="button" onclick="submitHomeRecallAdmin()" class="flex-1 py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-sm cursor-pointer">Recall ▶</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Audio Player Toast Bar on Homepage -->
-  <div id="homeAudioPlayerBar" class="hidden fixed bottom-3 right-3 bg-slate-900 text-white border border-emerald-400 rounded-2xl shadow-2xl p-3 z-40 max-w-sm w-full space-y-1.5">
-    <div class="flex items-center justify-between gap-2 text-xs">
-      <span id="homeAudioPlayerLabel" class="font-extrabold text-emerald-300 truncate">Playing Saved Audio</span>
-      <button type="button" onclick="closeHomeAudioBar()" class="text-slate-300 hover:text-white font-extrabold px-1.5 cursor-pointer">✕</button>
-    </div>
-    <audio id="homeAudioPlayerEl" controls class="w-full h-8"></audio>
-  </div>
-
-  <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxoopj8uu9MxgnW6GS_OHTBbTTYGsl0xC87BsrOUaklA3F_hA-pHuwDYJEBePIxlTGksw/exec";
-    const DAILY_SUBMISSION_LIMIT = 1;
-    const TRIALS_PER_LEVEL = 3;
-
-    const GAMES_CATALOG = [
-      {
-        gameCode: "T2_NovW3_M514a",
-        displayCode: "M514",
-        title: "Measurements (4.1 - 4.8)",
-        standard: "Std 5",
-        levelsCount: 8,
-        pageUrl: "T2_NovW3_M514a.html"
-      }
-    ];
-
-    function buildSchoolDirectory() {
-      const list = [];
-      const standards = [
-        { std: "Std 1", code: "1", boys: ["Aarav", "Arjun", "Dhanush", "Harish", "Karthik", "Kavin", "Lokesh", "Manoj", "Praveen", "Rahul", "Sanjay", "Saravanan", "Surya", "Vignesh", "Yogesh"], girls: ["Aadhya", "Ananya", "Bhavani", "Deepika", "Divya", "Harini", "Janani", "Kavya", "Keerthana", "Meenakshi", "Nandhini", "Pavithra", "Pooja", "Priya", "Swathi"] },
-        { std: "Std 2", code: "2", boys: ["Adhitya", "Ajith", "Bala", "Darshan", "Gokul", "Gowtham", "Hemanth", "Jeeva", "Kishore", "Madhan", "Naveen", "Nithin", "Pranav", "Raghul", "Vikram"], girls: ["Abirami", "Akshaya", "Amirtha", "Anitha", "Archana", "Gayathri", "Indhu", "Jothika", "Kanimozhi", "Lavanya", "Monisha", "Nithya", "Ramya", "Sandhya", "Shruti"] },
-        { std: "Std 3", code: "3", boys: ["Akash", "Ashwin", "Bharath", "Charan", "Dinesh", "Elango", "Ganesh", "Hariharan", "Jagadeesh", "Kamal", "Muthu", "Nishanth", "Prakash", "Ranjith", "Tharun"], girls: ["Aishwarya", "Anusha", "Banu", "Chandrika", "Dhanya", "Dharshini", "Ganga", "Hemalatha", "Ishwarya", "Jaya", "Kalpana", "Lakshmi", "Madhumitha", "Pavithra", "Roshini"] },
-        { std: "Std 4", code: "4", boys: ["Abinesh", "Aravind", "Barani", "Deva", "Ezhil", "Gopi", "Harsha", "Imran", "Jai", "Kabilan", "Logesh", "Mathan", "Naren", "Prem", "Sathish"], girls: ["Aditi", "Agalya", "Amutha", "Anupama", "Bharathi", "Chitra", "Devi", "Elakkiya", "Fathima", "Gowri", "Hema", "Indhumathi", "Janaki", "Kaviya", "Malathi"] },
-        { std: "Std 5", code: "5", boys: ["Adarsh", "Anand", "Babu", "Chandru", "Deepak", "Eswar", "Gajendran", "Harishankar", "Iniyan", "Jagan", "Kannan", "Manikandan", "Nandha", "Parthiban", "Senthil"], girls: ["Abi", "Anjali", "Bavya", "Charulatha", "Deepa", "Dhivya", "Ezhilarasi", "Gomathi", "Harshini", "Indira", "Jeevitha", "Kalaivani", "Mahalakshmi", "Narmadha", "Preethi"] }
-      ];
-
-      standards.forEach(group => {
-        group.boys.forEach((name, idx) => {
-          const n = String(idx + 1).padStart(2, "0");
-          const id = `${group.code}B${n}`;
-          list.push({
-            id,
-            shortCode: id,
-            emis: `3310010${group.code}1${n}`,
-            name,
-            className: group.std,
-            gender: "Boy",
-            role: "Student"
-          });
-        });
-        group.girls.forEach((name, idx) => {
-          const n = String(idx + 1).padStart(2, "0");
-          const id = `${group.code}G${n}`;
-          list.push({
-            id,
-            shortCode: id,
-            emis: `3310010${group.code}2${n}`,
-            name,
-            className: group.std,
-            gender: "Girl",
-            role: "Student"
-          });
-        });
-      });
-
-      const members = [
-        { id: "M01", shortCode: "M01", emis: "900101", name: "Durai (HM)", className: "Members", gender: "Member", role: "Headmaster" },
-        { id: "M02", shortCode: "M02", emis: "900102", name: "Teacher Member 1", className: "Members", gender: "Member", role: "Assistant Teacher" }
-      ];
-
-      return [...list, ...members];
-    }
-
-    const DIRECTORY = buildSchoolDirectory();
-    let sheetSubmissions = [];
-    let currentUser = null;
-
-    function getTodayKey() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
-
-    function formatSeconds(secs) {
-      const s = Math.max(0, Number(secs) || 0);
-      const hrs = String(Math.floor(s / 3600)).padStart(2, "0");
-      const mins = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
-      const rem = String(Math.floor(s % 60)).padStart(2, "0");
-      return `${hrs}:${mins}:${rem}`;
-    }
-
-    function normalizeRecord(raw) {
-      const r = raw || {};
-      const studentId = String(r.studentId || r.shortCode || r.StudentId || "").trim().toUpperCase();
-      const dbStuId = String(r.dbStuId || r.longStuId || "").trim().toUpperCase();
-      const gameCode = String(r.gameCode || r.GameCode || "T2_NovW3_M514a").trim();
-      const levelName = String(r.levelName || r.LevelName || "Level1-M05-4.1").trim();
-      const subTrial = Number(r.subTrial || r.SubTrial || r.trial || 1) || 1;
-      const score = Number(r.score || r.Score || 0) || 0;
-      const durationSeconds = Number(r.durationSeconds || r.DurationSeconds || r.elapsedSeconds || 0) || 0;
-      const ts = String(r.timestamp || r.Timestamp || r.completedAt || "");
-      const dateKey = ts.slice(0, 10) || getTodayKey();
-      return {
-        studentId,
-        dbStuId,
-        studentName: String(r.studentName || r.name || "").trim(),
-        gameCode,
-        levelName,
-        subTrial,
-        score,
-        durationSeconds,
-        timestamp: ts,
-        dateKey
-      };
-    }
-
-    function loadLocalCachedSubmissions() {
-      const collected = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && k.startsWith("amelur_lms_")) {
-          try {
-            const parsed = JSON.parse(localStorage.getItem(k));
-            if (parsed) collected.push(normalizeRecord(parsed));
-          } catch (e) {}
-        }
-      }
-      return collected;
-    }
-
-    async function refreshAllLmsData(showToast = false) {
-      const statusText = document.getElementById("syncStatusText");
-      const lastSyncEl = document.getElementById("lastSyncTime");
-      if (statusText) statusText.textContent = "Syncing with Google Sheet...";
-
-      const localRows = loadLocalCachedSubmissions();
-      let remoteRows = [];
-
-      if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith("https://")) {
-        try {
-          const url = `${GOOGLE_SCRIPT_URL}?action=getDashboardData&_t=${Date.now()}`;
-          const res = await fetch(url);
-          const data = await res.json();
-          if (data && Array.isArray(data.submissions)) {
-            remoteRows = data.submissions.map(normalizeRecord);
-          } else if (Array.isArray(data)) {
-            remoteRows = data.map(normalizeRecord);
-          }
-        } catch (err) {
-          // Keep local rows when offline or CORS-restricted
-        }
-      }
-
-      const mergedMap = new Map();
-      [...remoteRows, ...localRows].forEach(row => {
-        const key = `${row.studentId}|${row.gameCode}|${row.levelName}|${row.subTrial}|${row.timestamp}`;
-        mergedMap.set(key, row);
-      });
-      sheetSubmissions = Array.from(mergedMap.values());
-
-      if (lastSyncEl) {
-        lastSyncEl.textContent = `Last Sync: ${new Date().toLocaleTimeString()}`;
-      }
-      if (statusText) {
-        statusText.textContent = `Loaded ${sheetSubmissions.length} trial records across 92 directory profiles.`;
-      }
-
-      renderAllViews();
-      if (showToast && currentUser) {
-        renderStudentDashboard();
-      }
-    }
-
-    function filterDirectoryDropdown() {
-      const filterVal = document.getElementById("classFilterSelect").value;
-      const sel = document.getElementById("directorySelect");
-      const filtered = filterVal === "ALL"
-        ? DIRECTORY
-        : DIRECTORY.filter(p => p.className === filterVal);
-
-      sel.innerHTML = `<option value="">-- Choose Student / Member (${filtered.length}) --</option>` +
-        filtered.map(p => `<option value="${p.id}">${p.id} - ${p.name} (${p.className})</option>`).join("");
-    }
-
-    function autoFillFromIdInput() {
-      const val = document.getElementById("loginStudentId").value.trim().toUpperCase();
-      const found = DIRECTORY.find(p => p.id === val || p.shortCode === val);
-      if (found) {
-        document.getElementById("loginEmisId").value = found.emis;
-        document.getElementById("directorySelect").value = found.id;
-        updateMatchedPreview(found);
-      }
-    }
-
-    function selectFromDirectory(id) {
-      const found = DIRECTORY.find(p => p.id === id);
-      if (found) {
-        document.getElementById("loginStudentId").value = found.id;
-        document.getElementById("loginEmisId").value = found.emis;
-        updateMatchedPreview(found);
-      }
-    }
-
-    function updateMatchedPreview(profile) {
-      const box = document.getElementById("matchedProfilePreview");
-      if (!profile) {
-        box.innerHTML = `<span class="font-bold text-slate-500">Selected Profile:</span> None yet.`;
-        return;
-      }
-      box.innerHTML = `
-        <span class="font-extrabold text-indigo-800">${profile.id}</span> •
-        <span class="font-extrabold text-slate-900">${profile.name}</span> •
-        <span class="font-semibold text-slate-600">${profile.className}</span> •
-        <span class="text-slate-500">EMIS: ${profile.emis}</span>
       `;
     }
 
-    function signInStudent() {
-      const sid = document.getElementById("loginStudentId").value.trim().toUpperCase();
-      const emis = document.getElementById("loginEmisId").value.trim();
-      let profile = DIRECTORY.find(p => p.id === sid || p.shortCode === sid);
-
-      if (!profile && sid) {
-        profile = {
-          id: sid,
-          shortCode: sid.slice(0, 4),
-          emis: emis || "000000",
-          name: `Student ${sid}`,
-          className: "Std 5",
-          gender: "Student",
-          role: "Student"
-        };
-      }
-
-      if (!profile) {
-        document.getElementById("syncStatusText").textContent = "Please enter a Student ID or choose from the directory.";
-        return;
-      }
-
-      currentUser = profile;
-      try {
-        sessionStorage.setItem("amelur_active_user", JSON.stringify(currentUser));
-      } catch (e) {}
-
-      updateActiveUserUI();
-      renderAllViews();
-    }
-
-    function updateActiveUserUI() {
-      const pill = document.getElementById("activeUserPill");
-      if (!currentUser) {
-        pill.textContent = "Not Signed In";
-        return;
-      }
-      pill.textContent = `${currentUser.id} • ${currentUser.name} (${currentUser.className})`;
-    }
-
-    function openSignInModal() {
-      document.getElementById("modalStudentId").value = currentUser ? currentUser.id : "";
-      document.getElementById("modalEmisId").value = currentUser ? currentUser.emis : "";
-      document.getElementById("modalLoginError").classList.add("hidden");
-      document.getElementById("signInModal").classList.remove("hidden");
-    }
-
-    function closeSignInModal() {
-      document.getElementById("signInModal").classList.add("hidden");
-    }
-
-    function submitModalSignIn() {
-      const sid = document.getElementById("modalStudentId").value.trim().toUpperCase();
-      const emis = document.getElementById("modalEmisId").value.trim();
-      if (!sid) {
-        const err = document.getElementById("modalLoginError");
-        err.textContent = "Please enter Student ID.";
-        err.classList.remove("hidden");
-        return;
-      }
-      document.getElementById("loginStudentId").value = sid;
-      document.getElementById("loginEmisId").value = emis;
-      closeSignInModal();
-      signInStudent();
-    }
-
-    function getUserSubmissions(studentId) {
-      const idUpper = String(studentId || "").trim().toUpperCase();
-      return sheetSubmissions.filter(s => s.studentId === idUpper || s.dbStuId === idUpper);
-    }
-
-    function getTodaySubmissionsForUser(studentId, gameCode = null) {
-      const today = getTodayKey();
-      return getUserSubmissions(studentId).filter(s =>
-        s.dateKey === today && (!gameCode || s.gameCode === gameCode)
-      );
-    }
-
-    function launchGame(gameCode, trialId = 1) {
-      const game = GAMES_CATALOG.find(g => g.gameCode === gameCode) || GAMES_CATALOG[0];
-      if (!currentUser) {
-        openSignInModal();
-        return;
-      }
-
-      const todayRows = getTodaySubmissionsForUser(currentUser.id, game.gameCode);
-      const completedLevelsToday = new Set(todayRows.map(r => r.levelName));
-      if (completedLevelsToday.size >= game.levelsCount * DAILY_SUBMISSION_LIMIT) {
-        renderStudentDashboard();
-        return;
-      }
-
-      const params = new URLSearchParams({
-        gameCode: game.gameCode,
-        displayCode: game.displayCode,
-        shortCode: currentUser.shortCode || currentUser.id,
-        studentId: currentUser.id,
-        dbStuId: currentUser.emis || currentUser.id,
-        name: currentUser.name,
-        school: "PUPS Anjalam Melur",
-        trialId: String(trialId)
-      });
-      window.location.href = `${game.pageUrl}?${params.toString()}`;
-    }
-
-
-
-
-
-    function renderGameSelectionTable() {
-      const tbody = document.getElementById("gameSelectionTbody");
-      tbody.innerHTML = GAMES_CATALOG.map(g => {
-        let statusBadge = `<span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full font-bold text-[11px]">Sign in to play</span>`;
-        let launchBtn = `<button onclick="launchGame('${g.gameCode}', 1)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-3 py-1 rounded-lg text-xs cursor-pointer">Play ▶</button>`;
-
-        if (currentUser) {
-          const todayRows = getTodaySubmissionsForUser(currentUser.id, g.gameCode);
-          const doneLevels = new Set(todayRows.map(r => r.levelName));
-          if (doneLevels.size >= g.levelsCount * DAILY_SUBMISSION_LIMIT) {
-            statusBadge = `<span class="bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full font-bold text-[11px]">Done Today (${doneLevels.size}/${g.levelsCount})</span>`;
-            launchBtn = `<button onclick="launchGame('${g.gameCode}', 1)" class="bg-slate-400 text-white font-bold px-3 py-1 rounded-lg text-xs cursor-not-allowed">Blocked Today</button>`;
-          } else {
-            statusBadge = `<span class="bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full font-bold text-[11px]">Levels Done Today: ${doneLevels.size}/${g.levelsCount}</span>`;
-          }
-        }
-
-        return `
-          <tr>
-            <td class="font-extrabold text-indigo-800">${g.gameCode}</td>
-            <td class="font-bold text-slate-800">${g.title}</td>
-            <td class="font-semibold">${g.levelsCount} Levels × 3 Trials</td>
-            <td>${statusBadge}</td>
-            <td>${launchBtn}</td>
-          </tr>
+    function renderDashboardTable() {
+      const tbody = document.getElementById("dashboardTableBody");
+      tbody.innerHTML = "";
+      studentRecords.forEach(rec => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-800/70 cursor-pointer transition";
+        tr.innerHTML = `
+          <td class="py-2 px-3 font-bold text-sky-300">${rec.gameCode}</td>
+          <td class="py-2 px-3 font-black text-amber-300 underline">${rec.studentId}</td>
+          <td class="py-2 px-3 font-bold text-white">${rec.name}</td>
+          <td class="py-2 px-3 font-extrabold text-emerald-300">${rec.doneCount}/24</td>
+          <td class="py-2 px-3 font-bold text-slate-200">${rec.bestScore}</td>
+          <td class="py-2 px-3 font-mono text-sky-200">${rec.totalTime}</td>
+          <td class="py-2 px-3" onclick="event.stopPropagation()">
+            <a href="T2_NovW3_M514a.html?gameCode=${encodeURIComponent(rec.gameCode)}&studentId=${encodeURIComponent(rec.studentId)}&shortCode=${encodeURIComponent(rec.studentId)}&name=${encodeURIComponent(rec.name)}" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs px-2.5 py-1 rounded-lg">
+              Start
+            </a>
+          </td>
         `;
-      }).join("");
-    }
+        tr.onclick = () => toggleStudentDetailRow(rec.key);
+        tbody.appendChild(tr);
 
-    function renderStudentDashboard() {
-      const titleEl = document.getElementById("dashTitle");
-      const subEl = document.getElementById("dashSubtitle");
-      const scoreBadge = document.getElementById("dashTotalScoreBadge");
-      const timeBadge = document.getElementById("dashTotalTimeBadge");
-      const todayBadge = document.getElementById("dashTodayCountBadge");
-      const blockedBanner = document.getElementById("dashBlockedBanner");
-      const tbody = document.getElementById("studentDashboardTbody");
-
-      if (!currentUser) {
-        titleEl.textContent = "Student Dashboard";
-        subEl.textContent = "Sign in above to view level-by-level progress (3 trials per level), total usage time, and today's completion status.";
-        blockedBanner.classList.add("hidden");
-        tbody.innerHTML = `<tr><td colspan="8" class="text-center text-slate-500 py-4 font-semibold">No student selected yet.</td></tr>`;
-        return;
-      }
-
-      const allUserSubs = getUserSubmissions(currentUser.id);
-      const todaySubs = getTodaySubmissionsForUser(currentUser.id);
-      const totalScore = allUserSubs.reduce((acc, r) => acc + r.score, 0);
-      const totalSecs = allUserSubs.reduce((acc, r) => acc + r.durationSeconds, 0);
-
-      titleEl.textContent = `${currentUser.name} (${currentUser.id}) • ${currentUser.className}`;
-      subEl.textContent = `EMIS ID: ${currentUser.emis} • Total Submissions: ${allUserSubs.length} • Today's M05 Submissions: ${todaySubs.length}`;
-      scoreBadge.textContent = `Score: ${totalScore}`;
-      timeBadge.textContent = `Time: ${formatSeconds(totalSecs)}`;
-      todayBadge.textContent = `Today Submissions: ${todaySubs.length}`;
-
-      const game = GAMES_CATALOG[0];
-      const todayGameRows = getTodaySubmissionsForUser(currentUser.id, game.gameCode);
-      const todayDoneLevels = new Set(todayGameRows.map(r => r.levelName));
-
-      if (todayDoneLevels.size >= game.levelsCount * DAILY_SUBMISSION_LIMIT) {
-        blockedBanner.classList.remove("hidden");
-        blockedBanner.textContent = `Daily Limit Reached: You have completed all ${game.levelsCount} levels of ${game.gameCode} today (Total Submissions: ${allUserSubs.length}, including today's M05 submission: ${todayGameRows.length} trials). Please retry tomorrow!`;
-      } else {
-        blockedBanner.classList.add("hidden");
-      }
-
-      const rows = [];
-      for (let lvl = 1; lvl <= game.levelsCount; lvl++) {
-        const lvlName = `Level${lvl}-M05-4.${lvl}`;
-        const lvlSubs = allUserSubs.filter(r => r.gameCode === game.gameCode && r.levelName === lvlName);
-        const t1 = lvlSubs.find(r => r.subTrial === 1);
-        const t2 = lvlSubs.find(r => r.subTrial === 2);
-        const t3 = lvlSubs.find(r => r.subTrial === 3);
-        const lvlScore = (t1?.score || 0) + (t2?.score || 0) + (t3?.score || 0);
-        const maxDur = Math.max(0, t1?.durationSeconds || 0, t2?.durationSeconds || 0, t3?.durationSeconds || 0);
-        const doneToday = todayDoneLevels.has(lvlName);
-
-        rows.push(`
-          <tr>
-            <td class="font-bold text-slate-700">${game.displayCode}</td>
-            <td class="font-extrabold text-indigo-800">${lvlName}</td>
-            <td>${t1 ? `<span class="text-emerald-700 font-extrabold">${t1.score} ✓</span>` : `<span class="text-slate-400">--</span>`}</td>
-            <td>${t2 ? `<span class="text-emerald-700 font-extrabold">${t2.score} ✓</span>` : `<span class="text-slate-400">--</span>`}</td>
-            <td>${t3 ? `<span class="text-emerald-700 font-extrabold">${t3.score} ✓</span>` : `<span class="text-slate-400">--</span>`}</td>
-            <td class="font-extrabold text-slate-900">${lvlScore}</td>
-            <td class="font-mono font-bold text-slate-700">${formatSeconds(maxDur)}</td>
-            <td>${doneToday ? `<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold text-[11px]">Completed Today</span>` : `<span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-bold text-[11px]">Open</span>`}</td>
-          </tr>
-        `);
-      }
-      tbody.innerHTML = rows.join("");
-    }
-
-    function renderGameTableReport() {
-      const tbody = document.getElementById("rep-gameTable");
-      tbody.innerHTML = GAMES_CATALOG.map(g => {
-        const subs = sheetSubmissions.filter(s => s.gameCode === g.gameCode);
-        return `
-          <tr>
-            <td class="font-extrabold text-indigo-800">${g.gameCode}</td>
-            <td class="font-bold">${g.displayCode}</td>
-            <td class="font-bold">${g.title}</td>
-            <td>${g.standard}</td>
-            <td>${g.levelsCount}</td>
-            <td>${TRIALS_PER_LEVEL}</td>
-            <td class="font-extrabold text-emerald-700">${subs.length}</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function renderGamewiseAbstract() {
-      const tbody = document.getElementById("rep-gameAbstract");
-      tbody.innerHTML = GAMES_CATALOG.map(g => {
-        const subs = sheetSubmissions.filter(s => s.gameCode === g.gameCode);
-        const users = new Set(subs.map(s => s.studentId));
-        const totalScore = subs.reduce((a, b) => a + b.score, 0);
-        const totalSecs = subs.reduce((a, b) => a + b.durationSeconds, 0);
-        const avgScore = users.size ? (totalScore / users.size).toFixed(1) : "0.0";
-        return `
-          <tr>
-            <td class="font-extrabold text-indigo-800">${g.gameCode}</td>
-            <td class="font-bold">${g.title}</td>
-            <td class="font-extrabold">${users.size}</td>
-            <td class="font-bold">${subs.length}</td>
-            <td class="font-extrabold text-emerald-700">${totalScore}</td>
-            <td class="font-bold">${avgScore}</td>
-            <td class="font-mono">${formatSeconds(totalSecs)}</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function toggleExpandedReportRow(rowDomId) {
-      const tr = document.getElementById(rowDomId);
-      if (tr) tr.classList.toggle("hidden");
-    }
-
-    function renderGamewiseUserwiseReport() {
-      const tbody = document.getElementById("rep-gameUserReport");
-      const rows = [];
-
-      DIRECTORY.forEach((p, pIdx) => {
-        const subs = getUserSubmissions(p.id);
-        if (!subs.length) return;
-        const levelsDone = new Set(subs.map(s => s.levelName)).size;
-        const totalScore = subs.reduce((a, b) => a + b.score, 0);
-        const totalSecs = subs.reduce((a, b) => a + b.durationSeconds, 0);
-        const lastTs = subs[subs.length - 1]?.timestamp?.slice(0, 10) || getTodayKey();
-        const detailRowId = `guDetail_${p.id}_${pIdx}`;
-
-        const trialBadges = subs.map(s =>
-          `<span class="inline-block bg-slate-100 border border-slate-300 rounded px-1.5 py-0.5 text-[11px] font-bold mr-1 mb-1">${s.levelName} T${s.subTrial}: ${s.score}</span>`
-        ).join("");
-
-        rows.push(`
-          <tr class="cursor-pointer" onclick="toggleExpandedReportRow('${detailRowId}')">
-            <td class="font-extrabold text-indigo-800">T2_NovW3_M514a</td>
-            <td class="font-extrabold">${p.id}</td>
-            <td class="font-bold text-slate-900">${p.name} <span class="text-[11px] text-sky-700 font-bold">[▼ Trials]</span></td>
-            <td>${p.className}</td>
-            <td class="font-bold">${levelsDone}/8</td>
-            <td class="font-extrabold text-emerald-700">${totalScore}</td>
-            <td class="font-mono">${formatSeconds(totalSecs)}</td>
-            <td>${lastTs}</td>
-          </tr>
-          <tr id="${detailRowId}" class="hidden">
-            <td colspan="8" class="bg-sky-50/70 p-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                <span class="text-xs font-extrabold text-slate-800">${p.name} (${p.id}) — Recorded Trials &amp; Private Drive Audio:</span>
-                <button
-                  type="button"
-                  onclick="event.stopPropagation(); triggerHomeAudioRecall('${p.id}', '${p.shortCode}', '${p.emis}', '${p.name.replace(/'/g, "\\'")}', 'T2_NovW3_M514a')"
-                  class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-2.5 py-1 rounded-lg text-xs cursor-pointer"
-                  title="Recall saved audio from private Drive (Student owner or Admin only)"
-                >
-                  🔊 Recall
-                </button>
-              </div>
-              <div>${trialBadges || "No trial breakdown"}</div>
-            </td>
-          </tr>
-        `);
-      });
-
-      tbody.innerHTML = rows.length
-        ? rows.join("")
-        : `<tr><td colspan="8" class="text-center text-slate-500 py-4 font-semibold">No game submissions recorded yet.</td></tr>`;
-    }
-
-    function renderUserwiseAbstract() {
-      const tbody = document.getElementById("rep-userAbstract");
-      const today = getTodayKey();
-      tbody.innerHTML = DIRECTORY.map(p => {
-        const subs = getUserSubmissions(p.id);
-        const gamesCount = new Set(subs.map(s => s.gameCode)).size;
-        const totalScore = subs.reduce((a, b) => a + b.score, 0);
-        const totalSecs = subs.reduce((a, b) => a + b.durationSeconds, 0);
-        const todayCount = subs.filter(s => s.dateKey === today).length;
-        return `
-          <tr>
-            <td class="font-extrabold text-indigo-800">${p.id}</td>
-            <td class="font-mono text-xs">${p.emis}</td>
-            <td class="font-bold">${p.name}</td>
-            <td>${p.className}</td>
-            <td>${p.gender}</td>
-            <td class="font-bold">${gamesCount}</td>
-            <td class="font-extrabold text-emerald-700">${totalScore}</td>
-            <td class="font-mono">${formatSeconds(totalSecs)}</td>
-            <td class="font-bold">${todayCount}</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function renderUserwiseGamewiseReport() {
-      const tbody = document.getElementById("rep-userGameReport");
-      const rows = [];
-      DIRECTORY.forEach(p => {
-        const subs = getUserSubmissions(p.id);
-        if (!subs.length) return;
-        const totalScore = subs.reduce((a, b) => a + b.score, 0);
-        const totalSecs = subs.reduce((a, b) => a + b.durationSeconds, 0);
-        const lastDate = subs[subs.length - 1]?.dateKey || getTodayKey();
-        rows.push(`
-          <tr>
-            <td class="font-extrabold text-indigo-800">${p.id}</td>
-            <td class="font-bold">${p.name}</td>
-            <td>${p.className}</td>
-            <td class="font-bold">T2_NovW3_M514a</td>
-            <td class="font-bold">${subs.length}/24</td>
-            <td class="font-extrabold text-emerald-700">${totalScore}</td>
-            <td class="font-mono">${formatSeconds(totalSecs)}</td>
-            <td>${lastDate}</td>
-          </tr>
-        `);
-      });
-      tbody.innerHTML = rows.length
-        ? rows.join("")
-        : `<tr><td colspan="8" class="text-center text-slate-500 py-4 font-semibold">No user-game records yet.</td></tr>`;
-    }
-
-    function computeUserMetrics(profile) {
-      const subs = getUserSubmissions(profile.id);
-      return {
-        ...profile,
-        totalScore: subs.reduce((a, b) => a + b.score, 0),
-        trialsDone: subs.length,
-        totalSecs: subs.reduce((a, b) => a + b.durationSeconds, 0)
-      };
-    }
-
-    function renderOverallLeaderboard() {
-      const tbody = document.getElementById("rep-overallLb");
-      const ranked = DIRECTORY.map(computeUserMetrics)
-        .sort((a, b) => b.totalScore - a.totalScore || a.totalSecs - b.totalSecs);
-
-      tbody.innerHTML = ranked.map((u, idx) => `
-        <tr>
-          <td class="font-extrabold text-amber-700">#${idx + 1}</td>
-          <td class="font-extrabold text-indigo-800">${u.id}</td>
-          <td class="font-bold">${u.name}</td>
-          <td>${u.className}</td>
-          <td class="font-extrabold text-emerald-700">${u.totalScore}</td>
-          <td class="font-bold">${u.trialsDone}</td>
-          <td class="font-mono">${formatSeconds(u.totalSecs)}</td>
-        </tr>
-      `).join("");
-    }
-
-    function renderClasswiseLeaderboard() {
-      const cls = document.getElementById("classLbSelect").value;
-      const tbody = document.getElementById("rep-classLb");
-      const ranked = DIRECTORY
-        .filter(p => p.className === cls)
-        .map(computeUserMetrics)
-        .sort((a, b) => b.totalScore - a.totalScore || a.totalSecs - b.totalSecs);
-
-      tbody.innerHTML = ranked.map((u, idx) => `
-        <tr>
-          <td class="font-extrabold text-amber-700">#${idx + 1}</td>
-          <td class="font-extrabold text-indigo-800">${u.id}</td>
-          <td class="font-bold">${u.name}</td>
-          <td>${u.gender}</td>
-          <td class="font-extrabold text-emerald-700">${u.totalScore}</td>
-          <td class="font-bold">${u.trialsDone}</td>
-          <td class="font-mono">${formatSeconds(u.totalSecs)}</td>
-        </tr>
-      `).join("");
-    }
-
-    function renderMembersSection() {
-      const tbody = document.getElementById("rep-members");
-      const members = DIRECTORY.filter(p => p.className === "Members").map(computeUserMetrics);
-      tbody.innerHTML = members.map(m => `
-        <tr>
-          <td class="font-extrabold text-indigo-800">${m.id}</td>
-          <td class="font-mono">${m.emis}</td>
-          <td class="font-bold">${m.name}</td>
-          <td>${m.role}</td>
-          <td class="font-extrabold text-emerald-700">${m.totalScore}</td>
-          <td class="font-bold">${m.trialsDone}</td>
-          <td class="font-mono">${formatSeconds(m.totalSecs)}</td>
-        </tr>
-      `).join("");
-    }
-
-    function renderAllViews() {
-      renderGameSelectionTable();
-      renderStudentDashboard();
-      renderGameTableReport();
-      renderGamewiseAbstract();
-      renderGamewiseUserwiseReport();
-      renderUserwiseAbstract();
-      renderUserwiseGamewiseReport();
-      renderOverallLeaderboard();
-      renderClasswiseLeaderboard();
-      renderMembersSection();
-    }
-
-    function switchSection(secKey) {
-      const keys = [
-        "home", "gameTable", "gameAbstract", "gameUserReport",
-        "userAbstract", "userGameReport", "overallLb", "classLb", "members"
-      ];
-      keys.forEach(k => {
-        const secEl = document.getElementById(`sec-${k}`);
-        const tabEl = document.getElementById(`tab-${k}`);
-        if (secEl) secEl.classList.toggle("hidden", k !== secKey);
-        if (tabEl) {
-          tabEl.classList.toggle("active", k === secKey);
-          tabEl.classList.toggle("inactive", k !== secKey);
+        if (expandedStudentKey === rec.key) {
+          const detailTr = document.createElement("tr");
+          const detailTd = document.createElement("td");
+          detailTd.colSpan = 7;
+          detailTd.className = "p-0";
+          detailTd.innerHTML = renderTrialMatrixHTML(rec);
+          detailTr.appendChild(detailTd);
+          tbody.appendChild(detailTr);
         }
       });
     }
 
-    /* =====================================================================
-       RESTRICTED DRIVE AUDIO RECALL ON HOMEPAGE (STUDENT OWNER OR ADMIN)
-       ===================================================================== */
-    let pendingHomeRecallTarget = null;
-
-    function triggerHomeAudioRecall(studentId, shortCode, dbStuId, studentName, gameCode) {
-      pendingHomeRecallTarget = {
-        studentId: String(studentId || "").trim().toUpperCase(),
-        shortCode: String(shortCode || studentId || "").trim().toUpperCase(),
-        dbStuId: String(dbStuId || "").trim().toUpperCase(),
-        studentName: String(studentName || studentId || "").trim(),
-        gameCode: String(gameCode || "T2_NovW3_M514a").trim()
-      };
-
-      const loggedInId = currentUser ? String(currentUser.id || "").trim().toUpperCase() : "";
-      if (loggedInId && loggedInId === pendingHomeRecallTarget.studentId) {
-        executeHomeAudioRecall("");
-        return;
+    async function refreshDashboardData() {
+      studentRecords = buildSeedRecords();
+      if (!expandedStudentKey && studentRecords.length > 0) {
+        expandedStudentKey = studentRecords[0].key;
       }
-
-      document.getElementById("homeRecallModalSub").textContent =
-        `Audio for ${pendingHomeRecallTarget.studentName} (${pendingHomeRecallTarget.studentId}) is restricted to the student owner or Admin. Enter Admin password:`;
-      document.getElementById("homeRecallAuthError").classList.add("hidden");
-      document.getElementById("homeRecallAdminInput").value = "";
-      document.getElementById("homeRecallAuthModal").classList.remove("hidden");
-      setTimeout(() => document.getElementById("homeRecallAdminInput").focus(), 50);
-    }
-
-    function closeHomeRecallModal() {
-      document.getElementById("homeRecallAuthModal").classList.add("hidden");
-    }
-
-    function submitHomeRecallAdmin() {
-      const pass = document.getElementById("homeRecallAdminInput").value.trim();
-      const errEl = document.getElementById("homeRecallAuthError");
-      if (!pass) {
-        errEl.textContent = "Please enter the Admin password.";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      closeHomeRecallModal();
-      executeHomeAudioRecall(pass);
-    }
-
-    function closeHomeAudioBar() {
-      const bar = document.getElementById("homeAudioPlayerBar");
-      const audioEl = document.getElementById("homeAudioPlayerEl");
-      audioEl.pause();
-      bar.classList.add("hidden");
-    }
-
-    async function executeHomeAudioRecall(adminPasscode) {
-      if (!pendingHomeRecallTarget) return;
-      const statusText = document.getElementById("syncStatusText");
-      statusText.textContent = `Recalling Drive audio for ${pendingHomeRecallTarget.studentName}...`;
-
-      try {
-        const res = await fetch(GOOGLE_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "recallStudentAudio",
-            shortCode: pendingHomeRecallTarget.shortCode,
-            studentId: pendingHomeRecallTarget.studentId,
-            dbStuId: pendingHomeRecallTarget.dbStuId,
-            gameCode: pendingHomeRecallTarget.gameCode,
-            adminPasscode: adminPasscode || ""
-          })
-        });
-        const data = await res.json();
-        if (data && data.ok && data.audioBase64) {
-          const byteChars = atob(data.audioBase64);
-          const byteNums = new Array(byteChars.length);
-          for (let i = 0; i < byteChars.length; i++) {
-            byteNums[i] = byteChars.charCodeAt(i);
-          }
-          const audioBlob = new Blob([new Uint8Array(byteNums)], { type: data.mimeType || "audio/webm" });
-          const bar = document.getElementById("homeAudioPlayerBar");
-          const label = document.getElementById("homeAudioPlayerLabel");
-          const audioEl = document.getElementById("homeAudioPlayerEl");
-          label.textContent = `${pendingHomeRecallTarget.studentName}: ${data.fileName || "Audio"}`;
-          audioEl.src = URL.createObjectURL(audioBlob);
-          bar.classList.remove("hidden");
-          audioEl.play().catch(() => {});
-          statusText.textContent = `Playing Drive Audio for ${pendingHomeRecallTarget.studentName} ✓`;
-        } else {
-          statusText.textContent = (data && data.error) ? data.error : "No saved audio found for this student.";
-        }
-      } catch (err) {
-        statusText.textContent = "Unable to recall audio from Drive right now.";
-      }
+      renderDashboardTable();
+      document.getElementById("dashboardStatusText").textContent =
+        `Date: ${getTodayDateStr()} • 100% required per trial • 1 submission per trial per day`;
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      filterDirectoryDropdown();
-      try {
-        const saved = sessionStorage.getItem("amelur_active_user");
-        if (saved) {
-          currentUser = JSON.parse(saved);
-          updateActiveUserUI();
-        }
-      } catch (e) {}
-      renderAllViews();
-      refreshAllLmsData(false);
+      refreshDashboardData();
     });
   </script>
 </body>
 </html>
 
 
-
+    
