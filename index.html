@@ -283,22 +283,17 @@
           <table class="term2-table" id="term2GamesTable">
             <thead>
               <tr>
-                <th rowspan="2" class="w-16">Std</th>
-                <th rowspan="2" class="w-24">Subject</th>
-                <th colspan="4" class="bg-sky-950/80 text-sky-300">October (Term-2)</th>
-                <th colspan="4" class="bg-emerald-950/80 text-emerald-300">November (Term-2)</th>
-                <th class="bg-amber-950/80 text-amber-300">Dec (Term-2)</th>
-              </tr>
-              <tr>
-                <th>W1</th>
-                <th>W2</th>
-                <th>W3</th>
-                <th>Monthly</th>
-                <th>W1</th>
-                <th>W2</th>
-                <th>W3</th>
-                <th>Monthly</th>
-                <th>Term-2 Exam</th>
+                <th class="w-16">Std</th>
+                <th class="w-24">Subject</th>
+                <th class="bg-sky-950/80 text-sky-300">Oct W1</th>
+                <th class="bg-sky-950/80 text-sky-300">Oct W2</th>
+                <th class="bg-sky-950/80 text-sky-300">Oct W3</th>
+                <th class="bg-sky-950/80 text-sky-300">Oct Monthly</th>
+                <th class="bg-emerald-950/80 text-emerald-300">Nov W1</th>
+                <th class="bg-emerald-950/80 text-emerald-300">Nov W2</th>
+                <th class="bg-emerald-950/80 text-emerald-300">Nov W3</th>
+                <th class="bg-emerald-950/80 text-emerald-300">Nov Monthly</th>
+                <th class="bg-amber-950/80 text-amber-300">Dec Term-2</th>
               </tr>
             </thead>
             <tbody id="term2TableBody">
@@ -356,6 +351,10 @@
       </div>
 
     </section>
+
+
+
+
 
     <!-- ==================== TAB 2: REPORTS & LEADERBOARD (4-CHAR SHORT CODES ONLY) ==================== -->
     <section id="reportsView" class="hidden space-y-3">
@@ -516,8 +515,7 @@
     </div>
   </div>
 
-
-    <script>
+  <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxhPn9DO3OYGKJqyTzKNH--Gs_K5L2fQ-atShJLssH-sy7NyniAmRPelRT59fbeg8Sg/exec";
 
     /* =====================================================================
@@ -586,20 +584,17 @@
       }
     ];
 
-    // Map ready game codes to their target page URLs (fallback to M05_3.html for demo/practice)
     const GAME_PAGE_ROUTES = {
-  'M514a': 'T2_NovW3_M514a.html',
-  'M514':  'T2_NovW3_M514a.html',
-  'M05':   'T2_NovW3_M514a.html',
-  'M513':  'T2_NovW3_M514a.html',
-  'M515':  'T2_NovW3_M514a.html',
-  'M510':  'T2_NovW3_M514a.html',
-  'M511':  'T2_NovW3_M514a.html',
-  'M512':  'T2_NovW3_M514a.html'
-};
+      'M514a': 'T2_NovW3_M514a.html',
+      'M514':  'T2_NovW3_M514a.html',
+      'M05':   'T2_NovW3_M514a.html',
+      'M513':  'T2_NovW3_M514a.html',
+      'M515':  'T2_NovW3_M514a.html',
+      'M510':  'T2_NovW3_M514a.html',
+      'M511':  'T2_NovW3_M514a.html',
+      'M512':  'T2_NovW3_M514a.html'
+    };
 
-
-      
     function isGameCodeReady(code) {
       if (!code) return false;
       const upper = code.trim().toUpperCase();
@@ -611,6 +606,26 @@
     let activeStandard = 5;
     let selectedShortCode = '5B15';
     let sheetRecords = [];
+    const expandedStandards = new Set([5]);
+
+    function toggleStandardGroup(stdNum) {
+      if (expandedStandards.has(stdNum)) {
+        expandedStandards.delete(stdNum);
+      } else {
+        expandedStandards.add(stdNum);
+      }
+      renderTerm2GameCodesTable();
+    }
+
+    function setAllStandardsExpanded(expand) {
+      expandedStandards.clear();
+      if (expand) {
+        TERM2_STANDARDS.forEach((s) => expandedStandards.add(s.std));
+      } else {
+        expandedStandards.add(5);
+      }
+      renderTerm2GameCodesTable();
+    }
 
     function renderTerm2GameCodesTable() {
       const tbody = document.getElementById('term2TableBody');
@@ -618,7 +633,22 @@
       tbody.innerHTML = '';
 
       TERM2_STANDARDS.forEach((stdBlock) => {
-        stdBlock.subjects.forEach((subj, sIdx) => {
+        const isExpanded = expandedStandards.has(stdBlock.std);
+
+        const headerTr = document.createElement('tr');
+        headerTr.innerHTML = `
+          <td colspan="11" onclick="toggleStandardGroup(${stdBlock.std})" class="std-group-header text-left px-3 py-2">
+            <div class="flex items-center justify-between">
+              <span>${isExpanded ? '▾' : '▸'} ${stdBlock.stdLabel} — Click to ${isExpanded ? 'collapse' : 'expand'} subjects &amp; Term-2 game codes</span>
+              <span class="text-[11px] font-bold text-emerald-300">${isExpanded ? 'Expanded' : 'Collapsed'}</span>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(headerTr);
+
+        if (!isExpanded) return;
+
+        stdBlock.subjects.forEach((subj) => {
           const tr = document.createElement('tr');
           const allCodes = [
             ...subj.oct.map((c, i) => ({ code: c, slot: `Oct ${i < 3 ? 'W' + (i + 1) : 'Monthly'}` })),
@@ -626,11 +656,7 @@
             ...subj.dec.map((c) => ({ code: c, slot: 'Dec Term-2' }))
           ];
 
-          let cellsHTML = '';
-          if (sIdx === 0) {
-            cellsHTML += `<td rowspan="6" class="std-cell">${stdBlock.stdLabel}</td>`;
-          }
-          cellsHTML += `<td class="subj-cell">${subj.name}</td>`;
+          let cellsHTML = `<td class="std-cell">${stdBlock.stdLabel}</td><td class="subj-cell">${subj.name}</td>`;
 
           allCodes.forEach((item) => {
             const ready = isGameCodeReady(item.code);
@@ -669,7 +695,6 @@
         selectedGameCode = code;
         selectedGameMeta = { code, stdLabel, subject, slot };
       } else if (selectedGameCode === code) {
-        // Keep a valid available game selected by default or clear until ticked
         selectedGameCode = 'M514a';
         selectedGameMeta = { code: 'M514a', stdLabel: 'Std-5', subject: 'Maths', slot: 'Nov W3' };
       }
@@ -741,8 +766,6 @@
 
     /* =====================================================================
        3. 15-CHAR HIDDEN STU_ID BUILDER (DATABASE ONLY; 4-CHAR DISPLAY ONLY)
-       Format: Std(1) + Gender(1) + Serial(2) + Name1st(1) + Father1st(1) +
-               BirthDate(2) + BirthMonth(2) + Last5Emis(5) = 15 chars
        ===================================================================== */
     function populateDateMonthDropdowns() {
       const ddSel = document.getElementById('inpBirthDate');
@@ -805,7 +828,6 @@
       document.getElementById('inpGender').value = genderChar;
       document.getElementById('inpSerial').value = serialStr;
 
-      // Load saved student profile if previously entered for this 4-char code
       const savedProfiles = JSON.parse(localStorage.getItem('amelur_t2_profiles') || '{}');
       const prof = savedProfiles[shortCode] || {};
 
@@ -865,7 +887,6 @@
       );
       document.getElementById('hiddenLongStuId').value = hiddenLongStuId;
 
-      // Save profile locally keyed by 4-char short code
       const savedProfiles = JSON.parse(localStorage.getItem('amelur_t2_profiles') || '{}');
       savedProfiles[shortCode] = {
         shortCode, std: stdVal, gender: genVal, serial: serVal,
@@ -876,7 +897,6 @@
       localStorage.setItem('amelur_t2_profiles', JSON.stringify(savedProfiles));
       localStorage.setItem('amelur_t2_active_short_code', shortCode);
 
-      // Sync registration/login with hidden 15-char Stu_ID to Google Sheet
       const regPayload = {
         action: 'registerStudent',
         term: 'Term-2',
@@ -906,8 +926,7 @@
         body: new URLSearchParams(regPayload).toString()
       }).catch(() => {});
 
-      // Launch selected game passing ONLY 4-char shortCode as display studentId, plus hidden longId param for DB sync
-      const targetPage = GAME_PAGE_ROUTES[selectedGameMeta.code] || 'M05_3.html';
+      const targetPage = GAME_PAGE_ROUTES[selectedGameMeta.code] || 'T2_NovW3_M514a.html';
       const query = new URLSearchParams({
         gameCode: selectedGameMeta.code,
         shortCode: shortCode,
@@ -922,11 +941,7 @@
       window.location.href = `${targetPage}?${query.toString()}`;
     }
 
-
-
-
-
-/* =====================================================================
+    /* =====================================================================
        4. SHORT CODE EXTRACTION (SHOW ONLY 4-CHAR CODE IN UI/REPORTS/LEADERBOARD)
        ===================================================================== */
     function extractShortCodeFromRecord(rec) {
@@ -966,7 +981,6 @@
           return idVal.length >= 4 && !/^(Std-|GameCodes|Timestamp)$/i.test(idVal);
         });
       } catch (err) {
-        // Fallback to locally stored Term-2 profiles/submissions when offline or CORS-restricted
         const savedProfiles = JSON.parse(localStorage.getItem('amelur_t2_profiles') || '{}');
         sheetRecords = Object.keys(savedProfiles).map((sc) => ({
           shortCode: sc,
@@ -993,7 +1007,6 @@
         return;
       }
 
-      // Group by 4-character short code so only short codes appear in reports & leaderboards
       const groupedMap = new Map();
       sheetRecords.forEach((rec) => {
         const sc = extractShortCodeFromRecord(rec);
@@ -1061,7 +1074,6 @@
         `;
         tbody.appendChild(tr);
 
-        // Expandable 24-Trial Matrix Row (L1-T1..L8-T3) showing ONLY 4-char short code
         const detailTr = document.createElement('tr');
         detailTr.id = `trial-row-${item.shortCode}`;
         detailTr.className = 'hidden bg-slate-950/90';
@@ -1080,7 +1092,7 @@
             if (matched) {
               trialCells.push(`<td class="text-emerald-300 font-mono font-bold">${matched.levelScore || matched.score || '✓'}</td>`);
             } else {
-              const targetPage = GAME_PAGE_ROUTES[item.gameCode] || 'M05_3.html';
+              const targetPage = GAME_PAGE_ROUTES[item.gameCode] || 'T2_NovW3_M514a.html';
               const linkUrl = `${targetPage}?gameCode=${encodeURIComponent(item.gameCode)}&shortCode=${encodeURIComponent(item.shortCode)}&studentId=${encodeURIComponent(item.shortCode)}&level=${lvl}&trialId=${t}`;
               trialCells.push(`<td><a href="${linkUrl}" class="text-amber-400 hover:underline font-mono font-bold">Play</a></td>`);
             }
@@ -1156,4 +1168,13 @@
     });
   </script>
 </body>
-</html>        
+</html>
+
+
+
+
+
+
+
+
+Reply **"next"** for **Part 2 of 3: `index.html` (Reports, Login Modal & Collapsible Step 1 Sc
