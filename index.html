@@ -61,6 +61,18 @@
       top: 0;
       z-index: 10;
     }
+    .std-group-header {
+      background: #0f172a;
+      color: #facc15;
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+    .std-group-header:hover {
+      background: #172554;
+    }
     .std-cell {
       background: #0f172a;
       color: #facc15;
@@ -244,16 +256,26 @@
       <!-- Step 1: Term-2 GameCodes Table Only -->
       <div class="panel-box p-2.5 sm:p-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-black">
               STEP 1
             </span>
             <h2 class="text-xs sm:text-sm font-extrabold text-white">
-              Term-2 GameCodes Table — Put a tick (✓) in the checkbox at the right of an available game code to attend:
+              Term-2 GameCodes Table — Click a Standard to expand/collapse &amp; tick (✓) an available game code:
             </h2>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="setAllStandardsExpanded(true)"
+                class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold text-sky-300 cursor-pointer">
+                Expand All
+              </button>
+              <button type="button" onclick="setAllStandardsExpanded(false)"
+                class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold text-slate-300 cursor-pointer">
+                Std-5 Only
+              </button>
+            </div>
           </div>
           <div id="selectedGameBanner" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-amber-300">
-            Selected Game: <span id="selectedGameLabel">M514a (Std-5 Maths • Term-2)</span>
+            Selected Game: <span id="selectedGameLabel">M514a (Std-5 Maths • Nov W3)</span>
           </div>
         </div>
 
@@ -493,7 +515,6 @@
       </form>
     </div>
   </div>
-
 
 
     <script>
