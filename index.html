@@ -172,6 +172,16 @@
       color: #cbd5e1;
       font-weight: 800;
     }
+    .trial-status-label-col {
+      background: #172033;
+      color: #e2e8f0;
+      font-weight: 800;
+      text-align: left !important;
+      padding-left: 8px !important;
+      position: sticky;
+      left: 0;
+      z-index: 5;
+    }
 
     @media (orientation: portrait) {
       #portraitHint {
@@ -310,7 +320,7 @@
               STEP 2
             </span>
             <h2 class="text-xs sm:text-sm font-extrabold text-white">
-              Click your 4-character Short Student Code (15 Boys &amp; 15 Girls per Standard) to enter details &amp; start the ticked game:
+              Click your 4-character Short Student Code (15 Boys &amp; 15 Girls per Standard) to view Trial Status &amp; start the ticked game:
             </h2>
           </div>
 
@@ -342,11 +352,33 @@
         </div>
       </div>
 
+      <!-- Pre-Game Trial Status Matrix (Displayed before game page load: Sub1..Sub3 Date, Time, UsedTime across L1-T1..L8-T3 + upto L8-T3) -->
+      <div class="panel-box p-2.5 sm:p-3.5" id="preGameTrialStatusPanel">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-black">
+              TRIAL STATUS
+            </span>
+            <h2 class="text-xs sm:text-sm font-extrabold text-white">
+              Submission History Before Game Load — Code: <span id="preStatusShortCode" class="font-mono text-amber-300">5B15</span>
+            </h2>
+          </div>
+          <span class="text-[11px] text-slate-400 font-semibold">
+            Shows Sub1–Sub3 (Date, Time, UsedTime) from L1-T1 to L8-T3 &amp; upto L8-T3
+          </span>
+        </div>
+
+        <div class="overflow-x-auto rounded-lg border border-slate-700">
+          <table class="trial-table" id="preGameTrialStatusTable">
+            <thead id="preGameTrialStatusHead"></thead>
+            <tbody id="preGameTrialStatusBody"></tbody>
+          </table>
+        </div>
+      </div>
+
     </section>
 
-
-
-<!-- ==================== TAB 2: REPORTS & LEADERBOARD (4-CHAR SHORT CODES ONLY) ==================== -->
+    <!-- ==================== TAB 2: REPORTS & LEADERBOARD (4-CHAR SHORT CODES ONLY) ==================== -->
     <section id="reportsView" class="hidden space-y-3">
       <div class="panel-box p-3 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -391,18 +423,31 @@
 
   </main>
 
-  <!-- ==================== STUDENT PRACTICE / LOGIN MODAL (BUILDS HIDDEN 15-CHAR STU_ID) ==================== -->
+  <!-- ==================== STUDENT PRACTICE / LOGIN MODAL (BUILDS HIDDEN 15-CHAR STU_ID + TRIAL STATUS BEFORE LAUNCH) ==================== -->
   <div id="studentLoginModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
-    <div class="bg-slate-900 border-2 border-sky-500/60 rounded-2xl max-w-2xl w-full p-3.5 sm:p-5 shadow-2xl my-auto">
+    <div class="bg-slate-900 border-2 border-sky-500/60 rounded-2xl max-w-3xl w-full p-3.5 sm:p-5 shadow-2xl my-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-3">
         <div>
-          <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">Step 2 &amp; 3 • Student Practice &amp; Game Login</span>
+          <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">Step 2 &amp; 3 • Trial Status &amp; Game Login</span>
           <h3 class="text-base sm:text-lg font-black text-white">
             Short Code: <span id="modalShortCodeBadge" class="text-amber-300 font-mono px-2 py-0.5 bg-slate-800 rounded-lg border border-amber-400/40">5B15</span>
             <span class="text-xs font-bold text-slate-400 ml-2">→ Game: <strong id="modalTargetGame" class="text-sky-300">M514a</strong></span>
           </h3>
         </div>
         <button type="button" onclick="closeStudentModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-600 text-white font-black cursor-pointer">✕</button>
+      </div>
+
+      <!-- Trial Status Displayed Inside Modal Before Game Load -->
+      <div class="mb-3 bg-slate-950/90 border border-slate-800 rounded-xl p-2.5">
+        <div class="text-[11px] font-extrabold text-amber-300 mb-1.5">
+          Trial Status Before Game Load (<span id="modalTrialStatusCode" class="font-mono">5B15</span>):
+        </div>
+        <div class="overflow-x-auto max-h-48">
+          <table class="trial-table">
+            <thead id="modalTrialStatusHead"></thead>
+            <tbody id="modalTrialStatusBody"></tbody>
+          </table>
+        </div>
       </div>
 
       <form id="studentLoginForm" onsubmit="handleStudentLoginSubmit(event)" class="space-y-3">
@@ -587,12 +632,81 @@
     let activeStandard = 5;
     let selectedShortCode = '5B15';
     let sheetRecords = [];
+    let trialHistoryByStudent = {};
 
+    /* =====================================================================
+       0. PRE-GAME TRIAL STATUS MATRIX (Sub1..Sub3 Date, Time, UsedTime)
+       ===================================================================== */
+    function getTrialKeysList() {
+      const keys = [];
+      for (let lvl = 1; lvl <= 8; lvl++) {
+        for (let t = 1; t <= 3; t++) {
+          keys.push(`L${lvl}-T${t}`);
+        }
+      }
+      keys.push('upto L8-T3');
+      return keys;
+    }
 
+    function buildSubHistoryRowsHTML(shortCode) {
+      const keys = getTrialKeysList();
+      const stuMap = trialHistoryByStudent[shortCode] || {};
+      const subRowDefs = [
+        { subIdx: 1, field: 'date', label: 'Sub1_Date' },
+        { subIdx: 1, field: 'time', label: 'Sub1_Time' },
+        { subIdx: 1, field: 'usedTime', label: 'Sub1_UsedTime' },
+        { subIdx: 2, field: 'date', label: 'Sub2_Date' },
+        { subIdx: 2, field: 'time', label: 'Sub2_Time' },
+        { subIdx: 2, field: 'usedTime', label: 'Sub2_UsedTime' },
+        { subIdx: 3, field: 'date', label: 'Sub3_Date' },
+        { subIdx: 3, field: 'time', label: 'Sub3_Time' },
+        { subIdx: 3, field: 'usedTime', label: 'Sub3_UsedTime' }
+      ];
 
+      return subRowDefs.map((def) => {
+        const cells = keys.map((k) => {
+          if (k === 'upto L8-T3') {
+            let latestEntry = null;
+            for (let lvl = 8; lvl >= 1 && !latestEntry; lvl--) {
+              for (let t = 3; t >= 1 && !latestEntry; t--) {
+                const list = stuMap[`L${lvl}-T${t}`] || [];
+                const found = list.find((item) => item.subIndex === def.subIdx);
+                if (found) latestEntry = found;
+              }
+            }
+            const val = latestEntry ? (latestEntry[def.field] || '') : '';
+            return `<td class="font-mono text-amber-300 font-bold">${val}</td>`;
+          }
+          const list = stuMap[k] || [];
+          const found = list.find((item) => item.subIndex === def.subIdx);
+          const val = found ? (found[def.field] || '') : '';
+          return `<td class="font-mono text-emerald-300">${val}</td>`;
+        }).join('');
 
+        return `<tr><td class="trial-status-label-col">${def.label}</td>${cells}</tr>`;
+      }).join('');
+    }
 
-    
+    function renderPreGameTrialStatus(shortCode) {
+      const code = String(shortCode || selectedShortCode || '5B15').trim().toUpperCase().slice(0, 4);
+      const keys = getTrialKeysList();
+      const headHTML = `<tr><th class="text-left">Level-Trial</th>${keys.map((k) => `<th>${k}</th>`).join('')}</tr>`;
+      const bodyHTML = buildSubHistoryRowsHTML(code);
+
+      const preCodeEl = document.getElementById('preStatusShortCode');
+      const preHeadEl = document.getElementById('preGameTrialStatusHead');
+      const preBodyEl = document.getElementById('preGameTrialStatusBody');
+      if (preCodeEl) preCodeEl.textContent = code;
+      if (preHeadEl) preHeadEl.innerHTML = headHTML;
+      if (preBodyEl) preBodyEl.innerHTML = bodyHTML;
+
+      const modCodeEl = document.getElementById('modalTrialStatusCode');
+      const modHeadEl = document.getElementById('modalTrialStatusHead');
+      const modBodyEl = document.getElementById('modalTrialStatusBody');
+      if (modCodeEl) modCodeEl.textContent = code;
+      if (modHeadEl) modHeadEl.innerHTML = headHTML;
+      if (modBodyEl) modBodyEl.innerHTML = bodyHTML;
+    }
 
     /* =====================================================================
        1. STEP 1: TWO-COLUMN GAMECODES TABLE RENDER (SYNCED WITH ACTIVE STD)
@@ -636,7 +750,6 @@
       monthlyTerm2Body.innerHTML = '';
 
       stdBlock.subjects.forEach((subj) => {
-        // Left Column Row: Weekly Games (Oct W1–W3 & Nov W1–W3)
         const weeklyTr = document.createElement('tr');
         const octWeekly = subj.oct.slice(0, 3).map((c, i) => ({ code: c, slot: `Oct W${i + 1}` }));
         const novWeekly = subj.nov.slice(0, 3).map((c, i) => ({ code: c, slot: `Nov W${i + 1}` }));
@@ -648,7 +761,6 @@
         weeklyTr.innerHTML = weeklyHTML;
         weeklyBody.appendChild(weeklyTr);
 
-        // Right Column Row: Monthly & Term-2 Tests (Oct Monthly, Nov Monthly, Dec Term-2)
         const monthlyTr = document.createElement('tr');
         const rightItems = [
           { code: subj.oct[3], slot: 'Oct Monthly' },
@@ -692,7 +804,6 @@
     function selectStandardTab(stdNum) {
       activeStandard = stdNum;
 
-      // Sync Step 1 Standard Tabs
       document.querySelectorAll('.s1-std-btn').forEach((btn) => {
         const bStd = parseInt(btn.getAttribute('data-s1-std'), 10);
         if (bStd === stdNum) {
@@ -702,7 +813,6 @@
         }
       });
 
-      // Sync Step 2 Standard Tabs
       document.querySelectorAll('.std-tab-btn').forEach((btn) => {
         const bStd = parseInt(btn.getAttribute('data-std'), 10);
         if (bStd === stdNum) {
@@ -810,6 +920,7 @@
     function openStudentLoginModal(stdNum, genderChar, serialNum, shortCode) {
       selectedShortCode = shortCode;
       renderShortCodeGrids();
+      renderPreGameTrialStatus(shortCode);
       populateDateMonthDropdowns();
 
       const serialStr = String(serialNum).padStart(2, '0');
@@ -960,6 +1071,27 @@
       return 0;
     }
 
+    function ingestTrialHistoryFromRows(rows) {
+      trialHistoryByStudent = {};
+      rows.forEach((r) => {
+        const sc = extractShortCodeFromRecord(r);
+        if (!sc) return;
+        const lvl = parseInt(r.level, 10) || parseInt(String(r.levelTag || '').replace(/[^0-9]/g, ''), 10) || 1;
+        const trl = parseInt(r.trial || r.trialNumber || String(r.trialId || '').replace(/^L\d+-T/i, ''), 10) || 1;
+        const ltKey = `L${lvl}-T${trl}`;
+        if (!trialHistoryByStudent[sc]) trialHistoryByStudent[sc] = {};
+        if (!trialHistoryByStudent[sc][ltKey]) trialHistoryByStudent[sc][ltKey] = [];
+        if (trialHistoryByStudent[sc][ltKey].length < 3) {
+          trialHistoryByStudent[sc][ltKey].push({
+            subIndex: trialHistoryByStudent[sc][ltKey].length + 1,
+            date: r.submittedDate || r.date || r.Date || '',
+            time: r.submittedTime || r.time || '',
+            usedTime: r.usedTime || r.levelTime || ''
+          });
+        }
+      });
+    }
+
     async function loadLiveSheetRecords() {
       const tbody = document.getElementById('reportTableBody');
       if (tbody) {
@@ -967,13 +1099,18 @@
       }
 
       try {
-        const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getRecords&term=Term-2`, { cache: 'no-store' });
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getDashboard&gameCode=514`, { cache: 'no-store' });
         const data = await res.json();
         const rows = Array.isArray(data) ? data : (Array.isArray(data.records) ? data.records : []);
         sheetRecords = rows.filter((r) => {
           const idVal = String(r.studentId || r.stuId || r.Stu_ID || r.shortCode || '').trim();
           return idVal.length >= 4 && !/^(Std-|GameCodes|Timestamp)$/i.test(idVal);
         });
+        if (data && data.trialHistoryByStudent && Object.keys(data.trialHistoryByStudent).length) {
+          trialHistoryByStudent = data.trialHistoryByStudent;
+        } else {
+          ingestTrialHistoryFromRows(sheetRecords);
+        }
       } catch (err) {
         const savedProfiles = JSON.parse(localStorage.getItem('amelur_t2_profiles') || '{}');
         sheetRecords = Object.keys(savedProfiles).map((sc) => ({
@@ -986,9 +1123,11 @@
           time: '00:00:00',
           date: new Date().toISOString().slice(0, 10)
         }));
+        ingestTrialHistoryFromRows(sheetRecords);
       }
 
       renderShortCodeGrids();
+      renderPreGameTrialStatus(selectedShortCode);
       renderReportsAndLeaderboard();
     }
 
@@ -1015,8 +1154,8 @@
             levelsCount: 1,
             bestScoreStr: rec.score || rec.levelScore || '0/36-0%',
             bestPct: pct,
-            totalTime: rec.time || rec.levelTime || '00:00:00',
-            lastDate: rec.date || rec.Date || '-',
+            totalTime: rec.usedTime || rec.time || rec.levelTime || '00:00:00',
+            lastDate: rec.submittedDate || rec.date || rec.Date || '-',
             trials: [rec]
           });
         } else {
@@ -1026,11 +1165,11 @@
             existing.bestPct = pct;
             existing.bestScoreStr = rec.score || rec.levelScore || existing.bestScoreStr;
           }
-          if (rec.time || rec.levelTime) {
-            existing.totalTime = rec.time || rec.levelTime;
+          if (rec.usedTime || rec.time || rec.levelTime) {
+            existing.totalTime = rec.usedTime || rec.time || rec.levelTime;
           }
-          if (rec.date || rec.Date) {
-            existing.lastDate = rec.date || rec.Date;
+          if (rec.submittedDate || rec.date || rec.Date) {
+            existing.lastDate = rec.submittedDate || rec.date || rec.Date;
           }
         }
       });
@@ -1079,8 +1218,8 @@
             const label = `L${lvl}-T${t}`;
             trialHeaders.push(`<th>${label}</th>`);
             const matched = item.trials.find((r) => {
-              const lvlMatch = String(r.level || '').includes(`Level${lvl}`);
-              const trlMatch = String(r.trialId || r.trial || '') === String(t);
+              const lvlMatch = String(r.level || r.levelTag || '').includes(`Level${lvl}`) || Number(r.level) === lvl;
+              const trlMatch = String(r.trialId || r.trial || '') === String(t) || String(r.trialId || '') === label;
               return lvlMatch && trlMatch;
             });
             if (matched) {
@@ -1157,6 +1296,7 @@
 
       populateDateMonthDropdowns();
       selectStandardTab(activeStandard);
+      renderPreGameTrialStatus(selectedShortCode);
       loadLiveSheetRecords();
     });
   </script>
