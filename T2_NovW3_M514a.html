@@ -636,14 +636,6 @@
     }
 
     /* Level 7 Vegetable Fractional Form Table */
-    .l7-prompt-banner {
-      background: linear-gradient(90deg, #dcfce7 0%, #f0fdf4 100%);
-      border: 2px solid #86efac;
-      border-radius: 12px;
-      padding: 10px 14px;
-      color: #0f172a;
-      font-weight: 700;
-    }
     .l7-table {
       width: 100%;
       border-collapse: separate;
@@ -813,51 +805,63 @@
       padding: 2px 4px 0 4px;
     }
 
-    .tts-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+    /* Simple Top Audio Control Table (TTS, STT, Record) */
+    .audio-ctrl-table {
+      width: 100%;
+      border-collapse: collapse;
       background: #ffffff;
-      color: #0f172a;
-      border: 1.5px solid #38bdf8;
-      border-radius: 8px;
-      padding: 2px 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
       font-size: 11px;
+    }
+    .audio-ctrl-table th,
+    .audio-ctrl-table td {
+      border: 1px solid #e2e8f0;
+      padding: 4px 7px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .audio-ctrl-table th {
+      background: #f1f5f9;
+      color: #0f172a;
       font-weight: 800;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      vertical-align: middle;
     }
-    .tts-btn:hover {
-      background: #e0f2fe;
-      border-color: #0284c7;
-    }
-    .tts-btn.speaking {
-      background: #fef08a;
-      border-color: #eab308;
-      color: #713f12;
-    }
-
-    /* Record Button placed right next to every TTS button */
-    .rec-tts-btn {
+    .tts-btn, .stt-btn, .rec-tts-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 3px;
-      background: #fff1f2;
-      color: #be123c;
-      border: 1.5px solid #fb7185;
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 2px 7px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
       transition: all 0.15s ease;
-      vertical-align: middle;
     }
-    .rec-tts-btn:hover {
-      background: #ffe4e6;
-      border-color: #e11d48;
+    .tts-btn {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #38bdf8;
     }
+    .tts-btn:hover { background: #bae6fd; }
+    .stt-btn {
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #818cf8;
+    }
+    .stt-btn:hover { background: #e0e7ff; }
+    .stt-btn.listening {
+      background: #4f46e5;
+      color: #ffffff;
+      border-color: #312e81;
+    }
+    .rec-tts-btn {
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fb7185;
+    }
+    .rec-tts-btn:hover { background: #ffe4e6; }
     .rec-tts-btn.recording {
       background: #e11d48;
       border-color: #9f1239;
@@ -984,7 +988,7 @@
       </div>
     </div>
 
-    <!-- Textbook Header -->
+    <!-- Textbook Header (Clean Source Layout — No Extra Audio Buttons Inside) -->
     <header id="textbookHeader" class="textbook-header-l1 px-3 py-2 sm:px-5 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
         <div class="badge-l1 px-2.5 py-0.5 text-sm sm:text-lg tracking-tight" id="badgeActivityCode">
@@ -993,14 +997,6 @@
         <h1 id="mainQuestionTitle" class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">
           Write the length of the ribbon in metres.
         </h1>
-        <span class="inline-flex items-center gap-1">
-          <button type="button" onclick="speakQuestionTitle()" class="tts-btn" title="Listen to question">
-            🔊 Question
-          </button>
-          <button type="button" id="rec-btn-question_title" onclick="togglePromptRecording('question_title', document.getElementById('mainQuestionTitle').textContent)" class="rec-tts-btn" title="Record student voice">
-            ● Rec
-          </button>
-        </span>
       </div>
       <span id="conversionHintBadge" class="text-xs font-semibold text-sky-900 bg-white/80 px-2.5 py-0.5 rounded-full border border-sky-300">
         100 c.m. = 1 m.
@@ -1008,35 +1004,31 @@
     </header>
 
     <!-- Instruction Helper Pill -->
-    <div class="bg-sky-50/80 border-b border-sky-100 px-3 py-1.5 flex flex-wrap items-center justify-center gap-2 text-center text-xs text-slate-700 font-medium">
+    <div class="bg-sky-50/80 border-b border-sky-100 px-3 py-1.5 text-center text-xs text-slate-700 font-medium">
       <span id="levelSubHeader">
         Level1-M05-4.1 (Trial 1/3): Drag or tap an answer card on the right to place it in the box, then select the unit (m.).
       </span>
-      <span class="inline-flex items-center gap-1">
-        <button type="button" onclick="speakInstruction()" class="tts-btn" title="Listen to instruction">
-          🔊 Instruction
-        </button>
-        <button type="button" id="rec-btn-instruction_title" onclick="togglePromptRecording('instruction_title', document.getElementById('levelSubHeader').textContent)" class="rec-tts-btn" title="Record student voice">
-          ● Rec
-        </button>
-      </span>
     </div>
 
-    <!-- Student Q&A Voice Recording & Drive Upload Status Bar -->
-    <div class="bg-amber-50/80 border-b border-amber-200 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2 flex-wrap">
-        <span class="font-extrabold text-amber-950">🎙️ Student Voice Recording:</span>
-        <span id="recTimerLabel" class="font-mono font-bold text-slate-700">00:00</span>
-        <audio id="qaAudioPreview" controls class="h-7 max-w-[200px] hidden"></audio>
-      </div>
-      <div class="flex items-center gap-2 flex-wrap">
-        <span id="qaUploadStatus" class="font-semibold text-slate-600">
-          Tap ● Rec next to any 🔊 button to record &amp; save to Drive
-        </span>
+    <!-- Simple Table Above Questions for TTS, STT, and Record Buttons -->
+    <div class="bg-slate-50 border-b border-slate-200 px-3 py-2">
+      <div class="overflow-x-auto">
+        <table class="audio-ctrl-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>TTS (Listen)</th>
+              <th>STT (Speak Check)</th>
+              <th>Record (Save Audio)</th>
+              <th>Status / Spoken Text</th>
+            </tr>
+          </thead>
+          <tbody id="topAudioControlTableBody"></tbody>
+        </table>
       </div>
     </div>
 
-    <!-- Game Workspace -->
+    <!-- Game Workspace (100% Clean Source Game Layout) -->
     <main id="gameMain" class="p-2.5 sm:p-4 bg-white">
       <!-- Horizontal Virtual Ruler with Scroll Slider & Pointer (Top for Length levels 4.1 - 4.4) -->
       <div id="virtualRulerContainer" class="mb-3"></div>
@@ -1109,7 +1101,8 @@
 
 
 
-<!-- Skip Level Password Modal -->
+
+  <!-- Skip Level Password Modal -->
   <div id="skipLevelModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl border-2 border-indigo-300 animate-pop">
       <div class="w-14 h-14 mx-auto bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center mb-3 shadow-inner">
@@ -1204,7 +1197,7 @@
     /* =====================================================================
        0. GOOGLE APPS SCRIPT & AUDIO DRIVE INTEGRATION CONFIG
        ===================================================================== */
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwo0wnLfG8Ri2Gce8yyUhjeNuiZ2SFVFp6xq6IWIH3T1FAlykaaLNT_MNbifaWKvKI89w/exec";
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxhPn9DO3OYGKJqyTzKNH--Gs_K5L2fQ-atShJLssH-sy7NyniAmRPelRT59fbeg8Sg/exec";
     const AUDIO_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -1318,25 +1311,18 @@
     }
 
     /* =====================================================================
-       0C. SEPARATE VOICE RECORDING NEXT TO EVERY TTS BUTTON (SAVES TO DRIVE)
+       0C. TOP TABLE: TTS, STT, AND SEPARATE DRIVE VOICE RECORDING
        ===================================================================== */
     let activePromptRecorder = null;
     let activePromptKey = null;
     let activePromptText = "";
     let activePromptChunks = [];
-    let recTimerInterval = null;
-    let recSeconds = 0;
+    let activeSttRecognition = null;
     const savedPromptAudioMap = {};
+    const sttTranscriptMap = {};
 
     function sanitizePromptKey(k) {
       return String(k || "prompt").replace(/[^a-zA-Z0-9_-]/g, "_");
-    }
-
-    function updateRecTimerUI() {
-      const m = String(Math.floor(recSeconds / 60)).padStart(2, "0");
-      const s = String(recSeconds % 60).padStart(2, "0");
-      const el = document.getElementById("recTimerLabel");
-      if (el) el.textContent = `${m}:${s}`;
     }
 
     function setRecBtnVisual(promptKey, state) {
@@ -1354,19 +1340,64 @@
       }
     }
 
+    function updateAudioStatusCell(promptKey, msg) {
+      const cell = document.getElementById(`audio-status-${sanitizePromptKey(promptKey)}`);
+      if (cell) cell.textContent = msg;
+    }
+
+    function runSttForPrompt(promptKey) {
+      const cleanKey = sanitizePromptKey(promptKey);
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const btn = document.getElementById(`stt-btn-${cleanKey}`);
+
+      if (!SpeechRec) {
+        updateAudioStatusCell(cleanKey, "STT not supported in this browser");
+        return;
+      }
+
+      if (activeSttRecognition) {
+        try { activeSttRecognition.stop(); } catch (e) {}
+        activeSttRecognition = null;
+      }
+
+      const rec = new SpeechRec();
+      rec.lang = currentMedium === "TA" ? "ta-IN" : "en-IN";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      if (btn) btn.classList.add("listening");
+      updateAudioStatusCell(cleanKey, "Listening...");
+
+      rec.onresult = (event) => {
+        const transcript = event.results[0][0].transcript || "";
+        sttTranscriptMap[cleanKey] = transcript;
+        updateAudioStatusCell(cleanKey, `Heard: "${transcript}"`);
+      };
+
+      rec.onerror = () => {
+        updateAudioStatusCell(cleanKey, "Could not hear clearly. Try again.");
+      };
+
+      rec.onend = () => {
+        if (btn) btn.classList.remove("listening");
+        activeSttRecognition = null;
+      };
+
+      activeSttRecognition = rec;
+      rec.start();
+    }
+
     async function togglePromptRecording(promptKey, promptText) {
       const cleanKey = sanitizePromptKey(promptKey);
-      const statusEl = document.getElementById("qaUploadStatus");
 
       if (activePromptRecorder && activePromptRecorder.state === "recording") {
         const wasSamePrompt = (activePromptKey === cleanKey);
         activePromptRecorder.stop();
-        clearInterval(recTimerInterval);
         if (wasSamePrompt) return;
       }
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        if (statusEl) statusEl.textContent = "Microphone not supported in this browser.";
+        updateAudioStatusCell(cleanKey, "Mic not supported");
         return;
       }
 
@@ -1389,39 +1420,22 @@
           const recordedKey = activePromptKey;
           const recordedText = activePromptText;
           const blob = new Blob(activePromptChunks, { type: activePromptRecorder.mimeType || "audio/webm" });
-          const previewEl = document.getElementById("qaAudioPreview");
-          if (previewEl) {
-            previewEl.src = URL.createObjectURL(blob);
-            previewEl.classList.remove("hidden");
-          }
           setRecBtnVisual(recordedKey, "saved");
           uploadPromptAudioToDrive(blob, recordedKey, recordedText);
         };
 
         activePromptRecorder.start();
-        recSeconds = 0;
-        updateRecTimerUI();
-        clearInterval(recTimerInterval);
-        recTimerInterval = setInterval(() => {
-          recSeconds++;
-          updateRecTimerUI();
-        }, 1000);
-
         setRecBtnVisual(cleanKey, "recording");
-        if (statusEl) {
-          statusEl.textContent = `Recording [${cleanKey}]... Tap ■ Stop to save to Drive.`;
-        }
+        updateAudioStatusCell(cleanKey, "Recording... tap ■ Stop");
       } catch (err) {
-        if (statusEl) statusEl.textContent = "Mic permission denied or unavailable.";
+        updateAudioStatusCell(cleanKey, "Mic permission denied");
       }
     }
 
     function uploadPromptAudioToDrive(blob, promptKey, promptText) {
-      const statusEl = document.getElementById("qaUploadStatus");
       if (!blob) return;
-
       const fileName = `${LMS_CONTEXT.gameCode}_L${currentLevel}_T${currentTrial}_${LMS_CONTEXT.shortCode}_${promptKey}_${Date.now()}.webm`;
-      if (statusEl) statusEl.textContent = `Saving ${fileName} to Drive...`;
+      updateAudioStatusCell(promptKey, `Uploading ${fileName}...`);
 
       const reader = new FileReader();
       reader.onloadend = () => {
@@ -1457,15 +1471,100 @@
           body: JSON.stringify(payload)
         })
         .then(() => {
-          if (statusEl) {
-            statusEl.textContent = `✓ Saved separate audio (${fileName}) to Drive!`;
-          }
+          updateAudioStatusCell(promptKey, `✓ Saved: ${fileName}`);
         })
         .catch(() => {
-          if (statusEl) statusEl.textContent = "Queued audio upload (check internet).";
+          updateAudioStatusCell(promptKey, "Upload queued");
         });
       };
       reader.readAsDataURL(blob);
+    }
+
+    function getAudioItemsForCurrentLevel() {
+      const t = I18N[currentMedium];
+      const items = [
+        { key: "question", label: "Question", speak: t[`q${currentLevel}`] },
+        { key: "instruction", label: "Instruction", speak: t[`sub${currentLevel}`](currentTrial) }
+      ];
+
+      if (currentLevel === 1) {
+        const set = LEVEL1_SETS[currentSetIndex % LEVEL1_SETS.length];
+        set.rows.forEach((r, idx) => items.push({ key: `r${idx + 1}`, label: r.label, speak: r.label }));
+      } else if (currentLevel === 2) {
+        const set = LEVEL2_SETS[currentSetIndex % LEVEL2_SETS.length];
+        set.forEach((seg, idx) => {
+          const pA = LEVEL2_PLACES[seg.pA];
+          const pB = LEVEL2_PLACES[seg.pB];
+          const a = currentMedium === "TA" ? pA.nameTa : pA.nameEn;
+          const b = currentMedium === "TA" ? pB.nameTa : pB.nameEn;
+          items.push({ key: `seg${idx + 1}`, label: `${a} – ${b}`, speak: `${a} to ${b}` });
+        });
+      } else if (currentLevel === 3) {
+        const set = LEVEL3_SETS[currentSetIndex % LEVEL3_SETS.length];
+        set.forEach((item, idx) => {
+          const lbl = currentMedium === "TA" ? item.labelTa : item.labelEn;
+          items.push({ key: `t${idx + 1}`, label: lbl, speak: lbl });
+        });
+      } else if (currentLevel === 4) {
+        const set = LEVEL4_SETS[currentSetIndex % LEVEL4_SETS.length];
+        items.push({ key: "story", label: "Story", speak: currentMedium === "TA" ? set.storyTa : set.storyEn });
+      } else if (currentLevel === 5) {
+        const set = LEVEL5_SETS[0];
+        set.left.forEach((item, idx) => {
+          const vName = currentMedium === "TA" ? item.nameTa : item.nameEn;
+          items.push({ key: `veg${idx + 1}`, label: vName, speak: vName });
+        });
+      } else if (currentLevel === 6) {
+        const set = LEVEL6_SETS[0];
+        set.rows.forEach((r, idx) => items.push({ key: `b${idx + 1}`, label: r.labelFrac, speak: r.labelFrac }));
+      } else if (currentLevel === 7) {
+        const set = LEVEL7_SETS[currentSetIndex % LEVEL7_SETS.length];
+        set.forEach((v, idx) => {
+          const vName = currentMedium === "TA" ? v.nameTa : v.nameEn;
+          items.push({ key: `v${idx + 1}`, label: `${vName} (${v.weightText})`, speak: `${vName} ${v.weightText}` });
+        });
+      } else if (currentLevel === 8) {
+        const set = LEVEL8_SETS[currentSetIndex % LEVEL8_SETS.length];
+        set.forEach((q, idx) => {
+          const qText = currentMedium === "TA" ? q.qTa : q.qEn;
+          items.push({ key: `q${idx + 1}`, label: `Q${idx + 1}`, speak: qText });
+        });
+      }
+      return items;
+    }
+
+    function renderTopAudioControlTable() {
+      const tbody = document.getElementById("topAudioControlTableBody");
+      if (!tbody) return;
+
+      const items = getAudioItemsForCurrentLevel();
+      tbody.innerHTML = items.map(it => {
+        const cleanKey = sanitizePromptKey(it.key);
+        const escapedSpeak = String(it.speak || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+        const savedInfo = savedPromptAudioMap[cleanKey];
+        const sttInfo = sttTranscriptMap[cleanKey];
+        const statusText = sttInfo
+          ? `Heard: "${sttInfo}"`
+          : (savedInfo ? `✓ Saved: ${savedInfo.fileName}` : "Ready");
+
+        return `
+          <tr>
+            <td class="font-bold text-slate-800 text-left">${it.label}</td>
+            <td>
+              <button type="button" onclick="speakText('${escapedSpeak}')" class="tts-btn">🔊 TTS</button>
+            </td>
+            <td>
+              <button type="button" id="stt-btn-${cleanKey}" onclick="runSttForPrompt('${cleanKey}')" class="stt-btn">🎤 STT</button>
+            </td>
+            <td>
+              <button type="button" id="rec-btn-${cleanKey}" onclick="togglePromptRecording('${cleanKey}', '${escapedSpeak}')" class="rec-tts-btn ${savedInfo ? 'saved' : ''}">
+                ${savedInfo ? "✓ Saved" : "● Rec"}
+              </button>
+            </td>
+            <td id="audio-status-${cleanKey}" class="text-slate-600 font-semibold text-left truncate max-w-[220px]">${statusText}</td>
+          </tr>
+        `;
+      }).join("");
     }
 
     /* =====================================================================
@@ -1539,16 +1638,6 @@
       utter.lang = isTamil ? "ta-IN" : "en-IN";
       utter.rate = 0.92;
       window.speechSynthesis.speak(utter);
-    }
-
-    function speakQuestionTitle() {
-      const titleEl = document.getElementById("mainQuestionTitle");
-      if (titleEl) speakText(titleEl.textContent);
-    }
-
-    function speakInstruction() {
-      const subEl = document.getElementById("levelSubHeader");
-      if (subEl) speakText(subEl.textContent);
     }
 
     function setMedium(lang) {
@@ -1955,7 +2044,7 @@
     }
 
     /* =====================================================================
-       5. HELPER RENDERERS (FRACTIONS, STONE ICONS, TTS + REC PAIR)
+       5. HELPER RENDERERS (FRACTIONS & STONE ICONS)
        ===================================================================== */
     function renderMixedFractionHTML(whole, num, den, suffix = "") {
       let html = `<span class="inline-flex items-center gap-1 font-extrabold text-slate-900">`;
@@ -1972,17 +2061,6 @@
       return html;
     }
 
-    function renderTtsWithRecHTML(key, speakStr) {
-      const cleanKey = sanitizePromptKey(key);
-      const escapedText = String(speakStr || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
-      return `
-        <span class="inline-flex items-center gap-1">
-          <button type="button" onclick="speakText('${escapedText}')" class="tts-btn" title="Listen">🔊</button>
-          <button type="button" id="rec-btn-${cleanKey}" onclick="togglePromptRecording('${cleanKey}', '${escapedText}')" class="rec-tts-btn" title="Record voice">● Rec</button>
-        </span>
-      `;
-    }
-
     function renderWeightStoneHTML(stoneLabel) {
       const isKg = stoneLabel.includes("kg");
       const bg = isKg ? "bg-slate-800 text-amber-300 border-slate-950" : "bg-amber-600 text-white border-amber-800";
@@ -1995,7 +2073,7 @@
     }
 
     /* =====================================================================
-       6. LEVEL RENDERERS (4.1 TO 4.8)
+       6. LEVEL RENDERERS (4.1 TO 4.8 — ALWAYS CLEARING ROWS FIRST)
        ===================================================================== */
     function updateHeaderAndBadges() {
       const t = I18N[currentMedium];
@@ -2038,6 +2116,7 @@
       }
 
       updateHeaderAndBadges();
+      renderTopAudioControlTable();
       renderVirtualRuler(currentLevel <= 4);
 
       const rowsContainer = document.getElementById("rowsContainer");
@@ -2066,8 +2145,10 @@
       const set = LEVEL1_SETS[currentSetIndex % LEVEL1_SETS.length];
       const rowsContainer = document.getElementById("rowsContainer");
       const optionsContainer = document.getElementById("optionsContainer");
+      rowsContainer.innerHTML = "";
+      optionsContainer.innerHTML = "";
 
-      set.rows.forEach((row, idx) => {
+      set.rows.forEach((row) => {
         const placedId = l1Placements[row.id] || null;
         const placedRow = placedId ? set.rows.find(r => r.id === placedId) : null;
         const unitVal = l1Units[row.id] || "";
@@ -2079,7 +2160,6 @@
             <div class="ribbon-bar px-3 py-1.5 flex items-center justify-center" style="min-width:${row.visualPct}%;">
               <span class="ribbon-label text-xs sm:text-sm">${row.label}</span>
             </div>
-            ${renderTtsWithRecHTML(`L1_${row.id}`, row.label)}
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <div
@@ -2112,7 +2192,6 @@
 
       const usedIds = new Set(Object.values(l1Placements));
       const shuffled = [...set.rows].sort((a, b) => a.cm - b.cm);
-      optionsContainer.innerHTML = "";
       shuffled.forEach(card => {
         const isUsed = usedIds.has(card.id);
         const isSel = l1SelectedCardId === card.id;
@@ -2157,6 +2236,7 @@
     function renderLevel2() {
       const set = LEVEL2_SETS[currentSetIndex % LEVEL2_SETS.length];
       const rowsContainer = document.getElementById("rowsContainer");
+      rowsContainer.innerHTML = "";
 
       const mapGrid = document.createElement("div");
       mapGrid.className = "grid grid-cols-1 sm:grid-cols-2 gap-3";
@@ -2167,7 +2247,6 @@
         const labelA = currentMedium === "TA" ? pA.nameTa : pA.nameEn;
         const labelB = currentMedium === "TA" ? pB.nameTa : pB.nameEn;
         const saved = l2Answers[idx] || { km: "", m: "" };
-        const speakSentence = `${labelA} to ${labelB} ${seg.fracWhole} and ${seg.fracNum}/${seg.fracDen} kilometres`;
 
         const card = document.createElement("div");
         card.className = "bg-white border-2 border-sky-200 rounded-xl p-3 shadow-sm space-y-2.5";
@@ -2181,7 +2260,6 @@
               <div class="w-full border-t-2 border-dashed border-sky-500 mt-1"></div>
             </div>
             <span class="place-box px-2.5 py-1 text-xs sm:text-sm" style="border-color:${pB.borderColor};">${labelB}</span>
-            ${renderTtsWithRecHTML(`L2_seg_${idx}`, speakSentence)}
           </div>
           <div id="l2-box-${idx}" class="dist-pill-bottom px-3 py-2 flex items-center justify-center gap-2">
             <input type="number" inputmode="numeric" value="${saved.km}" oninput="l2Answers[${idx}] = Object.assign(l2Answers[${idx}]||{}, {km:this.value})" class="km-m-input w-14 py-1 text-sm" placeholder="?" />
@@ -2200,6 +2278,7 @@
     function renderLevel3() {
       const set = LEVEL3_SETS[currentSetIndex % LEVEL3_SETS.length];
       const rowsContainer = document.getElementById("rowsContainer");
+      rowsContainer.innerHTML = "";
 
       const grid = document.createElement("div");
       grid.className = "grid grid-cols-1 md:grid-cols-2 gap-3";
@@ -2213,8 +2292,7 @@
         torch.innerHTML = `
           <div class="torch-handle-box">
             <span class="torch-switch-dot"></span>
-            <span class="torch-body-label text-xs sm:text-sm mr-1.5">${lbl}</span>
-            ${renderTtsWithRecHTML(`L3_${item.id}`, lbl)}
+            <span class="torch-body-label text-xs sm:text-sm">${lbl}</span>
           </div>
           <div id="torch-head-${item.id}" class="torch-head-wrap">
             <svg class="torch-head-svg" viewBox="0 0 170 82" preserveAspectRatio="none">
@@ -2244,14 +2322,11 @@
     function renderLevel4() {
       const set = LEVEL4_SETS[currentSetIndex % LEVEL4_SETS.length];
       const rowsContainer = document.getElementById("rowsContainer");
-      const storyText = currentMedium === "TA" ? set.storyTa : set.storyEn;
+      rowsContainer.innerHTML = "";
 
       const storyBox = document.createElement("div");
-      storyBox.className = "l4-story-box p-3 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2";
-      storyBox.innerHTML = `
-        <span>📖 ${storyText}</span>
-        ${renderTtsWithRecHTML("L4_story", storyText)}
-      `;
+      storyBox.className = "l4-story-box p-3 text-xs sm:text-sm";
+      storyBox.textContent = currentMedium === "TA" ? set.storyTa : set.storyEn;
       rowsContainer.appendChild(storyBox);
 
       const table = document.createElement("table");
@@ -2272,7 +2347,6 @@
               <tr>
                 <td class="font-bold text-slate-900">
                   <span class="text-lg mr-1">${r.icon}</span> ${vName}
-                  ${renderTtsWithRecHTML(`L4_${r.id}`, `${vName} ${r.fracStr}`)}
                 </td>
                 <td class="font-extrabold text-pink-700">${r.fracStr}</td>
                 <td id="l4-cell-${r.id}" class="l4-cell-status">
@@ -2298,6 +2372,7 @@
     function renderLevel5() {
       const set = LEVEL5_SETS[0];
       const rowsContainer = document.getElementById("rowsContainer");
+      rowsContainer.innerHTML = "";
 
       const grid = document.createElement("div");
       grid.className = "grid grid-cols-3 gap-2.5 sm:gap-4 items-stretch";
@@ -2316,9 +2391,6 @@
           <div class="l5-veg-pill px-2.5 py-1 text-xs font-extrabold text-slate-900 flex items-center gap-1">
             <span>${item.icon} ${vName}</span>
             ${renderMixedFractionHTML(item.fracWhole, item.fracNum, item.fracDen, "k.g.")}
-          </div>
-          <div onclick="event.stopPropagation()">
-            ${renderTtsWithRecHTML(`L5_${item.id}`, `${vName} ${item.fracNum}/${item.fracDen} kilogram`)}
           </div>
           ${linkedMid ? `<span class="text-[10px] font-extrabold text-pink-600">→ ${linkedMid}</span>` : ""}
         `;
@@ -2339,9 +2411,6 @@
           <div class="l5-gram-pill px-3 py-1.5 text-xs sm:text-sm font-extrabold text-rose-700">
             ${lbl}
           </div>
-          <div onclick="event.stopPropagation()">
-            ${renderTtsWithRecHTML(`L5_${item.id}`, lbl)}
-          </div>
           ${linkedRight ? `<span class="text-[10px] font-extrabold text-sky-700">→ ${linkedRight}</span>` : ""}
         `;
         midCol.appendChild(card);
@@ -2359,9 +2428,6 @@
         card.innerHTML = `
           <div class="flex flex-wrap items-center justify-center gap-1">
             ${item.stones.map(s => renderWeightStoneHTML(s)).join("")}
-          </div>
-          <div onclick="event.stopPropagation()">
-            ${renderTtsWithRecHTML(`L5_${item.id}`, item.stones.join(" plus "))}
           </div>
         `;
         rightCol.appendChild(card);
@@ -2406,6 +2472,7 @@
     function renderLevel6() {
       const set = LEVEL6_SETS[0];
       const rowsContainer = document.getElementById("rowsContainer");
+      rowsContainer.innerHTML = "";
 
       const table = document.createElement("table");
       table.className = "l6-table text-xs sm:text-sm";
@@ -2420,7 +2487,6 @@
                   <div class="inline-flex items-center gap-1.5">
                     <span class="text-xl">${r.icon}</span>
                     <span>${r.labelFrac}</span>
-                    ${renderTtsWithRecHTML(`L6_${r.id}`, r.labelFrac)}
                   </div>
                 </td>
                 <td>
@@ -2466,6 +2532,7 @@
     function renderLevel7() {
       const set = LEVEL7_SETS[currentSetIndex % LEVEL7_SETS.length];
       const rowsContainer = document.getElementById("rowsContainer");
+      rowsContainer.innerHTML = "";
 
       const table = document.createElement("table");
       table.className = "l7-table text-xs sm:text-sm";
@@ -2485,7 +2552,6 @@
               <tr>
                 <td class="font-extrabold text-slate-900">
                   <span class="text-xl mr-1">${v.icon}</span> ${vName}
-                  ${renderTtsWithRecHTML(`L7_${v.id}`, `${vName} ${v.weightText}`)}
                 </td>
                 <td class="font-bold text-slate-800">${v.weightText}</td>
                 <td id="l7-cell-${v.id}" class="l7-ans-cell">
@@ -2510,6 +2576,7 @@
     function renderLevel8() {
       const set = LEVEL8_SETS[currentSetIndex % LEVEL8_SETS.length];
       const rowsContainer = document.getElementById("rowsContainer");
+      rowsContainer.innerHTML = "";
 
       const grid = document.createElement("div");
       grid.className = "grid grid-cols-1 md:grid-cols-2 gap-3";
@@ -2521,9 +2588,8 @@
         card.id = `l8-card-${q.id}`;
         card.className = "l8-q-card space-y-2";
         card.innerHTML = `
-          <div class="font-extrabold text-xs sm:text-sm text-slate-900 flex items-center justify-between gap-1.5">
-            <span>${qText}</span>
-            ${renderTtsWithRecHTML(`L8_${q.id}`, qText)}
+          <div class="font-extrabold text-xs sm:text-sm text-slate-900">
+            ${qText}
           </div>
           <div class="grid grid-cols-2 gap-2">
             ${q.options.map((opt, idx) => `
@@ -2714,7 +2780,6 @@
         : "mt-2.5 rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm bg-amber-100 text-amber-900 border border-amber-300";
       fb.textContent = `Level ${currentLevel} (Trial ${currentTrial}/${TRIALS_PER_LEVEL}): Scored ${score}/${maxScore} in ${usedTimeStr}. Capturing screenshot & saving to Google Drive...`;
 
-      // Capture full-screen screenshot on every trial submission
       const screenshotBase64 = await captureFullScreenScreenshotBase64();
       const screenshotFileName = `${LMS_CONTEXT.gameCode}_L${currentLevel}_T${currentTrial}_${LMS_CONTEXT.shortCode}_${Date.now()}.png`;
 
@@ -2743,7 +2808,6 @@
 
       trialRecords.push(recordPayload);
 
-      // Update local Pre-Game Trial Status history immediately
       const ltKey = `L${currentLevel}-T${currentTrial}`;
       if (!preGameTrialHistory[LMS_CONTEXT.shortCode]) preGameTrialHistory[LMS_CONTEXT.shortCode] = {};
       if (!preGameTrialHistory[LMS_CONTEXT.shortCode][ltKey]) preGameTrialHistory[LMS_CONTEXT.shortCode][ltKey] = [];
@@ -2898,5 +2962,3 @@
   </script>
 </body>
 </html>
-
-  
