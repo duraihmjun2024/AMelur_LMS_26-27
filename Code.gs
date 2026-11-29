@@ -1,26 +1,24 @@
 /**
  * AMelur-LMS-26-27T2 — Google Apps Script Backend
- * Supports:
- * - Student registration & 4-char short code lookup
- * - Trial submission history (Sub1..Sub3 Date DDMMMYY, Time HH:MM:SS, UsedTime hh:mm:ss)
- * - Full-screen screenshot PNG upload to Google Drive
- * - Voice recording WebM/audio upload to Google Drive
+ * Stores Date as DDMMMYY (e.g., 29NOV26), Time as HH:MM:SS, and UsedTime as hh:mm:ss as plain text
+ * so Google Sheets never converts them into "Sat Dec 30 1899 ... GMT+0521".
  */
 
 const DEFAULT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
 const SHEET_RECORDS_NAME = "GameRecords_T2";
 const SHEET_STUDENTS_NAME = "Students_T2";
-
 const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
 function formatShortDateDDMMMYY(dateInput, tz) {
   const timezone = tz || Session.getScriptTimeZone() || "Asia/Kolkata";
+  if (typeof dateInput === "string") {
+    const clean = dateInput.replace(/^'/, "").trim();
+    if (/^\d{2}[A-Z]{3}\d{2}$/i.test(clean)) return clean.toUpperCase();
+  }
   const d = (dateInput instanceof Date && !isNaN(dateInput.getTime()))
     ? dateInput
     : (dateInput ? new Date(dateInput) : new Date());
-  if (isNaN(d.getTime())) {
-    return String(dateInput || "").trim().toUpperCase();
-  }
+  if (isNaN(d.getTime())) return String(dateInput || "").replace(/^'/, "").trim().toUpperCase();
   const dd = Utilities.formatDate(d, timezone, "dd");
   const mIdx = parseInt(Utilities.formatDate(d, timezone, "MM"), 10) - 1;
   const mmm = MONTHS_SHORT[mIdx] || "JAN";
@@ -28,19 +26,32 @@ function formatShortDateDDMMMYY(dateInput, tz) {
   return `${dd}${mmm}${yy}`;
 }
 
+function normalizeHMS_(rawVal, tz) {
+  const timezone = tz || Session.getScriptTimeZone() || "Asia/Kolkata";
+  if (rawVal instanceof Date && !isNaN(rawVal.getTime())) {
+    return Utilities.formatDate(rawVal, timezone, "HH:mm:ss");
+  }
+  const s = String(rawVal || "").replace(/^'/, "").trim();
+  const direct = s.match(/^(\d{1,2}):(\d{2}):(\d{2})$/);
+  if (direct) {
+    return `${direct[1].padStart(2, "0")}:${direct[2]}:${direct[3]}`;
+  }
+  const embedded = s.match(/(\d{2}:\d{2}:\d{2})/);
+  if (embedded) return embedded[1];
+  return "";
+}
+
 function formatTimeHHMMSS(dateInput, tz) {
   const timezone = tz || Session.getScriptTimeZone() || "Asia/Kolkata";
-  const d = (dateInput instanceof Date && !isNaN(dateInput.getTime()))
-    ? dateInput
-    : (dateInput ? new Date(dateInput) : new Date());
-  if (isNaN(d.getTime())) return String(dateInput || "");
+  const extracted = normalizeHMS_(dateInput, timezone);
+  if (extracted) return extracted;
+  const d = new Date();
   return Utilities.formatDate(d, timezone, "HH:mm:ss");
 }
 
-function formatUsedTimeHHMMSS(elapsedSec, fallbackStr) {
-  if (fallbackStr && /^\d{2}:\d{2}:\d{2}$/.test(String(fallbackStr).trim())) {
-    return String(fallbackStr).trim();
-  }
+function formatUsedTimeHHMMSS(elapsedSec, fallbackStr, tz) {
+  const extracted = normalizeHMS_(fallbackStr, tz);
+  if (extracted) return extracted;
   const total = Math.max(0, parseInt(elapsedSec, 10) || 0);
   const hh = String(Math.floor(total / 3600)).padStart(2, "0");
   const mm = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
@@ -114,6 +125,7 @@ function saveBase64FileToDrive_(base64Data, fileName, mimeType, folderId) {
 
 function buildTrialHistoryFromRecords_(records) {
   const history = {};
+  const tz = Session.getScriptTimeZone() || "Asia/Kolkata";
   records.forEach((rec) => {
     const sc = String(rec.shortCode || "").trim().toUpperCase().slice(0, 4);
     if (!sc) return;
@@ -126,9 +138,9 @@ function buildTrialHistoryFromRecords_(records) {
     if (history[sc][ltKey].length < 3) {
       history[sc][ltKey].push({
         subIndex: history[sc][ltKey].length + 1,
-        date: formatShortDateDDMMMYY(rec.submittedDate || rec.date),
-        time: rec.submittedTime || rec.time || "",
-        usedTime: formatUsedTimeHHMMSS(rec.elapsedSeconds, rec.usedTime)
+        date: formatShortDateDDMMMYY(rec.submittedDate || rec.date, tz),
+        time: formatTimeHHMMSS(rec.submittedTime || rec.time, tz),
+        usedTime: formatUsedTimeHHMMSS(rec.elapsedSeconds, rec.usedTime, tz)
       });
     }
   });
@@ -139,6 +151,7 @@ function getAllDashboardPayload_(filterShortCode) {
   const { recSheet } = getOrCreateSpreadsheet_();
   const lastRow = recSheet.getLastRow();
   const records = [];
+  const tz = Session.getScriptTimeZone() || "Asia/Kolkata";
 
   if (lastRow > 1) {
     const values = recSheet.getRange(2, 1, lastRow - 1, 15).getValues();
@@ -151,12 +164,12 @@ function getAllDashboardPayload_(filterShortCode) {
       const scoreNum = Number(row[11]) || 0;
       const maxNum = Number(row[12]) || 1;
       const pct = maxNum > 0 ? Math.round((scoreNum / maxNum) * 100) : 0;
-      const dateStr = formatShortDateDDMMMYY(row[1]);
-      const timeStr = String(row[2] || "");
-      const usedTimeStr = formatUsedTimeHHMMSS(0, row[3]);
+      const dateStr = formatShortDateDDMMMYY(row[1], tz);
+      const timeStr = formatTimeHHMMSS(row[2], tz);
+      const usedTimeStr = formatUsedTimeHHMMSS(0, row[3], tz);
 
       records.push({
-        timestamp: row[0],
+        timestamp: String(row[0] || ""),
         date: dateStr,
         submittedDate: dateStr,
         time: timeStr,
@@ -215,16 +228,16 @@ function doPost(e) {
   const now = new Date();
   const tz = Session.getScriptTimeZone() || "Asia/Kolkata";
   const dateDDMMMYY = formatShortDateDDMMMYY(params.submittedDate || now, tz);
-  const timeHHMMSS = params.submittedTime || formatTimeHHMMSS(now, tz);
-  const usedTimeHHMMSS = formatUsedTimeHHMMSS(params.elapsedSeconds, params.usedTime);
+  const timeHHMMSS = formatTimeHHMMSS(params.submittedTime || now, tz);
+  const usedTimeHHMMSS = formatUsedTimeHHMMSS(params.elapsedSeconds, params.usedTime, tz);
 
   const { stuSheet, recSheet } = getOrCreateSpreadsheet_();
 
   if (action === "registerStudent") {
     const shortCode = String(params.shortCode || "").trim().toUpperCase().slice(0, 4);
     stuSheet.appendRow([
-      dateDDMMMYY,
-      timeHHMMSS,
+      "'" + dateDDMMMYY,
+      "'" + timeHHMMSS,
       shortCode,
       String(params.longStuId || params.studentId || ""),
       String(params.std || ""),
@@ -270,9 +283,9 @@ function doPost(e) {
 
   recSheet.appendRow([
     now.toISOString(),
-    dateDDMMMYY,
-    timeHHMMSS,
-    usedTimeHHMMSS,
+    "'" + dateDDMMMYY,
+    "'" + timeHHMMSS,
+    "'" + usedTimeHHMMSS,
     shortCode,
     String(params.dbStuId || ""),
     String(params.studentName || ""),
