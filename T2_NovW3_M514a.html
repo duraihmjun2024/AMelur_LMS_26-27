@@ -972,6 +972,37 @@
         <span id="recTimerLabel" class="font-mono font-bold text-slate-700">00:00</span>
         <audio id="qaAudioPreview" controls class="h-7 max-w-[200px] hidden"></audio>
       </div>
+
+
+<button
+  type="button"
+  id="recallAudioBtn"
+  onclick="toggleRecallPanel()"
+  class="px-2.5 py-0.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer"
+>
+  🔁 Recall
+</button>
+
+<div id="recallPanel" class="hidden w-full mt-2 bg-white border border-indigo-200 rounded-lg p-2.5 text-xs space-y-2">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <span class="font-extrabold text-indigo-900">Saved Recordings for 514 (Restricted: Student or Admin)</span>
+    <button
+      type="button"
+      onclick="loadAuthorizedRecallList()"
+      class="px-2 py-0.5 rounded bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-bold cursor-pointer"
+    >
+      Refresh
+    </button>
+  </div>
+  <div id="recallListContainer" class="space-y-1.5 text-slate-700">
+    Click Recall to load your saved clips.
+  </div>
+</div>
+
+
+      
+
+      
       <div class="flex items-center gap-2 flex-wrap">
         <span id="qaUploadStatus" class="font-semibold text-slate-600">
           Each audio clip saves separately to Drive
@@ -2697,6 +2728,61 @@
       startTimer();
       loadLevel(1);
     });
+
+  
+  
+  function toggleRecallPanel() {
+  const panel = document.getElementById("recallPanel");
+  if (!panel) return;
+  const willOpen = panel.classList.contains("hidden");
+  panel.classList.toggle("hidden", !willOpen);
+  if (willOpen) {
+    loadAuthorizedRecallList();
+  }
+}
+
+async function loadAuthorizedRecallList() {
+  const box = document.getElementById("recallListContainer");
+  if (!box) return;
+  box.innerHTML = `<div class="text-slate-500 font-semibold">Loading saved audio for ${escapeHtml(lmsContext.shortCode)}...</div>`;
+
+  try {
+    const query = new URLSearchParams({
+      action: "getRecallAudio",
+      gameCode: "514",
+      shortCode: lmsContext.shortCode,
+      studentId: lmsContext.studentId
+    });
+    const res = await fetch(`${GAS_WEBAPP_URL}?${query.toString()}`);
+    const data = await res.json();
+
+    if (!data.ok || !Array.isArray(data.items) || data.items.length === 0) {
+      box.innerHTML = `<div class="text-amber-800 font-semibold">No saved recordings found for ${escapeHtml(lmsContext.shortCode)} in game 514 yet.</div>`;
+      return;
+    }
+
+    box.innerHTML = data.items.map(item => {
+      const streamUrl = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(item.fileId)}`;
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded px-2.5 py-1.5">
+          <div class="min-w-0">
+            <span class="font-extrabold text-indigo-800">L${escapeHtml(item.level)}-T${escapeHtml(item.trial)}</span>
+            <span class="font-bold text-slate-800 ml-1">${escapeHtml(item.promptKey)}</span>
+            <span class="text-slate-500 ml-1">(${escapeHtml(item.shortCode)})</span>
+            <div class="text-[11px] text-slate-600 truncate">${escapeHtml(item.promptText || item.fileName)}</div>
+          </div>
+          <audio controls preload="none" src="${streamUrl}" class="h-7 max-w-[220px]"></audio>
+        </div>
+      `;
+    }).join("");
+  } catch (err) {
+    box.innerHTML = `<div class="text-rose-600 font-semibold">Could not load Recall list. Verify web app deployment access.</div>`;
+  }
+}
+  
+  
+  
+  
   </script>
 </body>
 </html>
