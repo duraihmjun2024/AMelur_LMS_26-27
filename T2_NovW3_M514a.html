@@ -12,12 +12,75 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <style>
+    :root {
+      --game-zoom: 1;
+    }
+
     body {
       font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
       background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
       min-height: 100vh;
+      margin: 0;
       user-select: none;
       -webkit-user-select: none;
+    }
+
+    /* Fullscreen viewport fill */
+    #fullGameCaptureRoot {
+      width: 100%;
+      max-width: 1024px;
+      transform: scale(var(--game-zoom));
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    :fullscreen #fullGameCaptureRoot,
+    :-webkit-full-screen #fullGameCaptureRoot {
+      width: 100vw !important;
+      max-width: 100vw !important;
+      min-height: 100vh !important;
+      border-radius: 0 !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    :fullscreen #gameMain,
+    :-webkit-full-screen #gameMain {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Scrolling Yellow How-To-Play Box inside Level Title Bar */
+    .level-ticker-box {
+      flex: 1 1 220px;
+      max-width: 440px;
+      min-width: 170px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1.5px solid #facc15;
+      border-radius: 7px;
+      padding: 2px 8px;
+      white-space: nowrap;
+      position: relative;
+    }
+    .level-ticker-track {
+      display: inline-block;
+      padding-left: 100%;
+      color: #fde047;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      animation: levelMarquee 16s linear infinite;
+    }
+    .level-ticker-box:hover .level-ticker-track {
+      animation-play-state: paused;
+    }
+    @keyframes levelMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-200%); }
     }
 
     /* Compact Virtual Ruler */
@@ -25,7 +88,7 @@
       background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
       border: 1.5px solid #94a3b8;
       border-radius: 10px;
-      padding: 5px 8px;
+      padding: 4px 8px;
       box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
     }
     .ruler-scroll-viewport {
@@ -38,17 +101,17 @@
     }
     .ruler-strip {
       position: relative;
-      height: 52px;
+      height: 48px;
       min-width: 1100px;
       background: linear-gradient(180deg, #fefce8 0%, #ffffff 45%, #fef9c3 100%);
       color: #0f172a;
       font-family: 'Inter', sans-serif;
     }
-    .ruler-minor-tick { position: absolute; top: 0; width: 1px; height: 8px; background: #64748b; }
-    .ruler-mid-tick { position: absolute; top: 0; width: 1.5px; height: 14px; background: #1e293b; }
-    .ruler-major-tick { position: absolute; top: 0; width: 2px; height: 21px; background: #0f172a; }
-    .ruler-major-label { position: absolute; top: 22px; transform: translateX(-50%); font-size: 11px; font-weight: 800; color: #0f172a; line-height: 1; white-space: nowrap; }
-    .ruler-frac-label { position: absolute; top: 36px; transform: translateX(-50%); font-size: 9.5px; font-weight: 700; color: #0369a1; line-height: 1; white-space: nowrap; }
+    .ruler-minor-tick { position: absolute; top: 0; width: 1px; height: 7px; background: #64748b; }
+    .ruler-mid-tick { position: absolute; top: 0; width: 1.5px; height: 13px; background: #1e293b; }
+    .ruler-major-tick { position: absolute; top: 0; width: 2px; height: 19px; background: #0f172a; }
+    .ruler-major-label { position: absolute; top: 20px; transform: translateX(-50%); font-size: 10.5px; font-weight: 800; color: #0f172a; line-height: 1; white-space: nowrap; }
+    .ruler-frac-label { position: absolute; top: 33px; transform: translateX(-50%); font-size: 9px; font-weight: 700; color: #0369a1; line-height: 1; white-space: nowrap; }
     .ruler-pointer-line {
       position: absolute;
       top: 0;
@@ -70,8 +133,8 @@
       border-right: 6px solid transparent;
       border-top: 9px solid #dc2626;
     }
-    .ruler-slider-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
-    .ruler-slider { flex: 1; accent-color: #dc2626; cursor: pointer; height: 14px; }
+    .ruler-slider-row { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
+    .ruler-slider { flex: 1; accent-color: #dc2626; cursor: pointer; height: 13px; }
 
     /* Level Header Banners */
     .textbook-header-l1 { background: linear-gradient(180deg, #b8e8fc 0%, #cceeff 65%, #e2f5fe 100%); border-bottom: 2px dashed #ffffff; }
@@ -154,11 +217,11 @@
       position: relative;
       flex: 1;
       min-width: 0;
-      height: 38px;
+      height: 36px;
       background: #ffffff;
       border: 2px solid #1e293b;
       border-right: none;
-      border-radius: 19px 0 0 19px;
+      border-radius: 18px 0 0 18px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -184,7 +247,7 @@
       align-items: center;
       justify-content: center;
       width: 146px;
-      height: 62px;
+      height: 58px;
       flex-shrink: 0;
       margin-left: -1px;
       z-index: 3;
@@ -218,7 +281,7 @@
       border-radius: 10px;
       font-weight: 600;
       color: #1e293b;
-      line-height: 1.45;
+      line-height: 1.4;
     }
     .l4-table { width: 100%; border-collapse: separate; border-spacing: 0; background: #ffffff; border: 1.5px solid #94a3b8; border-radius: 10px; overflow: hidden; }
     .l4-table th { background: #f8fafc; color: #0f172a; font-weight: 800; border-bottom: 1.5px solid #94a3b8; border-right: 1px solid #cbd5e1; padding: 5px 8px; text-align: center; }
@@ -266,7 +329,7 @@
     .l6-answer-pill.incorrect { border-color: #dc2626; background-color: #fef2f2; animation: shake 0.35s ease-in-out; }
 
     /* Level 7 */
-    .l7-prompt-banner { background: linear-gradient(90deg, #dcfce7 0%, #f0fdf4 100%); border: 1.5px solid #86efac; border-radius: 10px; padding: 6px 10px; color: #0f172a; font-weight: 700; }
+    .l7-prompt-banner { background: linear-gradient(90deg, #dcfce7 0%, #f0fdf4 100%); border: 1.5px solid #86efac; border-radius: 10px; padding: 5px 10px; color: #0f172a; font-weight: 700; }
     .l7-table { width: 100%; border-collapse: separate; border-spacing: 0; background: #ffffff; border: 1.5px solid #f472b6; border-radius: 8px; overflow: hidden; }
     .l7-table th { background: #f9a8d4; color: #0f172a; font-weight: 800; font-size: 0.78rem; border-bottom: 1.5px solid #ec4899; border-right: 1px solid #f472b6; padding: 4px 6px; text-align: center; }
     .l7-table td { border-bottom: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; padding: 4px 6px; text-align: center; vertical-align: middle; }
@@ -279,7 +342,7 @@
     .l8-q-card { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 7px 10px; }
     .l8-q-card.correct { border-color: #16a34a; background-color: #f0fdf4; }
     .l8-q-card.incorrect { border-color: #dc2626; background-color: #fef2f2; animation: shake 0.35s ease-in-out; }
-    .l8-opt-btn { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 4px 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 38px; }
+    .l8-opt-btn { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 4px 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 36px; }
     .l8-opt-btn.selected { border-color: #c026d3; background: #fae8ff; box-shadow: 0 0 0 2px rgba(192, 38, 211, 0.2); }
     .l8-opt-btn.correct { border-color: #16a34a !important; background: #dcfce7 !important; }
     .l8-opt-btn.incorrect { border-color: #dc2626 !important; background: #fee2e2 !important; }
@@ -358,6 +421,10 @@
 </head>
 <body class="flex flex-col items-center justify-center p-1 sm:p-2">
 
+
+
+
+
   <!-- Pre-Game Trial Status Modal -->
   <div id="preGameTrialStatusModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-2.5 z-50">
     <div class="bg-white rounded-2xl max-w-5xl w-full p-3.5 sm:p-4 shadow-2xl border-2 border-sky-400 space-y-2.5">
@@ -388,10 +455,10 @@
     </div>
   </div>
 
-  <!-- Main Game Container (Single-Screen Compact) -->
-  <div id="fullGameCaptureRoot" class="w-full max-w-4xl bg-white rounded-xl shadow-lg border border-sky-200 overflow-hidden">
+  <!-- Main Game Container -->
+  <div id="fullGameCaptureRoot" class="bg-white rounded-xl shadow-lg border border-sky-200 overflow-hidden">
 
-    <!-- Top Bar -->
+    <!-- Top Bar with Zoom & Fullscreen Controls -->
     <div class="bg-slate-800 text-white px-2.5 py-1 flex items-center justify-between gap-1.5 text-xs">
       <div class="flex flex-wrap items-center gap-1.5 min-w-0">
         <a href="index.html" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-2 py-0.5 rounded border border-slate-500 transition">
@@ -401,6 +468,14 @@
         <span class="text-slate-300 font-semibold truncate" id="studentInfoBadge">5B15 • Student</span>
       </div>
       <div class="flex flex-wrap items-center justify-end gap-1 shrink-0">
+        <div class="inline-flex items-center rounded overflow-hidden border border-slate-500 text-[11px] font-extrabold bg-slate-700">
+          <button type="button" onclick="adjustGameZoom(-0.08)" title="Zoom Out" class="px-1.5 py-0.5 hover:bg-slate-600 cursor-pointer">−</button>
+          <button type="button" id="zoomLabelBtn" onclick="resetGameZoom()" title="Reset Zoom" class="px-1.5 py-0.5 text-sky-200 hover:bg-slate-600 cursor-pointer font-mono">100%</button>
+          <button type="button" onclick="adjustGameZoom(0.08)" title="Zoom In" class="px-1.5 py-0.5 hover:bg-slate-600 cursor-pointer">+</button>
+        </div>
+        <button type="button" onclick="toggleGameFullscreen()" title="Toggle Fullscreen" class="bg-teal-600 hover:bg-teal-500 text-white font-extrabold px-1.5 py-0.5 rounded text-[11px] cursor-pointer">
+          ⛶ Full
+        </button>
         <button type="button" onclick="openPreGameTrialStatus()" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-1.5 py-0.5 rounded text-[11px] cursor-pointer">
           Trial Status
         </button>
@@ -422,25 +497,24 @@
       </div>
     </div>
 
-    <!-- Textbook Header -->
-    <header id="textbookHeader" class="textbook-header-l1 px-3 py-1 sm:px-4 flex flex-wrap items-center justify-between gap-1.5">
-      <div class="flex items-center gap-2 flex-wrap">
+    <!-- Level Title Bar with Scrolling Yellow How-To-Play Box on the Right -->
+    <header id="textbookHeader" class="textbook-header-l1 px-3 py-1 sm:px-4 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 flex-wrap min-w-0">
         <div class="badge-l1 px-2 py-0.2 text-xs sm:text-sm tracking-tight" id="badgeActivityCode">4.1</div>
         <h1 id="mainQuestionTitle" class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">
           Write the length of the ribbon in metres.
         </h1>
+        <span id="conversionHintBadge" class="hidden md:inline-block text-[10.5px] font-semibold text-sky-900 bg-white/85 px-2 py-0.5 rounded-full border border-sky-300">
+          100 c.m. = 1 m.
+        </span>
       </div>
-      <span id="conversionHintBadge" class="text-[11px] font-semibold text-sky-900 bg-white/85 px-2 py-0.5 rounded-full border border-sky-300">
-        100 c.m. = 1 m. | 1000 m. = 1 k.m.
-      </span>
-    </header>
 
-    <!-- Compact Instruction Pill -->
-    <div class="bg-sky-50/80 border-b border-sky-100 px-2.5 py-1 text-center text-[11px] text-slate-700 font-medium leading-tight">
-      <span id="levelSubHeader">
-        Level1-M05-4.1 (Trial 1/3): Drag or tap an answer card on the right to place it in the box, then select the unit (m.).
-      </span>
-    </div>
+      <div class="level-ticker-box" aria-label="How to play">
+        <div id="levelHowToTicker" class="level-ticker-track">
+          How to play: Drag or tap a card to place it in the box, select the unit (m.), and achieve 100% score before submission.
+        </div>
+      </div>
+    </header>
 
     <!-- Compact Top Table for TTS, STT, Record -->
     <div class="bg-slate-50 border-b border-slate-200 px-2 py-1">
@@ -515,291 +589,11 @@
     </main>
   </div>
 
-  <!-- Skip Level Password Modal -->
-  <div id="skipLevelModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 text-center shadow-2xl border-2 border-indigo-300 animate-pop">
-      <h2 class="text-lg font-extrabold text-slate-900 mb-1">Skip to Next Level</h2>
-      <p class="text-slate-600 text-xs mb-3">Enter password to jump directly to the next level:</p>
-      <input
-        type="password"
-        id="skipPasswordInput"
-        placeholder="Enter password"
-        autocomplete="off"
-        onkeydown="if(event.key==='Enter') verifyAndSkipLevel()"
-        class="w-full px-3 py-2 text-center font-bold tracking-widest border-2 border-slate-300 focus:border-indigo-500 rounded-xl outline-none text-slate-800 mb-2"
-      />
-      <p id="skipErrorMsg" class="text-xs font-bold text-rose-600 hidden mb-2">Incorrect password. Please try again.</p>
-      <div class="flex gap-2 mt-2">
-        <button onclick="closeSkipLevelModal()" class="flex-1 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs cursor-pointer">Cancel</button>
-        <button onclick="verifyAndSkipLevel()" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow cursor-pointer">Skip Level</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Trial / Level Completion Modal -->
-  <div id="winModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 text-center shadow-2xl border-4 border-emerald-400 animate-pop">
-      <h2 id="modalTitle" class="text-xl font-extrabold text-slate-900 mb-1">Trial Complete!</h2>
-      <p id="modalBodyText" class="text-slate-600 text-xs sm:text-sm mb-3">Your score and screenshot have been saved.</p>
-      <div id="modalStatsSummary" class="bg-slate-100 rounded-xl p-3 mb-3 text-xs sm:text-sm font-bold text-slate-800 space-y-1"></div>
-      <button id="modalNextBtn" onclick="handleModalNext()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition cursor-pointer">
-        Start Trial 2
-      </button>
-    </div>
-  </div>
-
-  <!-- All Levels Complete Modal -->
-  <div id="allCompleteModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-5 text-center shadow-2xl border-4 border-amber-400 animate-pop">
-      <h2 class="text-xl font-extrabold text-slate-900 mb-1">All 8 Levels Completed!</h2>
-      <p class="text-slate-600 text-xs sm:text-sm mb-3">You completed Measurements 4.1 through 4.8.</p>
-      <div id="finalStatsBox" class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-3 text-xs sm:text-sm font-bold text-slate-800 space-y-1"></div>
-      <div class="flex flex-wrap gap-2 justify-center">
-        <a href="index.html" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow">← Back to Home</a>
-        <button onclick="restartAllLevels()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm shadow cursor-pointer">Play Again</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwo0wnLfG8Ri2Gce8yyUhjeNuiZ2SFVFp6xq6IWIH3T1FAlykaaLNT_MNbifaWKvKI89w/exec";
-    const AUDIO_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const shortCodeParam = (urlParams.get("shortCode") || urlParams.get("studentId") || localStorage.getItem("amelur_t2_active_short_code") || "5B15").trim().toUpperCase().slice(0, 4);
-    const LMS_CONTEXT = {
-      gameCode: "514",
-      displayGameCode: "T2_NovW3_M514a",
-      shortCode: shortCodeParam,
-      studentId: shortCodeParam,
-      dbStuId: urlParams.get("dbStuId") || shortCodeParam,
-      studentName: urlParams.get("name") || "Student",
-      school: urlParams.get("school") || "PUPS Anjalam Melur",
-      whatsapp: urlParams.get("whatsapp") || "",
-      sessionId: urlParams.get("sessionId") || ("SES-" + Date.now())
-    };
-
-
-
-
-
-  function requestGameFullscreen() {
-    const elem = document.documentElement;
-    if (document.fullscreenElement || document.webkitFullscreenElement) return;
-    if (elem.requestFullscreen) {
-      elem.requestFullscreen().catch(() => {});
-    } else if (elem.webkitRequestFullscreen) {
-      elem.webkitRequestFullscreen();
-    }
-  }
-
-  function enableAutoFullscreen() {
-    const startBtn = document.querySelector('#preGameTrialStatusModal button[onclick*="dismissPreGameTrialStatus"]');
-    if (startBtn && !startBtn.dataset.fsBound) {
-      startBtn.dataset.fsBound = "1";
-      startBtn.addEventListener("click", () => requestGameFullscreen());
-    }
-
-    const onFirstGesture = () => {
-      requestGameFullscreen();
-      document.removeEventListener("pointerdown", onFirstGesture);
-      document.removeEventListener("keydown", onFirstGesture);
-    };
-    document.addEventListener("pointerdown", onFirstGesture, { once: true });
-    document.addEventListener("keydown", onFirstGesture, { once: true });
-  }
-
-  window.addEventListener("DOMContentLoaded", () => {
-    requestGameFullscreen();
-    enableAutoFullscreen();
-  });
-
-
-
-
-  
-
-    /* =====================================================================
-       RANDOMIZED QUESTION & FRACTION POOLS (IMITATED FROM M05)
-       ===================================================================== */
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    const M05_CM_POOL = [
-      { cm: 25, whole: 0, num: 1, den: 4 },
-      { cm: 50, whole: 0, num: 1, den: 2 },
-      { cm: 75, whole: 0, num: 3, den: 4 },
-      { cm: 100, whole: 1, num: 1, den: 1 },
-      { cm: 125, whole: 1, num: 1, den: 4 },
-      { cm: 150, whole: 1, num: 1, den: 2 },
-      { cm: 175, whole: 1, num: 3, den: 4 },
-      { cm: 200, whole: 2, num: 1, den: 1 },
-      { cm: 225, whole: 2, num: 1, den: 4 },
-      { cm: 250, whole: 2, num: 1, den: 2 },
-      { cm: 275, whole: 2, num: 3, den: 4 },
-      { cm: 300, whole: 3, num: 1, den: 1 }
-    ];
-
-    const M05_PLACES = [
-      { nameEn: "Pon Nagar", nameTa: "பொன் நகர்", borderColor: "#c026d3" },
-      { nameEn: "Koodal Nagar", nameTa: "கூடல் நகர்", borderColor: "#ec4899" },
-      { nameEn: "Pasumai Nagar", nameTa: "பசுமை நகர்", borderColor: "#4d7c0f" },
-      { nameEn: "Thendral Nagar", nameTa: "தென்றல் நகர்", borderColor: "#7e22ce" },
-      { nameEn: "Valar Nagar", nameTa: "வளர் நகர்", borderColor: "#ca8a04" },
-      { nameEn: "Anbu Nagar", nameTa: "அன்பு நகர்", borderColor: "#0284c7" },
-      { nameEn: "Muthu Nagar", nameTa: "முத்து நகர்", borderColor: "#f43f5e" },
-      { nameEn: "Pothigai Nagar", nameTa: "பொதிகை நகர்", borderColor: "#f97316" }
-    ];
-
-    const M05_KM_FRAC_POOL = [
-      { whole: 1, num: 1, den: 2, km: 1, m: 500 },
-      { whole: 1, num: 1, den: 4, km: 1, m: 250 },
-      { whole: 2, num: 3, den: 4, km: 2, m: 750 },
-      { whole: 3, num: 1, den: 2, km: 3, m: 500 },
-      { whole: 2, num: 1, den: 4, km: 2, m: 250 },
-      { whole: 3, num: 3, den: 4, km: 3, m: 750 },
-      { whole: 4, num: 1, den: 2, km: 4, m: 500 },
-      { whole: 1, num: 3, den: 4, km: 1, m: 750 },
-      { whole: 5, num: 1, den: 2, km: 5, m: 500 }
-    ];
-
-    const M05_TORCH_POOL = [
-      { labelEn: "1 m. 50 c.m.", labelTa: "1 மீ. 50 செ.மீ.", whole: 1, num: 1, den: 2, unit: "m." },
-      { labelEn: "2 m. 25 c.m.", labelTa: "2 மீ. 25 செ.மீ.", whole: 2, num: 1, den: 4, unit: "m." },
-      { labelEn: "3 m. 75 c.m.", labelTa: "3 மீ. 75 செ.மீ.", whole: 3, num: 3, den: 4, unit: "m." },
-      { labelEn: "4 m. 50 c.m.", labelTa: "4 மீ. 50 செ.மீ.", whole: 4, num: 1, den: 2, unit: "m." },
-      { labelEn: "5 k.m. 750 m.", labelTa: "5 கி.மீ. 750 மீ.", whole: 5, num: 3, den: 4, unit: "k.m." },
-      { labelEn: "7 k.m. 500 m.", labelTa: "7 கி.மீ. 500 மீ.", whole: 7, num: 1, den: 2, unit: "k.m." },
-      { labelEn: "9 k.m. 250 m.", labelTa: "9 கி.மீ. 250 மீ.", whole: 9, num: 1, den: 4, unit: "k.m." },
-      { labelEn: "6 k.m. 250 m.", labelTa: "6 கி.மீ. 250 மீ.", whole: 6, num: 1, den: 4, unit: "k.m." }
-    ];
-
-    const M05_VEHICLE_POOL = [
-      { id: "v1", icon: "🚲", nameEn: "Bicycle", nameTa: "மிதிவண்டி", fracStr: "1/4 k.m.", ansM: 250, unit: "m." },
-      { id: "v2", icon: "🏍️", nameEn: "Motorcycle", nameTa: "இருசக்கர வாகனம்", fracStr: "2 1/2 k.m.", ansM: 2500, unit: "m." },
-      { id: "v3", icon: "🚗", nameEn: "Car", nameTa: "மகிழுந்து", fracStr: "3 k.m.", ansM: 3000, unit: "m." },
-      { id: "v4", icon: "🛵", nameEn: "Scooter", nameTa: "ஸ்கூட்டர்", fracStr: "1 3/4 k.m.", ansM: 1750, unit: "m." },
-      { id: "v5", icon: "🚐", nameEn: "Van", nameTa: "வேன்", fracStr: "4 1/4 k.m.", ansM: 4250, unit: "m." },
-      { id: "v6", icon: "🚌", nameEn: "Bus", nameTa: "பேருந்து", fracStr: "6 3/4 k.m.", ansM: 6750, unit: "m." }
-    ];
-
-    const M05_BASKET_POOL = [
-      { id: "b1", icon: "🧺", labelFrac: "3 3/4 k.g.", reqStones: ["2kg", "1kg", "500g", "200g", "50g"], ansKg: 3, ansG: 750 },
-      { id: "b2", icon: "🛍️", labelFrac: "2 1/4 k.g.", reqStones: ["2kg", "200g", "50g"], ansKg: 2, ansG: 250 },
-      { id: "b3", icon: "🧺", labelFrac: "1 3/4 k.g.", reqStones: ["1kg", "500g", "200g", "50g"], ansKg: 1, ansG: 750 },
-      { id: "b4", icon: "🛍️", labelFrac: "2 1/2 k.g.", reqStones: ["2kg", "500g"], ansKg: 2, ansG: 500 },
-      { id: "b5", icon: "🧺", labelFrac: "3 1/2 k.g.", reqStones: ["2kg", "1kg", "500g"], ansKg: 3, ansG: 500 },
-      { id: "b6", icon: "🛍️", labelFrac: "1 1/4 k.g.", reqStones: ["1kg", "200g", "50g"], ansKg: 1, ansG: 250 }
-    ];
-
-    const M05_VEG7_POOL = [
-      { id: "v1", icon: "🧄", nameEn: "Garlic", nameTa: "பூண்டு", weightText: "1 k.g. 250 g.", whole: 1, num: 1, den: 4 },
-      { id: "v2", icon: "🥔", nameEn: "Potatoes", nameTa: "உருளைக்கிழங்கு", weightText: "2 k.g. 500 g.", whole: 2, num: 1, den: 2 },
-      { id: "v3", icon: "🧅", nameEn: "Onions", nameTa: "வெங்காயம்", weightText: "3 k.g. 250 g.", whole: 3, num: 1, den: 4 },
-      { id: "v4", icon: "🥒", nameEn: "Beans", nameTa: "பீன்ஸ்", weightText: "1 k.g. 500 g.", whole: 1, num: 1, den: 2 },
-      { id: "v5", icon: "🍆", nameEn: "Brinjal", nameTa: "கத்தரிக்காய்", weightText: "2 k.g. 250 g.", whole: 2, num: 1, den: 4 },
-      { id: "v6", icon: "🍅", nameEn: "Tomatoes", nameTa: "தக்காளி", weightText: "4 k.g. 750 g.", whole: 4, num: 3, den: 4 },
-      { id: "v7", icon: "🥕", nameEn: "Carrots", nameTa: "கேரட்", weightText: "1 k.g. 750 g.", whole: 1, num: 3, den: 4 }
-    ];
-
-    const M05_MCQ8_BANK = [
-      [
-        { id: "q1", qEn: "1) 1/2 metre = ________ c.m.", qTa: "1) 1/2 மீட்டர் = ________ செ.மீ.", options: ["25 c.m.", "50 c.m.", "75 c.m.", "100 c.m."], correctIdx: 1 },
-        { id: "q2", qEn: "2) 3/4 k.g. = ________ gram", qTa: "2) 3/4 கி.கி. = ________ கிராம்", options: ["250 g.", "500 g.", "750 g.", "1000 g."], correctIdx: 2 },
-        { id: "q3", qEn: "3) 2 k.m. 250 m. in fractional form is ________", qTa: "3) 2 கி.மீ. 250 மீ. என்பதன் பின்ன வடிவம் ________", options: ["2 1/4 k.m.", "2 1/2 k.m.", "2 3/4 k.m.", "2 1/5 k.m."], correctIdx: 0 },
-        { id: "q4", qEn: "4) 1000 gram = ________ k.g.", qTa: "4) 1000 கிராம் = ________ கி.கி.", options: ["1/4 k.g.", "1/2 k.g.", "3/4 k.g.", "1 k.g."], correctIdx: 3 }
-      ],
-      [
-        { id: "q1", qEn: "1) 3/4 metre = ________ c.m.", qTa: "1) 3/4 மீட்டர் = ________ செ.மீ.", options: ["75 c.m.", "50 c.m.", "25 c.m.", "100 c.m."], correctIdx: 0 },
-        { id: "q2", qEn: "2) 1/4 k.g. = ________ gram", qTa: "2) 1/4 கி.கி. = ________ கிராம்", options: ["500 g.", "750 g.", "250 g.", "100 g."], correctIdx: 2 },
-        { id: "q3", qEn: "3) 10 ℓ 750 mℓ in fractional form is ________", qTa: "3) 10 லி 750 மி.லி என்பதன் பின்ன வடிவம் ________", options: ["10 1/4 ℓ", "10 1/2 ℓ", "10 3/4 ℓ", "10 1/5 ℓ"], correctIdx: 2 },
-        { id: "q4", qEn: "4) 1 k.m. = ________ metre", qTa: "4) 1 கி.மீ. = ________ மீட்டர்", options: ["100 m.", "500 m.", "750 m.", "1000 m."], correctIdx: 3 }
-      ]
-    ];
-
-    let activeLevelData = {
-      l1Rows: [],
-      l2Segs: [],
-      l3Items: [],
-      l4StoryEn: "",
-      l4StoryTa: "",
-      l4Rows: [],
-      l5Left: [],
-      l5Mid: [],
-      l5Right: [],
-      l6Stones: ["2kg", "1kg", "500g", "200g", "100g", "50g"],
-      l6Rows: [],
-      l7Rows: [],
-      l8Questions: []
-    };
-
-    function generateRandomizedLevelData(lvl) {
-      if (lvl === 1) {
-        const picked = shuffleArray(M05_CM_POOL).slice(0, 4);
-        const maxCm = Math.max(...picked.map(x => x.cm));
-        activeLevelData.l1Rows = picked.map((p, idx) => ({
-          id: `r${idx + 1}`,
-          cm: p.cm,
-          label: `${p.cm} c.m.`,
-          visualPct: Math.max(32, Math.round((p.cm / maxCm) * 100)),
-          type: p.num === 1 && p.den === 1 ? "whole" : "frac",
-          whole: p.whole,
-          num: p.num,
-          den: p.den
-        }));
-      } else if (lvl === 2) {
-        const places = shuffleArray(M05_PLACES);
-        const fracs = shuffleArray(M05_KM_FRAC_POOL).slice(0, 4);
-        activeLevelData.l2Segs = fracs.map((f, idx) => ({
-          pA: places[idx * 2],
-          pB: places[idx * 2 + 1],
-          fracWhole: f.whole,
-          fracNum: f.num,
-          fracDen: f.den,
-          km: f.km,
-          m: f.m
-        }));
-      } else if (lvl === 3) {
-        activeLevelData.l3Items = shuffleArray(M05_TORCH_POOL).slice(0, 6).map((it, idx) => ({
-          ...it,
-          id: `t${idx + 1}`
-        }));
-      } else if (lvl === 4) {
-        const pickedVeh = shuffleArray(M05_VEHICLE_POOL).slice(0, 3);
-        activeLevelData.l4StoryEn = `Karthik travelled ${pickedVeh[0].fracStr} by ${pickedVeh[0].nameEn}, ${pickedVeh[1].fracStr} by ${pickedVeh[1].nameEn}, and ${pickedVeh[2].fracStr} by ${pickedVeh[2].nameEn}.`;
-        activeLevelData.l4StoryTa = `கார்த்திக் ${pickedVeh[0].nameTa} மூலம் ${pickedVeh[0].fracStr}, ${pickedVeh[1].nameTa} மூலம் ${pickedVeh[1].fracStr}, ${pickedVeh[2].nameTa} மூலம் ${pickedVeh[2].fracStr} பயணம் செய்தான்.`;
-        activeLevelData.l4Rows = pickedVeh;
-      } else if (lvl === 5) {
-        const base = [
-          { key: "1kg", icon: "🥔", nameEn: "Potato", nameTa: "உருளைக்கிழங்கு", fracWhole: 0, fracNum: 1, fracDen: 1, gramEn: "1000 gram", gramTa: "1000 கிராம்", stones: ["1kg"] },
-          { key: "250g", icon: "🧄", nameEn: "Garlic", nameTa: "பூண்டு", fracWhole: 0, fracNum: 1, fracDen: 4, gramEn: "250 gram", gramTa: "250 கிராம்", stones: ["200g", "50g"] },
-          { key: "500g", icon: "🧅", nameEn: "Onion", nameTa: "வெங்காயம்", fracWhole: 0, fracNum: 1, fracDen: 2, gramEn: "500 gram", gramTa: "500 கிராம்", stones: ["500g"] },
-          { key: "750g", icon: "🍅", nameEn: "Tomato", nameTa: "தக்காளி", fracWhole: 0, fracNum: 3, fracDen: 4, gramEn: "750 gram", gramTa: "750 கிராம்", stones: ["500g", "200g", "50g"] }
-        ];
-        activeLevelData.l5Left = shuffleArray(base).map((x, i) => ({ ...x, id: `L${i + 1}` }));
-        activeLevelData.l5Mid = shuffleArray(base).map((x, i) => ({ ...x, id: `M${i + 1}` }));
-        activeLevelData.l5Right = shuffleArray(base).map((x, i) => ({ ...x, id: `R${i + 1}` }));
-      } else if (lvl === 6) {
-        activeLevelData.l6Rows = shuffleArray(M05_BASKET_POOL).slice(0, 5);
-      } else if (lvl === 7) {
-        activeLevelData.l7Rows = shuffleArray(M05_VEG7_POOL).slice(0, 6);
-      } else if (lvl === 8) {
-        activeLevelData.l8Questions = shuffleArray(M05_MCQ8_BANK[Math.floor(Math.random() * M05_MCQ8_BANK.length)]);
-      }
-    }
-  </script>
-
 
 
   <script>
     /* =====================================================================
-       STATE, MEDIA & AUDIO CONTROLS (TOP TABLE: TTS + STT + RECORD)
+       STATE, ZOOM, FULLSCREEN & AUDIO CONTROLS
        ===================================================================== */
     let currentMedium = "EN";
     let currentLevel = 1;
@@ -814,6 +608,7 @@
     let trialRecords = [];
     let audioUnlocked = false;
     let isSubmittingTrial = false;
+    let currentZoom = 1;
 
     const slotsState = { r1: null, r2: null, r3: null, r4: null };
     const l5Connections = [];
@@ -821,15 +616,105 @@
     const l8SelectedOpts = {};
 
     const LEVEL_META = {
-      1: { code: "4.1", badgeClass: "badge-l1", headerClass: "textbook-header-l1", titleEn: "Write the length of the ribbon in metres.", titleTa: "நாடாவின் நீளத்தை மீட்டரில் எழுதுக.", hintEn: "100 c.m. = 1 m.", hintTa: "100 செ.மீ. = 1 மீ.", subEn: "Drag or tap a card to place it in the box, then select the unit (m.).", subTa: "அட்டையை இழுத்து அல்லது தட்டிப் பெட்டியில் வைத்து அலகு (மீ.) தேர்ந்தெடுக்கவும்.", maxPts: 4, ruler: { max: 300, step: 25, major: 100, unit: "c.m.", subUnit: "m.", factor: 100 } },
-      2: { code: "4.2", badgeClass: "badge-l2", headerClass: "textbook-header-l2", titleEn: "Write the distance between places in k.m. and m.", titleTa: "ஊர்களுக்கு இடையேயான தூரத்தை கி.மீ. மற்றும் மீ.-ல் எழுதுக.", hintEn: "1000 m. = 1 k.m.", hintTa: "1000 மீ. = 1 கி.மீ.", subEn: "Convert each fractional k.m. distance into k.m. and m.", subTa: "பின்ன கி.மீ. தூரத்தை கி.மீ. மற்றும் மீட்டராக மாற்றி எழுதுக.", maxPts: 4, ruler: { max: 1000, step: 50, major: 250, unit: "m.", subUnit: "k.m.", factor: 1000 } },
-      3: { code: "4.3", badgeClass: "badge-l3", headerClass: "textbook-header-l3", titleEn: "Write the following in fractional form.", titleTa: "கீழ்க்கண்டவற்றைப் பின்ன வடிவில் எழுதுக.", hintEn: "50 c.m. = 1/2 m. | 250 m. = 1/4 k.m.", hintTa: "50 செ.மீ. = 1/2 மீ. | 250 மீ. = 1/4 கி.மீ.", subEn: "Fill the fractional value and select the unit in each torch head.", subTa: "ஒவ்வொரு டார்ச் முகப்பிலும் பின்ன மதிப்பை எழுதி அலகைத் தேர்ந்தெடுக்கவும்.", maxPts: 6, ruler: { max: 1000, step: 50, major: 250, unit: "m./c.m.", subUnit: "k.m./m.", factor: 1000 } },
-      4: { code: "4.4", badgeClass: "badge-l4", headerClass: "textbook-header-l4", titleEn: "Read the story and fill the distance in metres.", titleTa: "கதையைப் படித்துத் தூரத்தை மீட்டரில் நிரப்புக.", hintEn: "1/4 k.m. = 250 m. | 1/2 k.m. = 500 m. | 3/4 k.m. = 750 m.", hintTa: "1/4 கி.மீ. = 250 மீ. | 1/2 கி.மீ. = 500 மீ.", subEn: "Enter the distance in metres and choose the unit (m.).", subTa: "தூரத்தை மீட்டரில் எழுதி அலகை (மீ.) தேர்ந்தெடுக்கவும்.", maxPts: 3, ruler: { max: 1000, step: 50, major: 250, unit: "m.", subUnit: "k.m.", factor: 1000 } },
-      5: { code: "4.5", badgeClass: "badge-l5", headerClass: "textbook-header-l5", titleEn: "Match the weight, fraction, grams and weighing stones.", titleTa: "பொருளின் எடை, பின்னம், கிராம் மற்றும் எடைக்கற்களைப் பொருத்துக.", hintEn: "1 k.g. = 1000 g. | 1/2 k.g. = 500 g.", hintTa: "1 கி.கி. = 1000 கி. | 1/2 கி.கி. = 500 கி.", subEn: "Tap an item in Column 1 → Column 2 → Column 3 to connect.", subTa: "நிரல் 1 → நிரல் 2 → நிரல் 3 ஆகியவற்றைத் தட்டிப் பொருத்தவும்.", maxPts: 4, ruler: null },
-      6: { code: "4.6", badgeClass: "badge-l6", headerClass: "textbook-header-l6", titleEn: "Tick the weighing stones and write in k.g. and g.", titleTa: "எடைக்கற்களை டிக் செய்து கி.கி. மற்றும் கிராமில் எழுதுக.", hintEn: "1/4 k.g. = 250 g. | 3/4 k.g. = 750 g.", hintTa: "1/4 கி.கி. = 250 கி. | 3/4 கி.கி. = 750 கி.", subEn: "Select the exact stones needed and fill k.g. and g.", subTa: "தேவையான எடைக்கற்களைத் தேர்ந்தெடுத்து கி.கி., கி. நிரப்புக.", maxPts: 5, ruler: null },
-      7: { code: "4.7", badgeClass: "badge-l7", headerClass: "textbook-header-l7", titleEn: "Write the vegetable weights in fractional form.", titleTa: "காய்கறிகளின் எடையைப் பின்ன வடிவில் எழுதுக.", hintEn: "250 g. = 1/4 k.g. | 500 g. = 1/2 k.g. | 750 g. = 3/4 k.g.", hintTa: "250 கி. = 1/4 கி.கி. | 500 கி. = 1/2 கி.கி.", subEn: "Convert k.g. and g. into mixed fractions.", subTa: "கி.கி. மற்றும் கிராம்களைக் கலப்புப் பின்னமாக எழுதுக.", maxPts: 6, ruler: null },
-      8: { code: "4.8", badgeClass: "badge-l8", headerClass: "textbook-header-l8", titleEn: "Choose the correct answer.", titleTa: "சரியான விடையைத் தேர்ந்தெடுக்கவும்.", hintEn: "1 k.g. = 1000 g. | 1 ℓ = 1000 mℓ", hintTa: "1 கி.கி. = 1000 கி. | 1 லி = 1000 மி.லி", subEn: "Tap the correct option for all 4 questions.", subTa: "4 வினாக்களுக்கும் சரியான விடையைத் தட்டவும்.", maxPts: 4, ruler: null }
+      1: {
+        code: "4.1", badgeClass: "badge-l1", headerClass: "textbook-header-l1",
+        titleEn: "Write the length of the ribbon in metres.", titleTa: "நாடாவின் நீளத்தை மீட்டரில் எழுதுக.",
+        hintEn: "100 c.m. = 1 m.", hintTa: "100 செ.மீ. = 1 மீ.",
+        tickerEn: "How to play: Drag or tap a card into the box, choose unit (m.), and get 100% score to submit.",
+        tickerTa: "விளையாடும் முறை: அட்டையைப் பெட்டியில் வைத்து அலகு (மீ.) தேர்ந்தெடுத்து 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.",
+        maxPts: 4, ruler: { max: 300, step: 25, major: 100, unit: "c.m.", subUnit: "m.", factor: 100 }
+      },
+      2: {
+        code: "4.2", badgeClass: "badge-l2", headerClass: "textbook-header-l2",
+        titleEn: "Write the distance between places in k.m. and m.", titleTa: "ஊர்களுக்கு இடையேயான தூரத்தை கி.மீ. மற்றும் மீ.-ல் எழுதுக.",
+        hintEn: "1000 m. = 1 k.m.", hintTa: "1000 மீ. = 1 கி.மீ.",
+        tickerEn: "How to play: Convert each fractional k.m. into k.m. and m. (1/2 k.m. = 500 m.) for 100% score.",
+        tickerTa: "விளையாடும் முறை: பின்ன கி.மீ. மதிப்பை கி.மீ. மற்றும் மீட்டராக மாற்றி 100% மதிப்பெண் பெறுக.",
+        maxPts: 4, ruler: { max: 1000, step: 50, major: 250, unit: "m.", subUnit: "k.m.", factor: 1000 }
+      },
+      3: {
+        code: "4.3", badgeClass: "badge-l3", headerClass: "textbook-header-l3",
+        titleEn: "Write the following in fractional form.", titleTa: "கீழ்க்கண்டவற்றைப் பின்ன வடிவில் எழுதுக.",
+        hintEn: "50 c.m. = 1/2 m. | 250 m. = 1/4 k.m.", hintTa: "50 செ.மீ. = 1/2 மீ. | 250 மீ. = 1/4 கி.மீ.",
+        tickerEn: "How to play: Enter whole, numerator, denominator, and unit (m. or k.m.) in each torch head.",
+        tickerTa: "விளையாடும் முறை: டார்ச் முகப்பில் முழு எண், தொகுதி, பகுதி மற்றும் அலகு (மீ. / கி.மீ.) நிரப்புக.",
+        maxPts: 6, ruler: { max: 1000, step: 50, major: 250, unit: "m./c.m.", subUnit: "k.m./m.", factor: 1000 }
+      },
+      4: {
+        code: "4.4", badgeClass: "badge-l4", headerClass: "textbook-header-l4",
+        titleEn: "Read the story and fill the distance in metres.", titleTa: "கதையைப் படித்துத் தூரத்தை மீட்டரில் நிரப்புக.",
+        hintEn: "1/4 k.m. = 250 m. | 1/2 k.m. = 500 m.", hintTa: "1/4 கி.மீ. = 250 மீ. | 1/2 கி.மீ. = 500 மீ.",
+        tickerEn: "How to play: Read the story, type metres for each vehicle, and pick unit m. for 100% score.",
+        tickerTa: "விளையாடும் முறை: கதையைப் படித்து ஒவ்வொரு வாகனத்தின் தூரத்தை மீட்டரில் எழுதி அலகு மீ. தேர்ந்தெடுக்கவும்.",
+        maxPts: 3, ruler: { max: 1000, step: 50, major: 250, unit: "m.", subUnit: "k.m.", factor: 1000 }
+      },
+      5: {
+        code: "4.5", badgeClass: "badge-l5", headerClass: "textbook-header-l5",
+        titleEn: "Match the weight, fraction, grams and weighing stones.", titleTa: "பொருளின் எடை, பின்னம், கிராம் மற்றும் எடைக்கற்களைப் பொருத்துக.",
+        hintEn: "1 k.g. = 1000 g. | 1/2 k.g. = 500 g.", hintTa: "1 கி.கி. = 1000 கி. | 1/2 கி.கி. = 500 கி.",
+        tickerEn: "How to play: Tap matching items across Column 1, Column 2, and Column 3 (distractor stone included).",
+        tickerTa: "விளையாடும் முறை: நிரல் 1, 2 மற்றும் 3-ல் சரியான எடையைத் தட்டிப் பொருத்தி 100% பெறுக.",
+        maxPts: 4, ruler: null
+      },
+      6: {
+        code: "4.6", badgeClass: "badge-l6", headerClass: "textbook-header-l6",
+        titleEn: "Tick the weighing stones and write in k.g. and g.", titleTa: "எடைக்கற்களை டிக் செய்து கி.கி. மற்றும் கிராமில் எழுதுக.",
+        hintEn: "1/4 k.g. = 250 g. | 3/4 k.g. = 750 g.", hintTa: "1/4 கி.கி. = 250 கி. | 3/4 கி.கி. = 750 கி.",
+        tickerEn: "How to play: Tick exact stones (extra 100g distractor present) and write k.g. and g. values.",
+        tickerTa: "விளையாடும் முறை: சரியான எடைக்கற்களை டிக் செய்து கி.கி. மற்றும் கிராமில் விடை எழுதுக.",
+        maxPts: 5, ruler: null
+      },
+      7: {
+        code: "4.7", badgeClass: "badge-l7", headerClass: "textbook-header-l7",
+        titleEn: "Write the vegetable weights in fractional form.", titleTa: "காய்கறிகளின் எடையைப் பின்ன வடிவில் எழுதுக.",
+        hintEn: "250 g. = 1/4 k.g. | 500 g. = 1/2 k.g.", hintTa: "250 கி. = 1/4 கி.கி. | 500 கி. = 1/2 கி.கி.",
+        tickerEn: "How to play: Convert each vegetable weight from k.g. and g. into a mixed fraction.",
+        tickerTa: "விளையாடும் முறை: ஒவ்வொரு காய்கறியின் எடையையும் கலப்புப் பின்னமாக எழுதுக.",
+        maxPts: 6, ruler: null
+      },
+      8: {
+        code: "4.8", badgeClass: "badge-l8", headerClass: "textbook-header-l8",
+        titleEn: "Choose the correct answer.", titleTa: "சரியான விடையைத் தேர்ந்தெடுக்கவும்.",
+        hintEn: "1 k.g. = 1000 g. | 1 ℓ = 1000 mℓ", hintTa: "1 கி.கி. = 1000 கி. | 1 லி = 1000 மி.லி",
+        tickerEn: "How to play: Pick the right option for all 4 multiple-choice questions to reach 100% score.",
+        tickerTa: "விளையாடும் முறை: 4 வினாக்களுக்கும் சரியான விடையைத் தேர்ந்தெடுத்து 100% மதிப்பெண் பெறுக.",
+        maxPts: 4, ruler: null
+      }
     };
+
+    function adjustGameZoom(delta) {
+      currentZoom = Math.min(1.32, Math.max(0.76, Number((currentZoom + delta).toFixed(2))));
+      document.documentElement.style.setProperty("--game-zoom", currentZoom);
+      const lbl = document.getElementById("zoomLabelBtn");
+      if (lbl) lbl.textContent = `${Math.round(currentZoom * 100)}%`;
+    }
+
+    function resetGameZoom() {
+      currentZoom = 1;
+      document.documentElement.style.setProperty("--game-zoom", "1");
+      const lbl = document.getElementById("zoomLabelBtn");
+      if (lbl) lbl.textContent = "100%";
+    }
+
+    function requestGameFullscreen() {
+      const elem = document.documentElement;
+      if (document.fullscreenElement || document.webkitFullscreenElement) return;
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen().catch(() => {});
+      } else if (elem.webkitRequestFullscreen) {
+        elem.webkitRequestFullscreen();
+      }
+    }
+
+    function toggleGameFullscreen() {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        requestGameFullscreen();
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    }
 
     function formatTime(sec) {
       const h = String(Math.floor(sec / 3600)).padStart(2, "0");
@@ -927,6 +812,7 @@
     }
 
     function dismissPreGameTrialStatus() {
+      requestGameFullscreen();
       document.getElementById("preGameTrialStatusModal").classList.add("hidden");
       document.getElementById("preGameTrialStatusModal").classList.remove("flex");
       startTimer();
@@ -937,7 +823,6 @@
        ===================================================================== */
     let activeMediaRecorder = null;
     let activeRecChunks = [];
-    let activeRecItemKey = null;
 
     function speakText(text) {
       if (!("speechSynthesis" in window)) return;
@@ -948,7 +833,7 @@
       window.speechSynthesis.speak(u);
     }
 
-    function startSTT(itemKey, expectedText) {
+    function startSTT(itemKey) {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       const statusEl = document.getElementById(`audioStatus_${itemKey}`);
       if (!SpeechRec) {
@@ -981,7 +866,6 @@
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         activeRecChunks = [];
-        activeRecItemKey = itemKey;
         activeMediaRecorder = new MediaRecorder(stream);
 
         if (btn) {
@@ -1045,7 +929,7 @@
           <tr>
             <td class="font-bold text-slate-800 text-left">${it.label}</td>
             <td><button type="button" class="tts-btn" onclick="speakText('${safeText}')">🔊 TTS</button></td>
-            <td><button type="button" class="stt-btn" onclick="startSTT('${it.key}', '${safeText}')">🎤 STT</button></td>
+            <td><button type="button" class="stt-btn" onclick="startSTT('${it.key}')">🎤 STT</button></td>
             <td><button type="button" id="recBtn_${it.key}" class="rec-tts-btn" onclick="toggleRecordTTS('${it.key}', '${safeText}')">🎙 Record</button></td>
             <td id="audioStatus_${it.key}" class="text-[10px] font-semibold text-slate-500">Ready</td>
           </tr>
@@ -1106,9 +990,6 @@
       if (out) out.textContent = `${v} ${unit} = ${(v / factor).toFixed(2)} ${subUnit}`;
     }
 
-    /* =====================================================================
-       RENDER LEVEL ROUTER & LEVELS 1 - 4
-       ===================================================================== */
     function formatFracHtml(whole, num, den) {
       if (num === 1 && den === 1) return `<span class="font-extrabold">${whole || 1}</span>`;
       return `
@@ -1119,6 +1000,9 @@
       `;
     }
 
+    /* =====================================================================
+       RENDER LEVEL ROUTER & LEVELS 1 - 8 (WITH EXTRA DISTRACTORS)
+       ===================================================================== */
     function renderLevel(lvl) {
       currentLevel = lvl;
       levelLocked = false;
@@ -1129,18 +1013,17 @@
 
       const meta = LEVEL_META[lvl];
       const header = document.getElementById("textbookHeader");
-      header.className = `${meta.headerClass} px-3 py-1 sm:px-4 flex flex-wrap items-center justify-between gap-1.5`;
+      header.className = `${meta.headerClass} px-3 py-1 sm:px-4 flex flex-wrap items-center justify-between gap-2`;
 
       const badge = document.getElementById("badgeActivityCode");
       badge.className = `${meta.badgeClass} px-2 py-0.2 text-xs sm:text-sm tracking-tight`;
       badge.textContent = meta.code;
 
-      const titleText = currentMedium === "TA" ? meta.titleTa : meta.titleEn;
-      document.getElementById("mainQuestionTitle").textContent = titleText;
+      document.getElementById("mainQuestionTitle").textContent = currentMedium === "TA" ? meta.titleTa : meta.titleEn;
       document.getElementById("conversionHintBadge").textContent = currentMedium === "TA" ? meta.hintTa : meta.hintEn;
+      document.getElementById("levelHowToTicker").textContent = currentMedium === "TA" ? meta.tickerTa : meta.tickerEn;
       document.getElementById("levelDisplay").textContent = `Level${lvl}-M05-${meta.code}`;
       document.getElementById("trialBadge").textContent = `Trial ${currentTrial}/3`;
-      document.getElementById("levelSubHeader").textContent = `Level${lvl}-M05-${meta.code} (Trial ${currentTrial}/3): ${currentMedium === "TA" ? meta.subTa : meta.subEn}`;
 
       document.getElementById("feedbackBanner").classList.add("hidden");
       renderVirtualRuler(meta.ruler);
@@ -1169,14 +1052,12 @@
     function renderLevel1() {
       Object.keys(slotsState).forEach(k => slotsState[k] = null);
       const rows = activeLevelData.l1Rows;
-      const audioItems = [
+      renderTopAudioTable([
         { key: "L1_Q", label: "Question", text: currentMedium === "TA" ? LEVEL_META[1].titleTa : LEVEL_META[1].titleEn },
         ...rows.map((r, i) => ({ key: `L1_R${i + 1}`, label: `Ribbon ${i + 1}`, text: r.label }))
-      ];
-      renderTopAudioTable(audioItems);
+      ]);
 
-      const rowsContainer = document.getElementById("rowsContainer");
-      rowsContainer.innerHTML = rows.map(r => `
+      document.getElementById("rowsContainer").innerHTML = rows.map(r => `
         <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5">
           <div class="flex-1 min-w-0">
             <div class="ribbon-bar px-3 py-1" style="width:${r.visualPct}%">
@@ -1190,11 +1071,11 @@
               ondragover="event.preventDefault(); this.classList.add('drag-over')"
               ondragleave="this.classList.remove('drag-over')"
               ondrop="handleSlotDrop(event, '${r.id}')"
-              class="answer-slot w-20 h-9 flex items-center justify-center text-xs font-extrabold text-slate-700 cursor-pointer"
+              class="answer-slot w-20 h-8 flex items-center justify-center text-xs font-extrabold text-slate-700 cursor-pointer"
             >
               <span class="text-slate-400 text-[10px]">Drop</span>
             </div>
-            <select id="unit_${r.id}" class="unit-select h-9 px-1.5 text-xs">
+            <select id="unit_${r.id}" class="unit-select h-8 px-1.5 text-xs">
               <option value="">Unit</option>
               <option value="c.m.">c.m.</option>
               <option value="m.">m.</option>
@@ -1204,25 +1085,33 @@
         </div>
       `).join("");
 
-      const distractors = [
-        { id: "d1", whole: 0, num: 1, den: 4 },
-        { id: "d2", whole: 1, num: 3, den: 4 },
-        { id: "d3", whole: 2, num: 1, den: 2 },
-        { id: "d4", whole: 3, num: 1, den: 1 }
+      const distractorPool = [
+        { whole: 0, num: 1, den: 4 },
+        { whole: 0, num: 3, den: 4 },
+        { whole: 1, num: 1, den: 4 },
+        { whole: 2, num: 3, den: 4 }
       ];
+      const usedKeys = new Set(rows.map(r => `${r.whole}_${r.num}_${r.den}`));
+      const extraDistractors = distractorPool
+        .filter(d => !usedKeys.has(`${d.whole}_${d.num}_${d.den}`))
+        .slice(0, 4)
+        .map((d, idx) => ({ id: `dist_${idx}`, whole: d.whole, num: d.num, den: d.den }));
+
       const cardPool = shuffleArray([
         ...rows.map(r => ({ id: `card_${r.id}`, whole: r.whole, num: r.num, den: r.den })),
-        ...distractors.slice(0, 2)
+        ...extraDistractors
       ]);
 
-      const optionsContainer = document.getElementById("optionsContainer");
-      optionsContainer.innerHTML = cardPool.map(c => `
+      document.getElementById("optionsContainer").innerHTML = cardPool.map(c => `
         <div
           id="${c.id}"
+          data-whole="${c.whole}"
+          data-num="${c.num}"
+          data-den="${c.den}"
           draggable="true"
           ondragstart="event.dataTransfer.setData('text/plain', '${c.id}')"
           onclick="selectCardTile('${c.id}')"
-          class="fraction-tile w-full py-1.5 px-2 flex items-center justify-center text-sm text-slate-900 shadow-sm"
+          class="fraction-tile w-full py-1 px-2 flex items-center justify-center text-xs sm:text-sm text-slate-900 shadow-sm"
         >
           ${formatFracHtml(c.whole, c.num, c.den)}
         </div>
@@ -1233,17 +1122,13 @@
       if (levelLocked) return;
       document.querySelectorAll(".fraction-tile").forEach(el => el.classList.remove("selected"));
       selectedTileId = tileId;
-      const el = document.getElementById(tileId);
-      if (el) el.classList.add("selected");
+      document.getElementById(tileId)?.classList.add("selected");
     }
 
     function placeCardInSlot(slotId, tileId) {
       if (levelLocked || !tileId) return;
       const prevTile = slotsState[slotId];
-      if (prevTile) {
-        const oldEl = document.getElementById(prevTile);
-        if (oldEl) oldEl.classList.remove("used");
-      }
+      if (prevTile) document.getElementById(prevTile)?.classList.remove("used");
       slotsState[slotId] = tileId;
       const tileEl = document.getElementById(tileId);
       const slotEl = document.getElementById(`slot_${slotId}`);
@@ -1263,8 +1148,7 @@
         placeCardInSlot(slotId, selectedTileId);
       } else if (slotsState[slotId]) {
         const oldTile = slotsState[slotId];
-        const oldEl = document.getElementById(oldTile);
-        if (oldEl) oldEl.classList.remove("used");
+        document.getElementById(oldTile)?.classList.remove("used");
         slotsState[slotId] = null;
         const slotEl = document.getElementById(`slot_${slotId}`);
         slotEl.innerHTML = `<span class="text-slate-400 text-[10px]">Drop</span>`;
@@ -1275,8 +1159,7 @@
     function handleSlotDrop(ev, slotId) {
       ev.preventDefault();
       ev.currentTarget.classList.remove("drag-over");
-      const tileId = ev.dataTransfer.getData("text/plain");
-      placeCardInSlot(slotId, tileId);
+      placeCardInSlot(slotId, ev.dataTransfer.getData("text/plain"));
     }
 
     function renderLevel2() {
@@ -1291,14 +1174,14 @@
       ]);
 
       document.getElementById("rowsContainer").innerHTML = segs.map((s, idx) => `
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-amber-200 rounded-lg px-2.5 py-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-amber-200 rounded-lg px-2.5 py-1">
           <div class="flex items-center gap-1.5 text-xs sm:text-sm">
             <span class="place-box px-2 py-0.5" style="border-color:${s.pA.borderColor}">${currentMedium === "TA" ? s.pA.nameTa : s.pA.nameEn}</span>
             <span class="font-extrabold text-slate-500">↔</span>
             <span class="place-box px-2 py-0.5" style="border-color:${s.pB.borderColor}">${currentMedium === "TA" ? s.pB.nameTa : s.pB.nameEn}</span>
             <span class="dist-pill-top px-2 py-0.5 text-blue-800 font-extrabold">${formatFracHtml(s.fracWhole, s.fracNum, s.fracDen)} k.m.</span>
           </div>
-          <div id="l2_box_${idx}" class="dist-pill-bottom px-2.5 py-1 flex items-center gap-1.5 text-xs">
+          <div id="l2_box_${idx}" class="dist-pill-bottom px-2.5 py-0.5 flex items-center gap-1.5 text-xs">
             <input type="number" id="l2_km_${idx}" class="km-m-input w-12 h-7 text-xs" placeholder="0" />
             <span class="font-extrabold text-slate-700">k.m.</span>
             <input type="number" id="l2_m_${idx}" class="km-m-input w-14 h-7 text-xs" placeholder="0" />
@@ -1316,7 +1199,7 @@
       ]);
 
       document.getElementById("rowsContainer").innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
           ${items.map((it, idx) => `
             <div class="flex items-center">
               <div class="torch-handle-box">
@@ -1396,18 +1279,19 @@
 
 
 
-
-
   <script>
     /* =====================================================================
-       LEVELS 5 - 8 RENDERING
+       LEVELS 5 - 8 RENDERING (WITH EXTRA DISTRACTORS)
        ===================================================================== */
     function renderLevel5() {
       l5Connections.length = 0;
       selectedL5Node = null;
       const left = activeLevelData.l5Left;
       const mid = activeLevelData.l5Mid;
-      const right = activeLevelData.l5Right;
+      const right = shuffleArray([
+        ...activeLevelData.l5Right,
+        { id: "R_DIST", key: "dist", stones: ["200g", "100g"] }
+      ]);
 
       renderTopAudioTable([
         { key: "L5_Q", label: "Question", text: currentMedium === "TA" ? LEVEL_META[5].titleTa : LEVEL_META[5].titleEn },
@@ -1419,31 +1303,31 @@
       ]);
 
       document.getElementById("rowsContainer").innerHTML = `
-        <div class="grid grid-cols-3 gap-2">
-          <div class="space-y-1.5">
+        <div class="grid grid-cols-3 gap-1.5">
+          <div class="space-y-1">
             ${left.map(item => `
-              <div id="l5_left_${item.id}" onclick="selectL5Node('left', '${item.id}', '${item.key}')" class="l5-node p-1.5 flex items-center justify-between gap-1.5 text-xs">
+              <div id="l5_left_${item.id}" onclick="selectL5Node('left', '${item.id}', '${item.key}')" class="l5-node p-1 flex items-center justify-between gap-1 text-xs">
                 <span class="l5-veg-pill px-1.5 py-0.5 font-bold">${item.icon} ${currentMedium === "TA" ? item.nameTa : item.nameEn}</span>
                 <span class="font-extrabold text-pink-700">${formatFracHtml(item.fracWhole, item.fracNum, item.fracDen)} k.g.</span>
               </div>
             `).join("")}
           </div>
-          <div class="space-y-1.5">
+          <div class="space-y-1">
             ${mid.map(item => `
-              <div id="l5_mid_${item.id}" onclick="selectL5Node('mid', '${item.id}', '${item.key}')" class="l5-node p-1.5 flex items-center justify-center text-xs">
+              <div id="l5_mid_${item.id}" onclick="selectL5Node('mid', '${item.id}', '${item.key}')" class="l5-node p-1 flex items-center justify-center text-xs">
                 <span class="l5-gram-pill px-2 py-0.5 font-extrabold text-rose-700">${currentMedium === "TA" ? item.gramTa : item.gramEn}</span>
               </div>
             `).join("")}
           </div>
-          <div class="space-y-1.5">
+          <div class="space-y-1">
             ${right.map(item => `
-              <div id="l5_right_${item.id}" onclick="selectL5Node('right', '${item.id}', '${item.key}')" class="l5-node l5-weight-box p-1.5 flex items-center justify-center gap-1 flex-wrap text-xs">
-                ${item.stones.map(st => `<span class="px-1.5 py-0.5 rounded bg-slate-900 text-white font-extrabold text-[11px]">${st}</span>`).join("")}
+              <div id="l5_right_${item.id}" onclick="selectL5Node('right', '${item.id}', '${item.key}')" class="l5-node l5-weight-box p-1 flex items-center justify-center gap-1 flex-wrap text-xs">
+                ${item.stones.map(st => `<span class="px-1.5 py-0.5 rounded bg-slate-900 text-white font-extrabold text-[10.5px]">${st}</span>`).join("")}
               </div>
             `).join("")}
           </div>
         </div>
-        <div id="l5StatusBar" class="mt-1.5 text-[11px] font-bold text-slate-600 text-center">Connections made: 0 / 4</div>
+        <div id="l5StatusBar" class="mt-1 text-[11px] font-bold text-slate-600 text-center">Connections made: 0 / 4</div>
       `;
     }
 
@@ -1495,7 +1379,7 @@
     }
 
     function renderLevel6() {
-      const stones = activeLevelData.l6Stones;
+      const stones = [...activeLevelData.l6Stones, "250g"];
       const rows = activeLevelData.l6Rows;
       Object.keys(l6SelectedStones).forEach(k => l6SelectedStones[k].clear());
 
@@ -1513,7 +1397,7 @@
                 ${stones.map(st => `
                   <td>
                     <div class="flex flex-col items-center gap-0.5">
-                      <span class="px-1.5 py-0.5 rounded bg-slate-900 text-white font-extrabold text-[10px]">${st}</span>
+                      <span class="px-1 py-0.5 rounded bg-slate-900 text-white font-extrabold text-[9.5px]">${st}</span>
                       <button
                         type="button"
                         id="l6_chk_${r.id}_${st}"
@@ -1559,7 +1443,7 @@
       ]);
 
       document.getElementById("rowsContainer").innerHTML = `
-        <div class="l7-prompt-banner text-xs sm:text-sm mb-1.5">
+        <div class="l7-prompt-banner text-xs sm:text-sm mb-1">
           ${currentMedium === "TA" ? LEVEL_META[7].titleTa : LEVEL_META[7].titleEn}
         </div>
         <table class="l7-table text-xs">
@@ -1621,24 +1505,28 @@
       ]);
 
       document.getElementById("rowsContainer").innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-          ${qs.map((q, qIdx) => `
-            <div id="l8_card_${qIdx}" class="l8-q-card">
-              <div class="font-extrabold text-xs sm:text-sm text-slate-900 mb-1.5">${currentMedium === "TA" ? q.qTa : q.qEn}</div>
-              <div class="grid grid-cols-2 gap-1.5">
-                ${q.options.map((opt, oIdx) => `
-                  <button
-                    type="button"
-                    id="l8_opt_${qIdx}_${oIdx}"
-                    onclick="selectL8Opt(${qIdx}, ${oIdx})"
-                    class="l8-opt-btn text-xs font-extrabold text-slate-800"
-                  >
-                    ${opt}
-                  </button>
-                `).join("")}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5">
+          ${qs.map((q, qIdx) => {
+            const extraDist = "1/8 k.g.";
+            const optsWithDistractor = [...q.options, extraDist];
+            return `
+              <div id="l8_card_${qIdx}" class="l8-q-card">
+                <div class="font-extrabold text-xs sm:text-sm text-slate-900 mb-1">${currentMedium === "TA" ? q.qTa : q.qEn}</div>
+                <div class="grid grid-cols-5 gap-1">
+                  ${optsWithDistractor.map((opt, oIdx) => `
+                    <button
+                      type="button"
+                      id="l8_opt_${qIdx}_${oIdx}"
+                      onclick="selectL8Opt(${qIdx}, ${oIdx})"
+                      class="l8-opt-btn text-[11px] font-extrabold text-slate-800"
+                    >
+                      ${opt}
+                    </button>
+                  `).join("")}
+                </div>
               </div>
-            </div>
-          `).join("")}
+            `;
+          }).join("")}
         </div>
       `;
     }
@@ -1646,15 +1534,13 @@
     function selectL8Opt(qIdx, oIdx) {
       if (levelLocked) return;
       l8SelectedOpts[qIdx] = oIdx;
-      const q = activeLevelData.l8Questions[qIdx];
-      q.options.forEach((_, idx) => {
-        document.getElementById(`l8_opt_${qIdx}_${idx}`)?.classList.remove("selected");
-      });
+      const card = document.getElementById(`l8_card_${qIdx}`);
+      card?.querySelectorAll(".l8-opt-btn").forEach(btn => btn.classList.remove("selected"));
       document.getElementById(`l8_opt_${qIdx}_${oIdx}`)?.classList.add("selected");
     }
 
     /* =====================================================================
-       ANSWER CHECKING, 100% SUBMISSION SCORE & DRIVE SCREENSHOT CAPTURE
+       STRICT 100% SCORE REQUIREMENT BEFORE SUBMISSION + DRIVE SCREENSHOT
        ===================================================================== */
     function clearCurrentSlots() {
       if (levelLocked) return;
@@ -1674,13 +1560,10 @@
           const tileEl = tileId ? document.getElementById(tileId) : null;
           let isOk = false;
           if (tileEl) {
-            const w = Number(tileEl.dataset.whole || r.whole);
-            const n = Number(tileEl.dataset.num || r.num);
-            const d = Number(tileEl.dataset.den || r.den);
-            // Match placed card against row's expected values
-            const cardIdx = Number(tileId.replace("card_", "").replace("r", "")) - 1;
-            const pickedRow = activeLevelData.l1Rows[cardIdx];
-            if (pickedRow && pickedRow.id === r.id && unitVal === "m.") {
+            const w = Number(tileEl.dataset.whole);
+            const n = Number(tileEl.dataset.num);
+            const d = Number(tileEl.dataset.den);
+            if (w === r.whole && n === r.num && d === r.den && unitVal === "m.") {
               isOk = true;
             }
           }
@@ -1721,6 +1604,7 @@
           else cell?.classList.add("incorrect");
         });
       } else if (currentLevel === 5) {
+        document.querySelectorAll(".l5-node").forEach(el => el.classList.remove("correct", "incorrect"));
         const triples = l5Connections.filter(c => c.leftId && c.midId && c.rightId);
         triples.forEach(c => {
           const ok = c.leftKey === c.midKey && c.midKey === c.rightKey;
@@ -1769,25 +1653,29 @@
         });
       }
 
-      // Submission score is set to 100% on submission (hidden outside the game)
-      const submissionScorePct = 100;
-      totalScore += earned;
-      document.getElementById("scoreCounter").textContent = `Score: ${totalScore}/36`;
-
+      const pct = Math.round((earned / maxPts) * 100);
       const banner = document.getElementById("feedbackBanner");
-      banner.classList.remove("hidden", "bg-emerald-100", "text-emerald-900", "bg-amber-100", "text-amber-900");
-      if (earned === maxPts) {
-        banner.classList.add("bg-emerald-100", "text-emerald-900");
-        banner.textContent = currentMedium === "TA" ? "சிறப்பு! விடைகள் சமர்ப்பிக்கப்பட்டன." : "Great! Trial submitted.";
-        playTone("win");
-      } else {
-        banner.classList.add("bg-amber-100", "text-amber-900");
-        banner.textContent = currentMedium === "TA" ? "விடைகள் சமர்ப்பிக்கப்பட்டன. அடுத்த கட்டத்திற்குச் செல்கிறோம்." : "Submitted! Advancing to next step.";
-        playTone("ok");
+      banner.classList.remove("hidden", "bg-emerald-100", "text-emerald-900", "bg-rose-100", "text-rose-900");
+
+      if (earned < maxPts) {
+        banner.classList.add("bg-rose-100", "text-rose-900");
+        banner.textContent = currentMedium === "TA"
+          ? `100% மதிப்பெண் தேவை (${pct}%). விடைகளைச் சரிசெய்து மீண்டும் சரிபார்க்கவும்.`
+          : `100% score required before submission (${pct}%). Fix highlighted items and check again.`;
+        playTone("err");
+        return;
       }
 
+      totalScore += earned;
+      document.getElementById("scoreCounter").textContent = `Score: ${totalScore}/36`;
+      banner.classList.add("bg-emerald-100", "text-emerald-900");
+      banner.textContent = currentMedium === "TA"
+        ? "100% மதிப்பெண்! விடைகள் மற்றும் திரைப்படம் சேமிக்கப்படுகின்றன."
+        : "100% Score! Submitting trial and saving screenshot.";
+      playTone("win");
+
       levelLocked = true;
-      submitTrialWithScreenshot(earned, maxPts, submissionScorePct);
+      submitTrialWithScreenshot(earned, maxPts, 100);
     }
 
     async function captureFullScreenScreenshotBase64() {
@@ -1861,10 +1749,10 @@
       } catch (e) {}
 
       isSubmittingTrial = false;
-      showCompletionModal(slotKey, usedStr, submissionScorePct);
+      showCompletionModal(slotKey, usedStr);
     }
 
-    function showCompletionModal(slotKey, usedStr, submissionScorePct) {
+    function showCompletionModal(slotKey, usedStr) {
       const modal = document.getElementById("winModal");
       document.getElementById("modalTitle").textContent = `${slotKey} Submitted!`;
       document.getElementById("modalStatsSummary").innerHTML = `
@@ -1980,16 +1868,26 @@
     }
 
     /* =====================================================================
-       BOOT
+       BOOT & AUTO FULLSCREEN
        ===================================================================== */
     window.addEventListener("DOMContentLoaded", () => {
       document.getElementById("gameCodeBadge").textContent = LMS_CONTEXT.displayGameCode;
       document.getElementById("studentInfoBadge").textContent = `${LMS_CONTEXT.shortCode} • ${LMS_CONTEXT.studentName}`;
       renderLevel(1);
       fetchAndRenderTrialStatus();
+      requestGameFullscreen();
+
+      const onFirstGesture = () => {
+        requestGameFullscreen();
+        document.removeEventListener("pointerdown", onFirstGesture);
+        document.removeEventListener("keydown", onFirstGesture);
+      };
+      document.addEventListener("pointerdown", onFirstGesture, { once: true });
+      document.addEventListener("keydown", onFirstGesture, { once: true });
     });
   </script>
 </body>
 </html>
 
 
+  
