@@ -163,7 +163,7 @@
     .trial-table th,
     .trial-table td {
       border: 1px solid #334155;
-      padding: 4px 5px;
+      padding: 4px 6px;
       text-align: center;
       white-space: nowrap;
     }
@@ -234,10 +234,10 @@
 
   <main class="flex-1 p-2.5 sm:p-4 max-w-[1600px] w-full mx-auto space-y-3">
 
-    <!-- ==================== TAB 1: STEP 1 (STANDARD TABS + 2-COLUMN GAMECODES) & STEP 2 (4-CHAR SHORT CODES) ==================== -->
+    <!-- ==================== TAB 1: STEP 1 & STEP 2 ==================== -->
     <section id="portalView" class="space-y-3">
 
-      <!-- Step 1: Same Standard-Tab & Two-Column Setup as Step 2 -->
+      <!-- Step 1: Standard Tabs + Two-Column Term-2 Game Codes -->
       <div class="panel-box p-2.5 sm:p-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <div class="flex flex-wrap items-center gap-2">
@@ -265,7 +265,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <!-- Left Column: Weekly Games -->
           <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-extrabold text-sky-400">📘 Weekly Games (Oct W1–W3 &amp; Nov W1–W3)</span>
@@ -289,7 +288,6 @@
             </div>
           </div>
 
-          <!-- Right Column: Monthly & Term-2 Tests -->
           <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-extrabold text-emerald-400">📗 Monthly &amp; Term-2 Tests (Oct, Nov, Dec)</span>
@@ -312,7 +310,7 @@
         </div>
       </div>
 
-      <!-- Step 2: Standardwise & Genderwise 15 Students' Short Code Grid (4 Characters like 5B15) -->
+      <!-- Step 2: 4-Character Short Codes -->
       <div class="panel-box p-2.5 sm:p-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <div class="flex items-center gap-2">
@@ -352,7 +350,7 @@
         </div>
       </div>
 
-      <!-- Pre-Game Trial Status Matrix (Displayed before game page load: Sub1..Sub3 Date(DDMMMYY), Time(HH:MM:SS), UsedTime(hh:mm:ss) across L1-T1..L8-T3 + upto L8-T3) -->
+      <!-- Pre-Game Trial Status Matrix -->
       <div class="panel-box p-2.5 sm:p-3.5" id="preGameTrialStatusPanel">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <div class="flex items-center gap-2">
@@ -378,7 +376,7 @@
 
     </section>
 
-    <!-- ==================== TAB 2: REPORTS & LEADERBOARD (4-CHAR SHORT CODES ONLY) ==================== -->
+    <!-- ==================== TAB 2: REPORTS & LEADERBOARD ==================== -->
     <section id="reportsView" class="hidden space-y-3">
       <div class="panel-box p-3 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -387,7 +385,7 @@
               📊 Term-2 Game Reports &amp; Leaderboard (Short Student Codes Only)
             </h2>
             <p class="text-xs text-slate-400">
-              Click any 4-character student code below to expand/collapse the 24-trial progress table (L1-T1 to L8-T3) and play unfinished daily trials.
+              Click any 4-character student code below to expand/collapse the 24-trial progress table (L1-T1 to L8-T3).
             </p>
           </div>
           <button type="button" onclick="loadLiveSheetRecords()"
@@ -423,7 +421,7 @@
 
   </main>
 
-  <!-- ==================== STUDENT PRACTICE / LOGIN MODAL ==================== -->
+  <!-- ==================== STUDENT LOGIN MODAL ==================== -->
   <div id="studentLoginModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
     <div class="bg-slate-900 border-2 border-sky-500/60 rounded-2xl max-w-3xl w-full p-3.5 sm:p-5 shadow-2xl my-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-3">
@@ -544,24 +542,35 @@
   </div>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbztNIaU8GgTuxpmg29ZMHRZD_GgtNStDOiuk2V9-BmkGFhpUMM5Exup0buIVB7UxFsTIg/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwo0wnLfG8Ri2Gce8yyUhjeNuiZ2SFVFp6xq6IWIH3T1FAlykaaLNT_MNbifaWKvKI89w/exec";
     const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
     function formatShortDateDDMMMYY(dateInput) {
+      if (typeof dateInput === "string") {
+        const clean = dateInput.replace(/^'/, "").trim();
+        if (/^\d{2}[A-Z]{3}\d{2}$/i.test(clean)) return clean.toUpperCase();
+      }
       const d = (dateInput instanceof Date && !isNaN(dateInput.getTime())) ? dateInput : new Date(dateInput);
-      if (isNaN(d.getTime())) return String(dateInput || "");
+      if (isNaN(d.getTime())) return String(dateInput || "").replace(/^'/, "").trim().toUpperCase();
       const dd = String(d.getDate()).padStart(2, "0");
       const mmm = MONTHS_SHORT[d.getMonth()] || "JAN";
       const yy = String(d.getFullYear()).slice(-2);
       return `${dd}${mmm}${yy}`;
     }
 
-    function normalizeDateToDDMMMYY(raw) {
+    function formatHMSOnly(raw) {
       if (!raw) return "";
-      const s = String(raw).trim();
-      if (/^\d{2}[A-Z]{3}\d{2}$/i.test(s)) return s.toUpperCase();
-      const parsed = new Date(s);
-      if (!isNaN(parsed.getTime())) return formatShortDateDDMMMYY(parsed);
+      if (raw instanceof Date && !isNaN(raw.getTime())) {
+        const hh = String(raw.getHours()).padStart(2, "0");
+        const mm = String(raw.getMinutes()).padStart(2, "0");
+        const ss = String(raw.getSeconds()).padStart(2, "0");
+        return `${hh}:${mm}:${ss}`;
+      }
+      const s = String(raw).replace(/^'/, "").trim();
+      const exact = s.match(/^(\d{1,2}):(\d{2}):(\d{2})$/);
+      if (exact) return `${exact[1].padStart(2, "0")}:${exact[2]}:${exact[3]}`;
+      const match = s.match(/(\d{2}:\d{2}:\d{2})/);
+      if (match) return match[1];
       return s;
     }
 
@@ -696,7 +705,7 @@
             const found = list.find((item) => item.subIndex === def.subIdx);
             if (found && found[def.field]) rawVal = found[def.field];
           }
-          const displayVal = def.field === 'date' ? normalizeDateToDDMMMYY(rawVal) : rawVal;
+          const displayVal = def.field === 'date' ? formatShortDateDDMMMYY(rawVal) : formatHMSOnly(rawVal);
           return `<td class="font-mono ${isUpto ? 'text-amber-300 font-bold' : 'text-emerald-300'}">${displayVal}</td>`;
         }).join('');
 
@@ -1089,9 +1098,9 @@
         if (trialHistoryByStudent[sc][ltKey].length < 3) {
           trialHistoryByStudent[sc][ltKey].push({
             subIndex: trialHistoryByStudent[sc][ltKey].length + 1,
-            date: normalizeDateToDDMMMYY(r.submittedDate || r.date || r.Date || ''),
-            time: r.submittedTime || r.time || '',
-            usedTime: r.usedTime || r.levelTime || ''
+            date: formatShortDateDDMMMYY(r.submittedDate || r.date || r.Date || ''),
+            time: formatHMSOnly(r.submittedTime || r.time || ''),
+            usedTime: formatHMSOnly(r.usedTime || r.levelTime || '')
           });
         }
       });
@@ -1151,7 +1160,8 @@
         if (!sc) return;
         const pct = parseScorePercentage(rec.score || rec.levelScore);
         const existing = groupedMap.get(sc);
-        const dShort = normalizeDateToDDMMMYY(rec.submittedDate || rec.date || rec.Date || '');
+        const dShort = formatShortDateDDMMMYY(rec.submittedDate || rec.date || rec.Date || '');
+        const uTime = formatHMSOnly(rec.usedTime || rec.time || rec.levelTime || '00:00:00') || '00:00:00';
         if (!existing) {
           groupedMap.set(sc, {
             shortCode: sc,
@@ -1160,7 +1170,7 @@
             levelsCount: 1,
             bestScoreStr: rec.score || rec.levelScore || '0/36-0%',
             bestPct: pct,
-            totalTime: rec.usedTime || rec.time || rec.levelTime || '00:00:00',
+            totalTime: uTime,
             lastDate: dShort || '-',
             trials: [rec]
           });
@@ -1171,8 +1181,8 @@
             existing.bestPct = pct;
             existing.bestScoreStr = rec.score || rec.levelScore || existing.bestScoreStr;
           }
-          if (rec.usedTime || rec.time || rec.levelTime) {
-            existing.totalTime = rec.usedTime || rec.time || rec.levelTime;
+          if (uTime) {
+            existing.totalTime = uTime;
           }
           if (dShort) {
             existing.lastDate = dShort;
@@ -1305,6 +1315,3 @@
   </script>
 </body>
 </html>
-
-
-
