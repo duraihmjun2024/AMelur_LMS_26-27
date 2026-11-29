@@ -30,14 +30,19 @@ function doGet(e) {
 function doPost(e) {
   try {
     const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : "{}";
-    const data = JSON.parse(raw);
+    let data = {};
+    try {
+      data = JSON.parse(raw);
+    } catch (parseErr) {
+      data = (e && e.parameter) ? e.parameter : {};
+    }
     const action = String(data.action || "").trim();
 
-    if (action === "saveVoiceRecording") {
+    if (action === "saveVoiceRecording" || action === "saveVoiceQA") {
       return jsonResponse(saveSeparateVoiceRecording(data));
     }
 
-    if (action === "saveGameRecord") {
+    if (action === "saveGameRecord" || action === "saveGameData") {
       return jsonResponse(saveGameRecord(data));
     }
 
@@ -71,8 +76,28 @@ function getOrCreateSheet(ss, sheetName, headers) {
   return sheet;
 }
 
+function formatDateYMD(dt) {
+  const d = (dt instanceof Date && !isNaN(dt.getTime())) ? dt : new Date(dt);
+  if (isNaN(d.getTime())) return String(dt || "");
+  return Utilities.formatDate(d, Session.getScriptTimeZone() || "Asia/Kolkata", "yyyy-MM-dd");
+}
+
+function formatTimeHMS(dt) {
+  const d = (dt instanceof Date && !isNaN(dt.getTime())) ? dt : new Date(dt);
+  if (isNaN(d.getTime())) return String(dt || "");
+  return Utilities.formatDate(d, Session.getScriptTimeZone() || "Asia/Kolkata", "HH:mm:ss");
+}
+
+function formatElapsedSeconds(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  const hrs = String(Math.floor(s / 3600)).padStart(2, "0");
+  const mins = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+  const secs = String(s % 60).padStart(2, "0");
+  return `${hrs}:${mins}:${secs}`;
+}
+
 /**
- * Saves each TTS/STT recorded audio clip as a separate file inside
+ * Saves each TTS/STT/TTS-adjacent recorded audio clip as a separate file inside
  * Drive folder 1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp and logs metadata to VoiceAudioLog.
  */
 function saveSeparateVoiceRecording(data) {
@@ -82,12 +107,12 @@ function saveSeparateVoiceRecording(data) {
 
   const shortCode = String(data.shortCode || data.studentId || "GUEST").trim().toUpperCase();
   const dbStuId = String(data.dbStuId || shortCode).trim().toUpperCase();
-  const studentName = String(data.studentName || "Student").trim();
+  const studentName = String(data.studentName || data.name || "Student").trim();
   const level = Number(data.level || 1);
   const trial = Number(data.trial || 1);
   const promptKey = String(data.promptKey || "Prompt").trim();
   const promptText = String(data.promptText || "").trim();
-  const mimeType = String(data.mimeType || "audio/webm").trim();
+  const mimeType = String(data.mimeType || data.audioMime || "audio/webm").trim();
   const base64Data = String(data.audioBase64 || "").trim();
 
   if (!base64Data) {
@@ -150,7 +175,7 @@ function saveSeparateVoiceRecording(data) {
 }
 
 /**
- * Logs level/trial progress, saves a screenshot PNG to Drive on every trial submission,
+ * Logs level/trial progress, saves a full-screen screenshot PNG to Drive on every trial submission,
  * and links any separately recorded prompt audio clips.
  */
 function saveGameRecord(data) {
@@ -172,21 +197,30 @@ function saveGameRecord(data) {
     "SessionId",
     "RecordedClipsJson",
     "ScreenshotFileName",
-    "ScreenshotUrl"
+    "ScreenshotUrl",
+    "UsedTimeStr",
+    "SubmittedDate",
+    "SubmittedTime"
   ]);
 
+  const now = new Date();
   const shortCode = String(data.shortCode || data.studentId || "GUEST").trim().toUpperCase();
   const dbStuId = String(data.dbStuId || shortCode).trim().toUpperCase();
-  const studentName = String(data.studentName || "Student").trim();
+  const studentName = String(data.studentName || data.name || "Student").trim();
   const school = String(data.school || "PUPS Anjalam Melur").trim();
-  const levelTag = String(data.levelTag || ("Level" + (data.level || 1) + "-" + gameCode)).trim();
   const level = Number(data.level || 1);
   const trial = Number(data.trial || 1);
+  const levelTag = String(data.levelTag || ("Level" + level + "-M05-4." + level)).trim();
   const score = Number(data.score || 0);
   const maxScore = Number(data.maxScore || 4);
   const elapsedSeconds = Number(data.elapsedSeconds || 0);
+  const usedTimeStr = String(data.usedTime || formatElapsedSeconds(elapsedSeconds)).trim();
+  const submittedDate = String(data.submittedDate || formatDateYMD(now)).trim();
+  const submittedTime = String(data.submittedTime || formatTimeHMS(now)).trim();
   const sessionId = String(data.sessionId || "").trim();
-  const clipsJson = JSON.stringify(data.recordedAudioClips || {});
+  const clipsJson = typeof data.recordedAudioClips === "string"
+    ? data.recordedAudioClips
+    : JSON.stringify(data.recordedAudioClips || {});
 
   let screenshotFileName = "";
   let screenshotUrl = "";
@@ -205,7 +239,7 @@ function saveGameRecord(data) {
   }
 
   logSheet.appendRow([
-    new Date(),
+    now,
     gameCode,
     levelTag,
     level,
@@ -220,7 +254,10 @@ function saveGameRecord(data) {
     sessionId,
     clipsJson,
     screenshotFileName,
-    screenshotUrl
+    screenshotUrl,
+    usedTimeStr,
+    submittedDate,
+    submittedTime
   ]);
 
   return {
@@ -229,6 +266,9 @@ function saveGameRecord(data) {
     levelTag: levelTag,
     trial: trial,
     score: score,
+    usedTime: usedTimeStr,
+    submittedDate: submittedDate,
+    submittedTime: submittedTime,
     screenshotFileName: screenshotFileName,
     screenshotUrl: screenshotUrl
   };
@@ -283,33 +323,84 @@ function getAuthorizedRecallAudio(params) {
   return { ok: true, items: items };
 }
 
+/**
+ * Builds per-student, per-trial submission history (Sub1..Sub3 Date, Time, UsedTime)
+ * across L1-T1 through L8-T3 while also returning raw records.
+ */
 function getStudentDashboardData(params) {
   const gameCode = normalizeGameCode(params.gameCode);
+  const filterShort = String(params.shortCode || params.studentId || "").trim().toUpperCase();
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const logSheet = ss.getSheetByName("GameRecords");
   if (!logSheet) {
-    return { ok: true, gameCode: gameCode, records: [] };
+    return { ok: true, gameCode: gameCode, records: [], trialHistoryByStudent: {} };
   }
   const rows = logSheet.getDataRange().getValues();
   const records = [];
+  const trialHistoryByStudent = {};
+
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
-    if (normalizeGameCode(r[1]) === gameCode) {
-      records.push({
-        timestamp: r[0],
-        gameCode: CANONICAL_GAME_CODE,
-        levelTag: r[2],
-        level: r[3],
-        trial: r[4],
-        score: r[5],
-        maxScore: r[6],
-        elapsedSeconds: r[7],
-        shortCode: r[8],
-        studentName: r[10]
-      });
+    if (normalizeGameCode(r[1]) !== gameCode) continue;
+    const sc = String(r[8] || "").trim().toUpperCase();
+    if (filterShort && sc !== filterShort && String(r[9] || "").trim().toUpperCase() !== filterShort) {
+      continue;
+    }
+
+    const lvl = Number(r[3] || 1);
+    const trl = Number(r[4] || 1);
+    const ltKey = `L${lvl}-T${trl}`;
+    const elapsedSec = Number(r[7] || 0);
+    const usedTime = String(r[16] || formatElapsedSeconds(elapsedSec)).trim();
+    const subDate = String(r[17] || formatDateYMD(r[0])).trim();
+    const subTime = String(r[18] || formatTimeHMS(r[0])).trim();
+
+    const recObj = {
+      timestamp: r[0],
+      gameCode: CANONICAL_GAME_CODE,
+      levelTag: r[2],
+      level: lvl,
+      trial: trl,
+      trialKey: ltKey,
+      score: r[5],
+      maxScore: r[6],
+      elapsedSeconds: elapsedSec,
+      usedTime: usedTime,
+      submittedDate: subDate,
+      submittedTime: subTime,
+      shortCode: sc,
+      studentName: r[10],
+      screenshotUrl: r[15] || ""
+    };
+    records.push(recObj);
+
+    if (sc) {
+      if (!trialHistoryByStudent[sc]) {
+        trialHistoryByStudent[sc] = {};
+      }
+      if (!trialHistoryByStudent[sc][ltKey]) {
+        trialHistoryByStudent[sc][ltKey] = [];
+      }
+      if (trialHistoryByStudent[sc][ltKey].length < 3) {
+        trialHistoryByStudent[sc][ltKey].push({
+          subIndex: trialHistoryByStudent[sc][ltKey].length + 1,
+          date: subDate,
+          time: subTime,
+          usedTime: usedTime,
+          score: r[5],
+          maxScore: r[6],
+          screenshotUrl: r[15] || ""
+        });
+      }
     }
   }
-  return { ok: true, gameCode: gameCode, records: records };
+
+  return {
+    ok: true,
+    gameCode: gameCode,
+    records: records,
+    trialHistoryByStudent: trialHistoryByStudent
+  };
 }
 
 function testDriveAudioFolder() {
