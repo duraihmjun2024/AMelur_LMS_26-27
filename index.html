@@ -352,7 +352,7 @@
         </div>
       </div>
 
-      <!-- Pre-Game Trial Status Matrix (Displayed before game page load: Sub1..Sub3 Date, Time, UsedTime across L1-T1..L8-T3 + upto L8-T3) -->
+      <!-- Pre-Game Trial Status Matrix (Displayed before game page load: Sub1..Sub3 Date(DDMMMYY), Time(HH:MM:SS), UsedTime(hh:mm:ss) across L1-T1..L8-T3 + upto L8-T3) -->
       <div class="panel-box p-2.5 sm:p-3.5" id="preGameTrialStatusPanel">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <div class="flex items-center gap-2">
@@ -364,7 +364,7 @@
             </h2>
           </div>
           <span class="text-[11px] text-slate-400 font-semibold">
-            Shows Sub1–Sub3 (Date, Time, UsedTime) from L1-T1 to L8-T3 &amp; upto L8-T3
+            Date(DDMMMYY) • Time(HH:MM:SS) • UsedTime(hh:mm:ss) from L1-T1 to L8-T3 &amp; upto L8-T3
           </span>
         </div>
 
@@ -423,7 +423,7 @@
 
   </main>
 
-  <!-- ==================== STUDENT PRACTICE / LOGIN MODAL (BUILDS HIDDEN 15-CHAR STU_ID + TRIAL STATUS BEFORE LAUNCH) ==================== -->
+  <!-- ==================== STUDENT PRACTICE / LOGIN MODAL ==================== -->
   <div id="studentLoginModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
     <div class="bg-slate-900 border-2 border-sky-500/60 rounded-2xl max-w-3xl w-full p-3.5 sm:p-5 shadow-2xl my-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-3">
@@ -437,7 +437,6 @@
         <button type="button" onclick="closeStudentModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-600 text-white font-black cursor-pointer">✕</button>
       </div>
 
-      <!-- Trial Status Displayed Inside Modal Before Game Load -->
       <div class="mb-3 bg-slate-950/90 border border-slate-800 rounded-xl p-2.5">
         <div class="text-[11px] font-extrabold text-amber-300 mb-1.5">
           Trial Status Before Game Load (<span id="modalTrialStatusCode" class="font-mono">5B15</span>):
@@ -546,6 +545,25 @@
 
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwo0wnLfG8Ri2Gce8yyUhjeNuiZ2SFVFp6xq6IWIH3T1FAlykaaLNT_MNbifaWKvKI89w/exec";
+    const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+    function formatShortDateDDMMMYY(dateInput) {
+      const d = (dateInput instanceof Date && !isNaN(dateInput.getTime())) ? dateInput : new Date(dateInput);
+      if (isNaN(d.getTime())) return String(dateInput || "");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mmm = MONTHS_SHORT[d.getMonth()] || "JAN";
+      const yy = String(d.getFullYear()).slice(-2);
+      return `${dd}${mmm}${yy}`;
+    }
+
+    function normalizeDateToDDMMMYY(raw) {
+      if (!raw) return "";
+      const s = String(raw).trim();
+      if (/^\d{2}[A-Z]{3}\d{2}$/i.test(s)) return s.toUpperCase();
+      const parsed = new Date(s);
+      if (!isNaN(parsed.getTime())) return formatShortDateDDMMMYY(parsed);
+      return s;
+    }
 
     const TERM2_STANDARDS = [
       {
@@ -634,9 +652,6 @@
     let sheetRecords = [];
     let trialHistoryByStudent = {};
 
-    /* =====================================================================
-       0. PRE-GAME TRIAL STATUS MATRIX (Sub1..Sub3 Date, Time, UsedTime)
-       ===================================================================== */
     function getTrialKeysList() {
       const keys = [];
       for (let lvl = 1; lvl <= 8; lvl++) {
@@ -652,35 +667,37 @@
       const keys = getTrialKeysList();
       const stuMap = trialHistoryByStudent[shortCode] || {};
       const subRowDefs = [
-        { subIdx: 1, field: 'date', label: 'Sub1_Date' },
-        { subIdx: 1, field: 'time', label: 'Sub1_Time' },
-        { subIdx: 1, field: 'usedTime', label: 'Sub1_UsedTime' },
-        { subIdx: 2, field: 'date', label: 'Sub2_Date' },
-        { subIdx: 2, field: 'time', label: 'Sub2_Time' },
-        { subIdx: 2, field: 'usedTime', label: 'Sub2_UsedTime' },
-        { subIdx: 3, field: 'date', label: 'Sub3_Date' },
-        { subIdx: 3, field: 'time', label: 'Sub3_Time' },
-        { subIdx: 3, field: 'usedTime', label: 'Sub3_UsedTime' }
+        { subIdx: 1, field: 'date', label: 'Sub1_Date(DDMMMYY)' },
+        { subIdx: 1, field: 'time', label: 'Sub1_Time(HH:MM:SS)' },
+        { subIdx: 1, field: 'usedTime', label: 'Sub1_UsedTime(hh:mm:ss)' },
+        { subIdx: 2, field: 'date', label: 'Sub2_Date(DDMMMYY)' },
+        { subIdx: 2, field: 'time', label: 'Sub2_Time(HH:MM:SS)' },
+        { subIdx: 2, field: 'usedTime', label: 'Sub2_UsedTime(hh:mm:ss)' },
+        { subIdx: 3, field: 'date', label: 'Sub3_Date(DDMMMYY)' },
+        { subIdx: 3, field: 'time', label: 'Sub3_Time(HH:MM:SS)' },
+        { subIdx: 3, field: 'usedTime', label: 'Sub3_UsedTime(hh:mm:ss)' }
       ];
 
       return subRowDefs.map((def) => {
         const cells = keys.map((k) => {
+          let rawVal = '';
+          let isUpto = false;
           if (k === 'upto L8-T3') {
-            let latestEntry = null;
-            for (let lvl = 8; lvl >= 1 && !latestEntry; lvl--) {
-              for (let t = 3; t >= 1 && !latestEntry; t--) {
+            isUpto = true;
+            for (let lvl = 8; lvl >= 1 && !rawVal; lvl--) {
+              for (let t = 3; t >= 1 && !rawVal; t--) {
                 const list = stuMap[`L${lvl}-T${t}`] || [];
                 const found = list.find((item) => item.subIndex === def.subIdx);
-                if (found) latestEntry = found;
+                if (found && found[def.field]) rawVal = found[def.field];
               }
             }
-            const val = latestEntry ? (latestEntry[def.field] || '') : '';
-            return `<td class="font-mono text-amber-300 font-bold">${val}</td>`;
+          } else {
+            const list = stuMap[k] || [];
+            const found = list.find((item) => item.subIndex === def.subIdx);
+            if (found && found[def.field]) rawVal = found[def.field];
           }
-          const list = stuMap[k] || [];
-          const found = list.find((item) => item.subIndex === def.subIdx);
-          const val = found ? (found[def.field] || '') : '';
-          return `<td class="font-mono text-emerald-300">${val}</td>`;
+          const displayVal = def.field === 'date' ? normalizeDateToDDMMMYY(rawVal) : rawVal;
+          return `<td class="font-mono ${isUpto ? 'text-amber-300 font-bold' : 'text-emerald-300'}">${displayVal}</td>`;
         }).join('');
 
         return `<tr><td class="trial-status-label-col">${def.label}</td>${cells}</tr>`;
@@ -708,9 +725,6 @@
       if (modBodyEl) modBodyEl.innerHTML = bodyHTML;
     }
 
-    /* =====================================================================
-       1. STEP 1: TWO-COLUMN GAMECODES TABLE RENDER (SYNCED WITH ACTIVE STD)
-       ===================================================================== */
     function buildCodeCellHTML(code, stdLabel, subjName, slotLabel) {
       const ready = isGameCodeReady(code);
       const isChecked = selectedGameCode === code;
@@ -798,9 +812,6 @@
       if (modalGameEl) modalGameEl.textContent = selectedGameMeta.code;
     }
 
-    /* =====================================================================
-       2. SYNCED STANDARD TABS (STEP 1 & STEP 2) + 4-CHAR STUDENT CODE GRID
-       ===================================================================== */
     function selectStandardTab(stdNum) {
       activeStandard = stdNum;
 
@@ -868,9 +879,6 @@
       }
     }
 
-    /* =====================================================================
-       3. 15-CHAR HIDDEN STU_ID BUILDER (DATABASE ONLY; 4-CHAR DISPLAY ONLY)
-       ===================================================================== */
     function populateDateMonthDropdowns() {
       const ddSel = document.getElementById('inpBirthDate');
       const mmSel = document.getElementById('inpBirthMonth');
@@ -1046,9 +1054,6 @@
       window.location.href = `${targetPage}?${query.toString()}`;
     }
 
-    /* =====================================================================
-       4. SHORT CODE EXTRACTION (SHOW ONLY 4-CHAR CODE IN UI/REPORTS/LEADERBOARD)
-       ===================================================================== */
     function extractShortCodeFromRecord(rec) {
       if (!rec) return '';
       if (rec.shortCode && String(rec.shortCode).trim().length === 4) {
@@ -1084,7 +1089,7 @@
         if (trialHistoryByStudent[sc][ltKey].length < 3) {
           trialHistoryByStudent[sc][ltKey].push({
             subIndex: trialHistoryByStudent[sc][ltKey].length + 1,
-            date: r.submittedDate || r.date || r.Date || '',
+            date: normalizeDateToDDMMMYY(r.submittedDate || r.date || r.Date || ''),
             time: r.submittedTime || r.time || '',
             usedTime: r.usedTime || r.levelTime || ''
           });
@@ -1121,7 +1126,7 @@
           trialId: '1',
           score: '0/36-0%',
           time: '00:00:00',
-          date: new Date().toISOString().slice(0, 10)
+          date: formatShortDateDDMMMYY(new Date())
         }));
         ingestTrialHistoryFromRows(sheetRecords);
       }
@@ -1146,6 +1151,7 @@
         if (!sc) return;
         const pct = parseScorePercentage(rec.score || rec.levelScore);
         const existing = groupedMap.get(sc);
+        const dShort = normalizeDateToDDMMMYY(rec.submittedDate || rec.date || rec.Date || '');
         if (!existing) {
           groupedMap.set(sc, {
             shortCode: sc,
@@ -1155,7 +1161,7 @@
             bestScoreStr: rec.score || rec.levelScore || '0/36-0%',
             bestPct: pct,
             totalTime: rec.usedTime || rec.time || rec.levelTime || '00:00:00',
-            lastDate: rec.submittedDate || rec.date || rec.Date || '-',
+            lastDate: dShort || '-',
             trials: [rec]
           });
         } else {
@@ -1168,8 +1174,8 @@
           if (rec.usedTime || rec.time || rec.levelTime) {
             existing.totalTime = rec.usedTime || rec.time || rec.levelTime;
           }
-          if (rec.submittedDate || rec.date || rec.Date) {
-            existing.lastDate = rec.submittedDate || rec.date || rec.Date;
+          if (dShort) {
+            existing.lastDate = dShort;
           }
         }
       });
@@ -1256,9 +1262,6 @@
       }
     }
 
-    /* =====================================================================
-       5. NAVIGATION, FULLSCREEN & INITIALIZATION
-       ===================================================================== */
     function switchMainTab(tabName) {
       const portalView = document.getElementById('portalView');
       const reportsView = document.getElementById('reportsView');
@@ -1302,3 +1305,6 @@
   </script>
 </body>
 </html>
+
+
+
