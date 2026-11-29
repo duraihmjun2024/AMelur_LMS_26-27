@@ -567,16 +567,18 @@
 
     // Map ready game codes to their target page URLs (fallback to M05_3.html for demo/practice)
     const GAME_PAGE_ROUTES = {
-      'M514a': 'M05_3.html',
-      'M514':  'M05_3.html',
-      'M05':   'M05_3.html',
-      'M513':  'M05_3.html',
-      'M515':  'M05_3.html',
-      'M510':  'M05_3.html',
-      'M511':  'M05_3.html',
-      'M512':  'M05_3.html'
-    };
+  'M514a': 'T2_NovW3_M514a.html',
+  'M514':  'T2_NovW3_M514a.html',
+  'M05':   'T2_NovW3_M514a.html',
+  'M513':  'T2_NovW3_M514a.html',
+  'M515':  'T2_NovW3_M514a.html',
+  'M510':  'T2_NovW3_M514a.html',
+  'M511':  'T2_NovW3_M514a.html',
+  'M512':  'T2_NovW3_M514a.html'
+};
 
+
+      
     function isGameCodeReady(code) {
       if (!code) return false;
       const upper = code.trim().toUpperCase();
