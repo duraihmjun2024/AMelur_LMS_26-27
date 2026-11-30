@@ -1,9 +1,11 @@
-/**
- * AMelur-LMS-26-27T2 — Google Apps Script Backend
- * Stores Date as DDMMMYY (e.g., 29NOV26), Time as HH:MM:SS, and UsedTime as hh:mm:ss as plain text
- * so Google Sheets never converts them into "Sat Dec 30 1899 ... GMT+0521".
+/** AMelur_LMS_26-27_T2_S5 — Google Apps Script Backend
+ * - Bound to Spreadsheet ID: 1XSxgciffhJUJbn0nOogSk-a3dNiKhqHTD1Ac_UvPqTk (AMelur_LMS_26-27_T2_S5)
+ * - Compatible with modular levels-data.js games (e.g., T2_NovW3_E529 / E529, 6.1–6.8, EN/TA)
+ * - Stores Date as DDMMMYY (e.g., 30NOV26), Time as HH:MM:SS, and UsedTime as hh:mm:ss as plain text
  */
 
+const TARGET_SPREADSHEET_ID = "1XSxgciffhJUJbn0nOogSk-a3dNiKhqHTD1Ac_UvPqTk";
+const TARGET_SPREADSHEET_NAME = "AMelur_LMS_26-27_T2_S5";
 const DEFAULT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
 const SHEET_RECORDS_NAME = "GameRecords_T2";
 const SHEET_STUDENTS_NAME = "Students_T2";
@@ -45,8 +47,7 @@ function formatTimeHHMMSS(dateInput, tz) {
   const timezone = tz || Session.getScriptTimeZone() || "Asia/Kolkata";
   const extracted = normalizeHMS_(dateInput, timezone);
   if (extracted) return extracted;
-  const d = new Date();
-  return Utilities.formatDate(d, timezone, "HH:mm:ss");
+  return Utilities.formatDate(new Date(), timezone, "HH:mm:ss");
 }
 
 function formatUsedTimeHHMMSS(elapsedSec, fallbackStr, tz) {
@@ -60,27 +61,7 @@ function formatUsedTimeHHMMSS(elapsedSec, fallbackStr, tz) {
 }
 
 function getOrCreateSpreadsheet_() {
-  const props = PropertiesService.getScriptProperties();
-  let ssId = props.getProperty("LMS_T2_SPREADSHEET_ID");
-  let ss = null;
-
-  if (ssId) {
-    try {
-      ss = SpreadsheetApp.openById(ssId);
-    } catch (e) {
-      ss = null;
-    }
-  }
-
-  if (!ss) {
-    ss = SpreadsheetApp.create("AMelur-LMS-26-27T2-Data");
-    props.setProperty("LMS_T2_SPREADSHEET_ID", ss.getId());
-    try {
-      const folder = DriveApp.getFolderById(DEFAULT_DRIVE_FOLDER_ID);
-      const file = DriveApp.getFileById(ss.getId());
-      file.moveTo(folder);
-    } catch (e) {}
-  }
+  const ss = SpreadsheetApp.openById(TARGET_SPREADSHEET_ID);
 
   let recSheet = ss.getSheetByName(SHEET_RECORDS_NAME);
   if (!recSheet) {
@@ -88,8 +69,10 @@ function getOrCreateSpreadsheet_() {
     recSheet.appendRow([
       "Timestamp", "Date", "Time", "UsedTime", "ShortCode", "DbStuId",
       "StudentName", "GameCode", "LevelTag", "Level", "Trial",
-      "Score", "MaxScore", "ScreenshotUrl", "AudioCount"
+      "Score", "MaxScore", "ScreenshotUrl", "AudioCount", "ActivityCode", "Medium"
     ]);
+  } else if (recSheet.getLastColumn() < 17) {
+    recSheet.getRange(1, 16, 1, 2).setValues([["ActivityCode", "Medium"]]);
   }
 
   let stuSheet = ss.getSheetByName(SHEET_STUDENTS_NAME);
@@ -129,44 +112,65 @@ function buildTrialHistoryFromRecords_(records) {
   records.forEach((rec) => {
     const sc = String(rec.shortCode || "").trim().toUpperCase().slice(0, 4);
     if (!sc) return;
+    const gKey = String(rec.gameCode || "E529").trim().toUpperCase();
     const lvl = parseInt(rec.level, 10) || parseInt(String(rec.levelTag || "").replace(/[^0-9]/g, ""), 10) || 1;
     const trl = parseInt(rec.trial, 10) || 1;
     const ltKey = `L${lvl}-T${trl}`;
 
     if (!history[sc]) history[sc] = {};
+    if (!history[sc][gKey]) history[sc][gKey] = {};
+    if (!history[sc][gKey][ltKey]) history[sc][gKey][ltKey] = [];
     if (!history[sc][ltKey]) history[sc][ltKey] = [];
+
+    const entry = {
+      subIndex: history[sc][gKey][ltKey].length + 1,
+      gameCode: gKey,
+      activityCode: rec.activityCode || `6.${lvl}`,
+      date: formatShortDateDDMMMYY(rec.submittedDate || rec.date, tz),
+      time: formatTimeHHMMSS(rec.submittedTime || rec.time, tz),
+      usedTime: formatUsedTimeHHMMSS(rec.elapsedSeconds, rec.usedTime, tz)
+    };
+
+    if (history[sc][gKey][ltKey].length < 3) {
+      history[sc][gKey][ltKey].push(entry);
+    }
     if (history[sc][ltKey].length < 3) {
-      history[sc][ltKey].push({
-        subIndex: history[sc][ltKey].length + 1,
-        date: formatShortDateDDMMMYY(rec.submittedDate || rec.date, tz),
-        time: formatTimeHHMMSS(rec.submittedTime || rec.time, tz),
-        usedTime: formatUsedTimeHHMMSS(rec.elapsedSeconds, rec.usedTime, tz)
-      });
+      history[sc][ltKey].push(entry);
     }
   });
   return history;
 }
 
-function getAllDashboardPayload_(filterShortCode) {
+function getAllDashboardPayload_(filterShortCode, filterGameCode) {
   const { recSheet } = getOrCreateSpreadsheet_();
   const lastRow = recSheet.getLastRow();
   const records = [];
   const tz = Session.getScriptTimeZone() || "Asia/Kolkata";
 
   if (lastRow > 1) {
-    const values = recSheet.getRange(2, 1, lastRow - 1, 15).getValues();
+    const numCols = Math.max(17, recSheet.getLastColumn());
+    const values = recSheet.getRange(2, 1, lastRow - 1, numCols).getValues();
     values.forEach((row) => {
       const shortCode = String(row[4] || "").trim().toUpperCase();
       if (!shortCode) return;
       if (filterShortCode && shortCode !== String(filterShortCode).trim().toUpperCase()) {
         return;
       }
+      const gCode = String(row[7] || "E529").trim();
+      if (filterGameCode && gCode.toUpperCase() !== String(filterGameCode).trim().toUpperCase()) {
+        return;
+      }
+
+      const lvlNum = Number(row[9]) || 1;
+      const trlNum = Number(row[10]) || 1;
       const scoreNum = Number(row[11]) || 0;
       const maxNum = Number(row[12]) || 1;
       const pct = maxNum > 0 ? Math.round((scoreNum / maxNum) * 100) : 0;
       const dateStr = formatShortDateDDMMMYY(row[1], tz);
       const timeStr = formatTimeHHMMSS(row[2], tz);
       const usedTimeStr = formatUsedTimeHHMMSS(0, row[3], tz);
+      const activityCode = String(row[15] || `6.${lvlNum}`);
+      const medium = String(row[16] || "EN");
 
       records.push({
         timestamp: String(row[0] || ""),
@@ -180,11 +184,13 @@ function getAllDashboardPayload_(filterShortCode) {
         studentId: shortCode,
         dbStuId: String(row[5] || ""),
         studentName: String(row[6] || ""),
-        gameCode: String(row[7] || "514"),
-        levelTag: String(row[8] || ""),
-        level: Number(row[9]) || 1,
-        trial: Number(row[10]) || 1,
-        trialId: String(row[10] || "1"),
+        gameCode: gCode,
+        levelTag: String(row[8] || `Level${lvlNum}-${gCode}-${activityCode}`),
+        level: lvlNum,
+        trial: trlNum,
+        trialId: String(trlNum),
+        activityCode: activityCode,
+        medium: medium,
         score: `${scoreNum}/${maxNum}-${pct}%`,
         levelScore: `${scoreNum}/${maxNum}-${pct}%`,
         screenshotUrl: String(row[13] || ""),
@@ -195,6 +201,8 @@ function getAllDashboardPayload_(filterShortCode) {
 
   return {
     ok: true,
+    spreadsheetId: TARGET_SPREADSHEET_ID,
+    spreadsheetName: TARGET_SPREADSHEET_NAME,
     records: records,
     trialHistoryByStudent: buildTrialHistoryFromRecords_(records)
   };
@@ -204,7 +212,11 @@ function doGet(e) {
   const params = (e && e.parameter) || {};
   const action = String(params.action || "getDashboard");
   const shortCode = params.shortCode || params.studentId || "";
-  const payload = getAllDashboardPayload_(action === "getTrialHistory" ? shortCode : "");
+  const gameCode = params.gameCode || "";
+  const payload = getAllDashboardPayload_(
+    action === "getTrialHistory" ? shortCode : "",
+    gameCode
+  );
   return ContentService
     .createTextOutput(JSON.stringify(payload))
     .setMimeType(ContentService.MimeType.JSON);
@@ -262,7 +274,9 @@ function doPost(e) {
   if (action === "saveVoiceRecording") {
     const folderId = params.folderId || DEFAULT_DRIVE_FOLDER_ID;
     const shortCode = String(params.shortCode || "5B15").trim().toUpperCase().slice(0, 4);
-    const fileName = params.fileName || `${shortCode}_L${params.level || 1}_T${params.trial || 1}_${Date.now()}.webm`;
+    const gameCode = String(params.gameCode || "E529").trim();
+    const itemKey = String(params.itemKey || "item").trim();
+    const fileName = params.fileName || `${shortCode}_${gameCode}_L${params.level || 1}_T${params.trial || 1}_${itemKey}_${Date.now()}.webm`;
     const fileUrl = saveBase64FileToDrive_(params.audioBase64, fileName, params.mimeType || "audio/webm", folderId);
     return ContentService
       .createTextOutput(JSON.stringify({ ok: true, action: "saveVoiceRecording", fileName: fileName, url: fileUrl }))
@@ -271,9 +285,15 @@ function doPost(e) {
 
   const folderId = params.folderId || DEFAULT_DRIVE_FOLDER_ID;
   const shortCode = String(params.shortCode || params.studentId || "5B15").trim().toUpperCase().slice(0, 4);
+  const lvlNum = Number(params.level) || 1;
+  const trlNum = Number(params.trial) || 1;
+  const gameCode = String(params.gameCode || "T2_NovW3_E529").trim();
+  const activityCode = String(params.activityCode || `6.${lvlNum}`).trim();
+  const medium = String(params.medium || "EN").trim().toUpperCase();
+
   let screenshotUrl = "";
   if (params.screenshotBase64) {
-    const shotName = params.screenshotFileName || `${shortCode}_L${params.level || 1}_T${params.trial || 1}_${Date.now()}.png`;
+    const shotName = params.screenshotFileName || `${shortCode}_${gameCode}_L${lvlNum}_T${trlNum}_${Date.now()}.png`;
     screenshotUrl = saveBase64FileToDrive_(params.screenshotBase64, shotName, "image/png", folderId);
   }
 
@@ -289,21 +309,26 @@ function doPost(e) {
     shortCode,
     String(params.dbStuId || ""),
     String(params.studentName || ""),
-    String(params.gameCode || "514"),
-    String(params.levelTag || ""),
-    Number(params.level) || 1,
-    Number(params.trial) || 1,
+    gameCode,
+    String(params.levelTag || `Level${lvlNum}-E529-${activityCode}`),
+    lvlNum,
+    trlNum,
     Number(params.score) || 0,
     Number(params.maxScore) || 0,
     screenshotUrl,
-    audioClips
+    audioClips,
+    "'" + activityCode,
+    medium
   ]);
 
   return ContentService
     .createTextOutput(JSON.stringify({
       ok: true,
       action: "saveGameRecord",
+      spreadsheetId: TARGET_SPREADSHEET_ID,
       shortCode: shortCode,
+      gameCode: gameCode,
+      activityCode: activityCode,
       date: dateDDMMMYY,
       time: timeHHMMSS,
       usedTime: usedTimeHHMMSS,
